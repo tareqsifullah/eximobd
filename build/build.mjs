@@ -8,6 +8,14 @@ import {
 } from './data.mjs';
 import * as BN from './bn.mjs';
 
+// Every country list is shown A to Z (Bangla lists by Bangla name).
+countries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+skilledRoutes.sort((a, b) => a.country.localeCompare(b.country, 'en'));
+const bnName = (slug) => BN.countryNames[slug];
+const bnSort = (a, b) => bnName(a).localeCompare(bnName(b), 'bn');
+const bnGuides = Object.keys(BN.countriesBn).sort(bnSort);
+const countriesBnOrder = [...countries].sort((a, b) => bnSort(a.slug, b.slug));
+
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const year = new Date().getFullYear();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +74,7 @@ const crumbNames = {
 };
 const BN_PAIRS = Object.fromEntries([
   ['index.html', 'bn/index.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'],
-  ...Object.keys(BN.countriesBn).map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
+  ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
 ]);
 const EN_PAIRS = Object.fromEntries(Object.entries(BN_PAIRS).map(([e, n]) => [n, e]));
 const pageUrl = (p) => `${site.url}/${p.replace(/(^|\/)index\.html$/, '$1')}`;
@@ -90,7 +98,7 @@ const STYLE = readFileSync(join(OUT, 'assets/css/style.css'), 'utf8')
 
 const bnChrome = {
   header: ({ root, enAlt }) => {
-    const cLinks = Object.keys(BN.countriesBn).map((s) => `<a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a>`).join('');
+    const cLinks = bnGuides.map((s) => `<a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a>`).join('');
     return `<header class="header">
   <div class="wrap">
     <a class="brand" href="${root}bn/index.html" aria-label="${site.name} — ${BN.ui.home}"><img src="${root}assets/img/logo-68.jpg" alt="" width="34" height="34"><span>${site.name}</span></a>
@@ -124,7 +132,7 @@ const bnChrome = {
         <a class="brand" href="${root}bn/index.html"><img src="${root}assets/img/logo-68.jpg" alt="" width="34" height="34"><span>${site.name}</span></a>
         <p>${BN.ui.footerAbout}</p>
       </div>
-      <div><p class="f-h">${BN.ui.fCountries}</p><ul>${Object.keys(BN.countriesBn).map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.fCountries}</p><ul>${bnGuides.map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
       <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
@@ -369,7 +377,7 @@ const compareTool = () => `
   <div><div class="results" data-results aria-live="polite"></div><p class="source">Indicative only, based on typical costs and entry requirements. Your advisor confirms options for your profile.</p></div>
 </div>`;
 
-const directory = (root) => `<div class="chips" role="group" aria-label="Filter by region" data-filter><button type="button" class="is-on" aria-pressed="true" data-f="all">All <small>${countries.length}</small></button>${regions.map(([r, label]) => `<button type="button" aria-pressed="false" data-f="${r}">${label} <small>${byRegion(r).length}</small></button>`).join('')}</div><div class="dcards">${regions.flatMap(([r]) => byRegion(r)).map((c) => { const p = c.primary || 'study'; return `<a href="${root}countries/${c.slug}.html" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${c.name}</span><span class="dc-tag">${ic(p)}${visaTypes.find((v) => v.key === p).label}</span></a>`; }).join('')}</div>`;
+const directory = (root) => `<div class="chips" role="group" aria-label="Filter by region" data-filter><button type="button" class="is-on" aria-pressed="true" data-f="all">All <small>${countries.length}</small></button>${regions.map(([r, label]) => `<button type="button" aria-pressed="false" data-f="${r}">${label} <small>${byRegion(r).length}</small></button>`).join('')}</div><div class="dcards">${countries.map((c) => { const p = c.primary || 'study'; return `<a href="${root}countries/${c.slug}.html" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${c.name}</span><span class="dc-tag">${ic(p)}${visaTypes.find((v) => v.key === p).label}</span></a>`; }).join('')}</div>`;
 
 const workerHelp = [
   'Agency licence, employer and visa verification before you pay',
@@ -947,7 +955,7 @@ const bnForm = () => `
     <div class="fld"><label for="f-phone">ফোন / হোয়াটসঅ্যাপ</label><input class="in" id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
     <div class="fld full"><label for="f-email">ইমেইল (ঐচ্ছিক)</label><input class="in" id="f-email" name="email" type="email" autocomplete="email"></div>
     <div class="fld"><label for="f-goal">আগ্রহের বিষয়</label><select class="in" id="f-goal" name="goal">${BN.goalsBn.map((g) => `<option>${g}</option>`).join('')}</select></div>
-    <div class="fld"><label for="f-country">দেশ</label><select class="in" id="f-country" name="country"><option>এখনো ঠিক করিনি</option>${countries.map((c) => `<option>${BN.countryNames[c.slug]}</option>`).join('')}</select></div>
+    <div class="fld"><label for="f-country">দেশ</label><select class="in" id="f-country" name="country"><option>এখনো ঠিক করিনি</option>${countriesBnOrder.map((c) => `<option>${BN.countryNames[c.slug]}</option>`).join('')}</select></div>
     <div class="fld full"><label for="f-msg">আপনার সম্পর্কে (ঐচ্ছিক)</label><textarea class="in" id="f-msg" name="message" placeholder="যেমন: বিএসসি সিভিল ইঞ্জিনিয়ারিং, ৪ বছরের অভিজ্ঞতা, IELTS ৬.৫"></textarea></div>
     <div class="full"><button class="btn" type="submit">হোয়াটসঅ্যাপে পাঠান ${A}</button><p class="small" style="margin-top:14px">আপনার তথ্যসহ হোয়াটসঅ্যাপ খুলবে। তথ্য শুধু আপনাকে উত্তর দিতে ব্যবহার করা হয়।</p></div>
   </form>
@@ -975,7 +983,7 @@ function bnHome() {
     <div class="finder" data-finder data-bn="${Object.keys(BN.countriesBn).join(',')}">
       <span class="f-label">আপনার পথ খুঁজুন</span>
       <span>আমি যেতে চাই</span>
-      <select aria-label="দেশ" data-f-country>${countries.map((c) => `<option value="${c.slug}"${c.slug === 'saudi-arabia' ? ' selected' : ''}>${BN.countryNames[c.slug]}</option>`).join('')}</select>
+      <select aria-label="দেশ" data-f-country>${countriesBnOrder.map((c) => `<option value="${c.slug}"${c.slug === 'saudi-arabia' ? ' selected' : ''}>${BN.countryNames[c.slug]}</option>`).join('')}</select>
       <select aria-label="উদ্দেশ্য" data-f-goal>${visaTypes.map((v) => `<option value="${v.key}"${v.key === 'work' ? ' selected' : ''}>${BN.finderVerbs[v.key]}</option>`).join('')}</select>
       <a class="btn f-go" href="#" data-f-link>দেখুন ${A}</a>
     </div>
@@ -1006,7 +1014,7 @@ function bnHome() {
 <section class="sec">
   <div class="wrap">
     ${head('03', 'দেশভিত্তিক গাইড', `বাংলায় ${bnDigits(Object.keys(BN.countriesBn).length)}টি <em>দেশের গাইড।</em>`)}
-    <div class="dcards">${Object.keys(BN.countriesBn).map((s) => { const c = countries.find((x) => x.slug === s); const t = BN.countriesBn[s].primary || 'work'; return `<a href="countries/${s}.html" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${BN.countryNames[s]}</span><span class="dc-tag">${ic(t)}${BN.visaLabels[t]}</span></a>`; }).join('')}<a href="${root}destinations.html"><span class="cc">EN</span><span class="dc-name">${BN.ui.allCountriesEn}</span><span class="dc-tag">${ic('globe')}${bnDigits(countries.length)}টি দেশ</span></a></div>
+    <div class="dcards">${bnGuides.map((s) => { const c = countries.find((x) => x.slug === s); const t = BN.countriesBn[s].primary || 'work'; return `<a href="countries/${s}.html" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${BN.countryNames[s]}</span><span class="dc-tag">${ic(t)}${BN.visaLabels[t]}</span></a>`; }).join('')}<a href="${root}destinations.html"><span class="cc">EN</span><span class="dc-name">${BN.ui.allCountriesEn}</span><span class="dc-tag">${ic('globe')}${bnDigits(countries.length)}টি দেশ</span></a></div>
   </div>
 </section>
 
@@ -1138,7 +1146,7 @@ ${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংল
 </div></div></div>
 ${panels}
 <section class="sec sec--sm" style="margin-top:56px">
-  <div class="wrap"><span class="label">অন্যান্য দেশের গাইড</span><div class="others">${Object.keys(BN.countriesBn).filter((s) => s !== slug).map((s) => `<a href="${s}.html">${BN.countryNames[s]}</a>`).join('')}<a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></div>
+  <div class="wrap"><span class="label">অন্যান্য দেশের গাইড</span><div class="others">${bnGuides.filter((s) => s !== slug).map((s) => `<a href="${s}.html">${BN.countryNames[s]}</a>`).join('')}<a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></div>
 </section>
 ${bnCta(root, `${name} যাওয়ার <em>পরিকল্পনা করছেন?</em>`)}`;
   return layout({ lang: 'bn', root, path: `bn/countries/${slug}.html`, body,
@@ -1150,7 +1158,7 @@ ${bnCta(root, `${name} যাওয়ার <em>পরিকল্পনা ক
 out('bn/index.html', bnHome());
 out('bn/work-abroad.html', bnWork());
 out('bn/contact.html', bnContact());
-Object.keys(BN.countriesBn).forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
+bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
 
 // ---------- SEO & AI files ----------
 const allPaths = [...pages.map(([p]) => p), ...countries.map((c) => `countries/${c.slug}.html`), ...visaTypes.map((v) => `visas/${v.key}.html`), ...Object.values(BN_PAIRS)];
