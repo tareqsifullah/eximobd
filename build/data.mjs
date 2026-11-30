@@ -14,17 +14,9 @@ export const site = {
   gscVerification: '', // Google Search Console HTML-tag verification code
   email: 'info@eximobd.com',
   // Partner (B2B) addresses shown on the contact pages: [address, English label, Bangla label, schema contactType]
-  // Application inboxes by region (China has its own). [address, English label, Bangla label, region key or country slug]
-  applicationEmails: [
-    ['europe@eximobd.com', 'Europe — UK, Ireland, Germany, Italy, Romania', 'ইউরোপ — যুক্তরাজ্য, আয়ারল্যান্ড, জার্মানি, ইতালি, রোমানিয়া', 'Europe'],
-    ['americas@eximobd.com', 'North America — USA, Canada', 'উত্তর আমেরিকা — যুক্তরাষ্ট্র, কানাডা', 'North America'],
-    ['oceania@eximobd.com', 'Oceania — Australia, New Zealand', 'ওশেনিয়া — অস্ট্রেলিয়া, নিউজিল্যান্ড', 'Oceania'],
-    ['asia@eximobd.com', 'Asia — Japan, Korea, Malaysia, Singapore, India, Thailand, Maldives', 'এশিয়া — জাপান, কোরিয়া, মালয়েশিয়া, সিঙ্গাপুর, ভারত, থাইল্যান্ড, মালদ্বীপ', 'Asia'],
-    ['china@eximobd.com', 'China', 'চীন', 'china'],
-    ['gulf@eximobd.com', 'Gulf — Saudi Arabia, UAE, Qatar, Kuwait', 'উপসাগরীয় দেশ — সৌদি আরব, আমিরাত, কাতার, কুয়েত', 'Middle East'],
-  ],
+  applicationEmail: 'admissions@eximobd.com', // the one address for all applications
   partnerEmails: [
-    ['admissions@eximobd.com', 'University admissions', 'বিশ্ববিদ্যালয় ভর্তি', 'university admissions'],
+    ['admissions@eximobd.com', 'Applications & university admissions', 'আবেদন ও বিশ্ববিদ্যালয় ভর্তি', 'applications and admissions'],
     ['partnerships@eximobd.com', 'Partnerships — universities & institutes', 'পার্টনারশিপ — বিশ্ববিদ্যালয় ও প্রতিষ্ঠান', 'partnerships'],
     ['recruitment@eximobd.com', 'Employers & recruiters', 'নিয়োগকর্তা ও রিক্রুটার', 'recruitment'],
   ],

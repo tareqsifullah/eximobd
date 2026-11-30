@@ -30,7 +30,7 @@ const regions = [
   ['Middle East', 'Gulf & Middle East'],
 ];
 const verbs = { study: 'study', work: 'work', tourist: 'visit', family: 'join family', medical: 'get treatment' };
-const appEmail = (c) => (site.applicationEmails.find((e) => e[3] === c.slug) || site.applicationEmails.find((e) => e[3] === c.region))[0];
+const appEmail = () => site.applicationEmail;
 const byRegion = (r) => countries.filter((c) => c.region === r);
 const factsOf = (c) => Array.isArray(c.facts)
   ? c.facts
@@ -913,8 +913,6 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
         <div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
-      <p class="label" style="margin-top:40px">Applications by region</p>
-      <dl class="contact-dl" style="margin-top:12px">${site.applicationEmails.map((p) => `<div><dt>${p[1]}</dt><dd><a href="mailto:${p[0]}">${p[0]}</a></dd></div>`).join('')}</dl>
       <div class="callout"><strong>A note on fees</strong>We never ask you to pay visa, embassy or government fees into a personal account. Official fees are paid to the embassy, visa centre or government directly.</div>
     </div>
     ${consultForm()}
@@ -1116,8 +1114,6 @@ ${bnPhead({ root, crumb: BN.ui.contact, label: BN.ui.contact, h1: 'আপনা�
         <div><dt>${BN.ui.officeChina}</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>${BN.ui.facebook}</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
-      <p class="label" style="margin-top:40px">অঞ্চলভিত্তিক আবেদন</p>
-      <dl class="contact-dl" style="margin-top:12px">${site.applicationEmails.map((p) => `<div><dt>${p[2]}</dt><dd><a href="mailto:${p[0]}">${p[0]}</a></dd></div>`).join('')}</dl>
       <div class="callout"><strong>ফি সম্পর্কে</strong>ভিসা, দূতাবাস বা সরকারি ফি কখনো ব্যক্তিগত অ্যাকাউন্টে দিতে বলি না। অফিশিয়াল ফি সরাসরি দূতাবাস, ভিসা সেন্টার বা সরকারকে দেওয়া হয়।</div>
     </div>
     ${bnForm()}
@@ -1218,7 +1214,7 @@ Sitemap: ${site.url}/sitemap.xml
 `);
 out('llms.txt', `# ${site.legal}
 
-> ${orgSchema.description} Official office: ${site.office}. China office: ${site.officeChina}. Email: ${site.email} (general); ${site.partnerEmails.map((p) => `${p[0]} (${p[1].toLowerCase()})`).join('; ')}. Applications by region: ${site.applicationEmails.map((p) => `${p[0]} (${p[1]})`).join('; ')}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
+> ${orgSchema.description} Official office: ${site.office}. China office: ${site.officeChina}. Email: ${site.email} (general); ${site.partnerEmails.map((p) => `${p[0]} (${p[1].toLowerCase()})`).join('; ')}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
 
 Eximo advises Bangladeshi nationals on study, work, tourist, family and medical visas for ${countries.length} countries, overseas employment, skilled migration, digital nomad visas, residency and citizenship by investment (with licensed partner lawyers), and language courses (IELTS, German, Japanese, Korean, Italian) through partner institutes. Visa decisions are made only by governments; overseas employment is processed through BMET-licensed recruiting agencies.
 
