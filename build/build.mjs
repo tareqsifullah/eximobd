@@ -69,7 +69,10 @@ const orgSchema = {
   ],
   areaServed: [{ '@type': 'Country', name: 'Bangladesh' }, { '@type': 'Country', name: 'Italy' }, { '@type': 'Country', name: 'China' }],
   sameAs: [site.facebook],
-  contactPoint: { '@type': 'ContactPoint', telephone: site.phone.replace(/[^+\d]/g, ''), contactType: 'customer service', availableLanguage: ['English', 'Bengali', 'Italian'] },
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: site.phone.replace(/[^+\d]/g, ''), email: site.email, contactType: 'customer service', availableLanguage: ['English', 'Bengali', 'Italian'] },
+    ...site.partnerEmails.map(([email, , , type]) => ({ '@type': 'ContactPoint', email, contactType: type, availableLanguage: ['English'] })),
+  ],
 };
 const crumbNames = {
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
@@ -902,7 +905,8 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
       <dl class="contact-dl" style="margin-top:0">
         <div><dt>Phone</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+        <div><dt>Email — general enquiries</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+        ${site.partnerEmails.map((p) => `<div><dt>${p[1]}</dt><dd><a href="mailto:${p[0]}">${p[0]}</a></dd></div>`).join('')}
         <div><dt>Official office (Italy)</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div>
         <div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
@@ -1102,7 +1106,8 @@ ${bnPhead({ root, crumb: BN.ui.contact, label: BN.ui.contact, h1: 'আপনা�
       <dl class="contact-dl" style="margin-top:0">
         <div><dt>${BN.ui.phone}</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div>
         <div><dt>${BN.ui.whatsapp}</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div>
-        <div><dt>${BN.ui.email}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+        <div><dt>${BN.ui.email} — সাধারণ জিজ্ঞাসা</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+        ${site.partnerEmails.map((p) => `<div><dt>${p[2]}</dt><dd><a href="mailto:${p[0]}">${p[0]}</a></dd></div>`).join('')}
         <div><dt>${BN.ui.office}</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div>
         <div><dt>${BN.ui.officeChina}</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>${BN.ui.facebook}</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
@@ -1206,7 +1211,7 @@ Sitemap: ${site.url}/sitemap.xml
 `);
 out('llms.txt', `# ${site.legal}
 
-> ${orgSchema.description} Official office: ${site.office}. China office: ${site.officeChina}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
+> ${orgSchema.description} Official office: ${site.office}. China office: ${site.officeChina}. Email: ${site.email} (general); ${site.partnerEmails.map((p) => `${p[0]} (${p[1].toLowerCase()})`).join('; ')}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
 
 Eximo advises Bangladeshi nationals on study, work, tourist, family and medical visas for ${countries.length} countries, overseas employment, skilled migration, digital nomad visas, residency and citizenship by investment (with licensed partner lawyers), and language courses (IELTS, German, Japanese, Korean, Italian) through partner institutes. Visa decisions are made only by governments; overseas employment is processed through BMET-licensed recruiting agencies.
 

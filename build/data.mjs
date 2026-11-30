@@ -13,6 +13,12 @@ export const site = {
   ga4: '', // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXX'
   gscVerification: '', // Google Search Console HTML-tag verification code
   email: 'info@eximobd.com',
+  // Partner (B2B) addresses shown on the contact pages: [address, English label, Bangla label, schema contactType]
+  partnerEmails: [
+    ['admissions@eximobd.com', 'University admissions', 'বিশ্ববিদ্যালয় ভর্তি', 'university admissions'],
+    ['partnerships@eximobd.com', 'Partnerships — universities & institutes', 'পার্টনারশিপ — বিশ্ববিদ্যালয় ও প্রতিষ্ঠান', 'partnerships'],
+    ['recruitment@eximobd.com', 'Employers & recruiters', 'নিয়োগকর্তা ও রিক্রুটার', 'recruitment'],
+  ],
   office: 'Via Francesco Ravaschio 97, Sestri Ponente, Genova, Italy',
   officeMap: 'https://www.google.com/maps/search/?api=1&query=Via+Francesco+Ravaschio+97+Sestri+Ponente+Genova+Italy',
   officeChina: '1st, Qinggongyuan, Ganjingzi Street, Dalian, Liaoning Province, China 116034',
