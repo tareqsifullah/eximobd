@@ -15,6 +15,8 @@ export const site = {
   email: 'info@eximobd.com',
   office: 'Via Francesco Ravaschio 97, Sestri Ponente, Genova, Italy',
   officeMap: 'https://www.google.com/maps/search/?api=1&query=Via+Francesco+Ravaschio+97+Sestri+Ponente+Genova+Italy',
+  officeChina: '1st, Qinggongyuan, Ganjingzi Street, Dalian, Liaoning Province, China 116034',
+  officeChinaMap: 'https://www.google.com/maps/search/?api=1&query=Qinggongyuan+Ganjingzi+Dalian+Liaoning+China',
 };
 
 export const visaTypes = [

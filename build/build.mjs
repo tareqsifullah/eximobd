@@ -63,7 +63,11 @@ const orgSchema = {
   telephone: site.phone.replace(/[^+\d]/g, ''),
   email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Via Francesco Ravaschio 97', addressLocality: 'Genova', addressRegion: 'Liguria', addressCountry: 'IT' },
-  areaServed: [{ '@type': 'Country', name: 'Bangladesh' }, { '@type': 'Country', name: 'Italy' }],
+  location: [
+    { '@type': 'Place', name: 'Eximo official office, Genova', address: { '@type': 'PostalAddress', streetAddress: 'Via Francesco Ravaschio 97', addressLocality: 'Genova', addressRegion: 'Liguria', addressCountry: 'IT' } },
+    { '@type': 'Place', name: 'Eximo China office, Dalian', address: { '@type': 'PostalAddress', streetAddress: '1st, Qinggongyuan, Ganjingzi Street', addressLocality: 'Dalian', addressRegion: 'Liaoning', postalCode: '116034', addressCountry: 'CN' } },
+  ],
+  areaServed: [{ '@type': 'Country', name: 'Bangladesh' }, { '@type': 'Country', name: 'Italy' }, { '@type': 'Country', name: 'China' }],
   sameAs: [site.facebook],
   contactPoint: { '@type': 'ContactPoint', telephone: site.phone.replace(/[^+\d]/g, ''), contactType: 'customer service', availableLanguage: ['English', 'Bengali', 'Italian'] },
 };
@@ -140,6 +144,7 @@ const bnChrome = {
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.whatsapp}</a></li>
         <li><a href="mailto:${site.email}">${site.email}</a></li>
         <li>${BN.ui.office} — <a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></li>
+        <li>${BN.ui.officeChina} — <a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></li>
         <li><a href="${site.facebook}" target="_blank" rel="noopener">${BN.ui.facebook}</a></li>
       </ul></div>
     </div>
@@ -240,7 +245,8 @@ ${bn ? bnChrome.footer({ root }) : `<footer class="footer">
         <li><a href="tel:${tel}">${site.phone}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:${site.email}">${site.email}</a></li>
-        <li>Official office — <a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></li>
+        <li>Official office (Italy) — <a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></li>
+        <li>China office — <a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></li>
         <li><a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="${root}about.html">About us</a></li>
       </ul></div>
@@ -486,7 +492,7 @@ function home() {
 <section class="sec sec--tint">
   <div class="wrap cols">
     <div><span class="label"><b>08</b>Contact</span><h2>Talk to an <em>advisor.</em></h2><p class="body-lg" style="margin-top:20px">The first consultation is free. Bring your transcripts, passport and any offer letters — we will tell you exactly where you stand.</p>
-      <dl class="contact-dl"><div><dt>Phone</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div><div><dt>Office</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div></dl>
+      <dl class="contact-dl"><div><dt>Phone</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div><div><dt>Official office (Italy)</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div></dl>
     </div>
     ${consultForm()}
   </div>
@@ -527,6 +533,7 @@ ${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, 
   ${visaTypes.map((vt) => `<button class="tab" role="tab" id="tab-${vt.key}" aria-controls="${vt.key}" aria-selected="${vt.key === primary}" data-tab="${vt.key}">${ic(vt.key)}<span>${vt.label}</span></button>`).join('')}
 </div></div></div>
 ${panels}
+${c.slug === 'china' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our China office</span><h2>On the ground in <em>Dalian.</em></h2></div><div><p class="lede">Eximo has an office in Dalian, Liaoning Province. Students and patients in China can reach us locally; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 ${c.slug === 'italy' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our official office</span><h2>Based in <em>Genova.</em></h2></div><div><p class="lede">Eximo’s official office is in Sestri Ponente, Genova. Clients in Italy can meet us in person; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 <section class="sec sec--sm" style="margin-top:56px">
   <div class="wrap"><span class="label">Other destinations</span><div class="others">${countries.filter((o) => o.slug !== c.slug).map((o) => `<a href="${o.slug}.html">${o.name}</a>`).join('')}</div></div>
@@ -882,7 +889,7 @@ ${phead({ root, crumbs: ['<span>About</span>'], label: `About ${site.name}`, h1:
   </div>
 </section>
 ${cta(root)}`;
-  return layout({ title: `About ${site.name} | Study, Work & Migration Advisory`, description: `${site.name} is a study, work and migration advisory with its official office in Genova, Italy, serving students, workers and professionals from Bangladesh.`, root, body, path: 'about.html' });
+  return layout({ title: `About ${site.name} | Study, Work & Migration Advisory`, description: `${site.name} is a study, work and migration advisory with its official office in Genova, Italy, and an office in Dalian, China, serving students, workers and professionals from Bangladesh.`, root, body, path: 'about.html' });
 }
 
 function contactPage() {
@@ -896,7 +903,8 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
         <div><dt>Phone</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-        <div><dt>Official office</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div>
+        <div><dt>Official office (Italy)</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div>
+        <div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
       <div class="callout"><strong>A note on fees</strong>We never ask you to pay visa, embassy or government fees into a personal account. Official fees are paid to the embassy, visa centre or government directly.</div>
@@ -904,7 +912,7 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
     ${consultForm()}
   </div>
 </section>`;
-  return layout({ title: `Contact ${site.name} | Free Consultation on WhatsApp`, description: `Call or WhatsApp ${site.phone}, or visit our official office at Via Francesco Ravaschio 97, Genova, Italy. Your first consultation is free.`, root, active: 'contact', body, path: 'contact.html' });
+  return layout({ title: `Contact ${site.name} | Free Consultation on WhatsApp`, description: `Call or WhatsApp ${site.phone}, or visit our offices in Genova, Italy and Dalian, China. Your first consultation is free.`, root, active: 'contact', body, path: 'contact.html' });
 }
 
 // ---------- write ----------
@@ -1028,7 +1036,7 @@ function bnHome() {
 <section class="sec">
   <div class="wrap cols">
     <div><span class="label"><b>05</b>${BN.ui.contact}</span><h2>পরামর্শদাতার সঙ্গে <em>কথা বলুন।</em></h2><p class="body-lg" style="margin-top:20px">প্রথম পরামর্শ বিনামূল্যে। আপনার সনদ, পাসপোর্ট ও অফার লেটার থাকলে সঙ্গে রাখুন — আপনি ঠিক কোথায় আছেন, আমরা স্পষ্ট করে জানাব।</p>
-      <dl class="contact-dl"><div><dt>${BN.ui.phone}</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>${BN.ui.whatsapp}</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div><div><dt>${BN.ui.office}</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div></dl>
+      <dl class="contact-dl"><div><dt>${BN.ui.phone}</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>${BN.ui.whatsapp}</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div><div><dt>${BN.ui.office}</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>${BN.ui.officeChina}</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div></dl>
     </div>
     ${bnForm()}
   </div>
@@ -1096,6 +1104,7 @@ ${bnPhead({ root, crumb: BN.ui.contact, label: BN.ui.contact, h1: 'আপনা�
         <div><dt>${BN.ui.whatsapp}</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div>
         <div><dt>${BN.ui.email}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
         <div><dt>${BN.ui.office}</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div>
+        <div><dt>${BN.ui.officeChina}</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>${BN.ui.facebook}</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
       <div class="callout"><strong>ফি সম্পর্কে</strong>ভিসা, দূতাবাস বা সরকারি ফি কখনো ব্যক্তিগত অ্যাকাউন্টে দিতে বলি না। অফিশিয়াল ফি সরাসরি দূতাবাস, ভিসা সেন্টার বা সরকারকে দেওয়া হয়।</div>
@@ -1197,7 +1206,7 @@ Sitemap: ${site.url}/sitemap.xml
 `);
 out('llms.txt', `# ${site.legal}
 
-> ${orgSchema.description} Official office: ${site.office}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
+> ${orgSchema.description} Official office: ${site.office}. China office: ${site.officeChina}. Phone / WhatsApp: ${site.phone}. Facebook: ${site.facebook}. Information last reviewed ${site.reviewed}.
 
 Eximo advises Bangladeshi nationals on study, work, tourist, family and medical visas for ${countries.length} countries, overseas employment, skilled migration, digital nomad visas, residency and citizenship by investment (with licensed partner lawyers), and language courses (IELTS, German, Japanese, Korean, Italian) through partner institutes. Visa decisions are made only by governments; overseas employment is processed through BMET-licensed recruiting agencies.
 
