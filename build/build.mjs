@@ -400,7 +400,7 @@ const workerHelp = [
 function home() {
   const root = '';
   const services = [
-    ['scholarships.html', 'Study abroad & scholarships', 'University shortlists, funding searches and student visas for ${countries.length} destinations.'],
+    ['scholarships.html', 'Study abroad & scholarships', `University shortlists, funding searches and student visas for ${countries.length} destinations.`],
     ['work-abroad.html', 'Work abroad', 'Safe, verified routes to the Gulf, Asia and Europe — from Saudi Arabia to Italy.'],
     ['skilled-migration.html', 'Skilled migration', 'Points-based permanent residence in Canada, Australia, New Zealand, the UK and Germany.'],
     ['visas/tourist.html', 'Visit, family & medical visas', 'Tourist, Umrah, spouse, parent and treatment visas, prepared properly the first time.'],
@@ -437,7 +437,7 @@ function home() {
   </div>
 </section>
 
-<section class="sec" id="services" style="margin-top:96px">
+<section class="sec sec--flush" id="services">
   <div class="wrap">
     ${head('01', 'What we do', 'Eight services, <em>one advisor.</em>', 'The person who assesses your profile is the person who checks your file before it is submitted.')}
     ${serviceGrid(root, services)}
