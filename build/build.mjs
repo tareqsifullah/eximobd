@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   site, visaTypes, countries, faqs, workMarkets, departureSteps, skilledRoutes,
-  nomadVisas, investmentPrograms, languageCourses, officialSources, bmet,
+  nomadVisas, investmentPrograms, languageCourses, officialSources,
 } from './data.mjs';
 import * as BN from './bn.mjs';
 
@@ -325,7 +325,7 @@ const mbar = (root, bn) => `<nav class="mbar" aria-label="${bn ? 'দ্রু�
 
 // ---------- trust & reassurance ----------
 const trustStrip = (c, bn = false) => {
-  const src = [...(officialSources[c.slug] || []), ...((c.primary === 'work' || c.study === false) ? [bmet] : [])];
+  const src = officialSources[c.slug] || []; // BMET left out: its site's certificate currently fails in browsers
   const study = c.study !== false && c.facts && !Array.isArray(c.facts);
   const L = bn
     ? { rev: 'হালনাগাদ', revV: BN.ui.reviewed, chk: 'Eximo পরামর্শদাতা যাচাই করেছেন', bud: 'পড়াশোনার খরচ', budV: ['', 'কম', 'মাঝারি', 'বেশি'], intake: 'পরের ইনটেক', src: 'সরকারি উৎস' }
