@@ -128,6 +128,7 @@
   $$('[data-compare]').forEach(function (box) {
     var state = { goal: 'study', budget: 2 };
     var ielts = $('[data-ielts]', box), out = $('[data-results]', box);
+    function mark(step) { var li = $('[data-step="' + step + '"]', box); if (li) li.classList.add('is-done'); }
     $$('[data-opt]', box).forEach(function (grp) {
       var key = grp.getAttribute('data-opt');
       $$('button', grp).forEach(function (b) {
@@ -135,12 +136,13 @@
           $$('button', grp).forEach(function (x) { x.classList.remove('is-on'); });
           b.classList.add('is-on');
           state[key] = key === 'budget' ? Number(b.getAttribute('data-v')) : b.getAttribute('data-v');
+          mark(key);
           render();
         });
       });
     });
-    ielts.addEventListener('input', render);
-    $$('[data-pref]', box).forEach(function (c) { c.addEventListener('change', render); });
+    ielts.addEventListener('input', function () { mark('ielts'); render(); });
+    $$('[data-pref]', box).forEach(function (c) { c.addEventListener('change', function () { mark('pref'); render(); }); });
     function pref(k) { var el = $('[data-pref="' + k + '"]', box); return el && el.checked; }
     var strongJobs = ['uk', 'usa', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'singapore', 'japan', 'saudi-arabia', 'qatar', 'italy'];
 
@@ -175,6 +177,14 @@
       var list = pool.map(score).sort(function (a, b2) { return b2.pct - a.pct || a.c.cost - b2.c.cost; }).slice(0, 6);
       var key = state.goal === 'settle' ? 'work' : state.goal;
       out.innerHTML = list.map(function (r, i) {
+        if (i === 0) {
+          var p = r.pros.slice(0, 3), why = p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : (p[0] || 'a balanced option for your profile');
+          return '<div class="result result--top"><span class="rk">1</span><div><span class="top-tag">Best fit for you</span><h3>' + r.c.name + '</h3>' +
+            '<p class="why"><strong>Why this fit:</strong> ' + cap(why) + '.</p>' +
+            (r.cons.length ? '<p class="watch">Worth checking: ' + r.cons.slice(0, 2).join(' · ') + '</p>' : '') +
+            '<div class="top-actions"><a class="btn" href="' + root + 'contact.html#book">Discuss ' + r.c.name + ' with an advisor <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="' + root + 'countries/' + r.c.slug + '.html#' + key + '">Read the ' + r.c.name + ' guide</a></div></div>' +
+            '<div class="pct">' + r.pct + '%<small>match</small></div></div>';
+        }
         var text = cap(r.pros.slice(0, 3).join(' · ') || '—');
         if (r.cons.length) text += ' · <span class="neg">' + r.cons.slice(0, 2).join(' · ') + '</span>';
         return '<a class="result" href="' + root + 'countries/' + r.c.slug + '.html#' + key + '"><span class="rk">' + (i + 1) + '</span><div><h3>' + r.c.name + '</h3><p>' + text + '</p></div><div class="pct">' + r.pct + '%<small>match</small></div></a>';

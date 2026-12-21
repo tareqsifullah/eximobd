@@ -1645,3 +1645,29 @@ export const faqs = [
   ['Can Eximo help me get a second passport?', 'We advise on lawful citizenship- and residency-by-investment programmes and work with licensed lawyers and government-authorised agents in each programme country, who file the application. Funds must be legally sourced and moved in line with Bangladesh Bank foreign-exchange rules.'],
   ['What does a consultation cost?', 'The first consultation is free. After that, we explain service fees in writing before you commit to anything.'],
 ];
+
+// Official sources shown in each country page's trust strip. [label, url]
+export const officialSources = {
+  uk: [['GOV.UK — Visas and immigration', 'https://www.gov.uk/browse/visas-immigration']],
+  usa: [['U.S. Department of State — Visas', 'https://travel.state.gov/content/travel/en/us-visas.html']],
+  canada: [['Government of Canada — Immigration', 'https://www.canada.ca/en/services/immigration-citizenship.html']],
+  australia: [['Department of Home Affairs', 'https://immi.homeaffairs.gov.au/']],
+  germany: [['Make it in Germany', 'https://www.make-it-in-germany.com/en/'], ['German Embassy Dhaka', 'https://dhaka.diplo.de/']],
+  ireland: [['Irish Immigration Service', 'https://www.irishimmigration.ie/']],
+  'new-zealand': [['Immigration New Zealand', 'https://www.immigration.govt.nz/']],
+  malaysia: [['Immigration Department of Malaysia', 'https://www.imi.gov.my/'], ['Education Malaysia (EMGS)', 'https://educationmalaysia.gov.my/']],
+  japan: [['Ministry of Foreign Affairs of Japan — Visas', 'https://www.mofa.go.jp/j_info/visit/visa/index.html'], ['Immigration Services Agency', 'https://www.moj.go.jp/isa/']],
+  'south-korea': [['Korea Visa Portal', 'https://www.visa.go.kr/'], ['EPS (Employment Permit System)', 'https://www.eps.go.kr/']],
+  uae: [['ICP — Identity and Citizenship', 'https://icp.gov.ae/'], ['GDRFA Dubai', 'https://gdrfad.gov.ae/']],
+  singapore: [['Ministry of Manpower', 'https://www.mom.gov.sg/'], ['ICA Singapore', 'https://www.ica.gov.sg/']],
+  india: [['Indian Visa Online', 'https://indianvisaonline.gov.in/']],
+  thailand: [['Thai e-Visa', 'https://www.thaievisa.go.th/']],
+  'saudi-arabia': [['Saudi MOFA visa platform', 'https://visa.mofa.gov.sa/']],
+  qatar: [['Qatar Visa Center', 'https://www.qatarvisacenter.com/'], ['Qatar Ministry of Interior', 'https://portal.moi.gov.qa/']],
+  kuwait: [['Kuwait Ministry of Interior', 'https://www.moi.gov.kw/']],
+  maldives: [['Maldives Immigration', 'https://immigration.gov.mv/']],
+  italy: [['Visto per l’Italia (Foreign Ministry)', 'https://vistoperitalia.esteri.it/'], ['Italian Embassy Dhaka', 'https://ambdhaka.esteri.it/']],
+  romania: [['Romanian Immigration (IGI)', 'https://igi.mai.gov.ro/'], ['Romania eVisa', 'https://evisa.mae.ro/']],
+  china: [['Chinese Visa Application Service Center', 'https://www.visaforchina.cn/'], ['Campus China (CSC)', 'https://www.campuschina.org/']],
+};
+export const bmet = ['BMET (Bangladesh)', 'https://www.bmet.gov.bd/'];

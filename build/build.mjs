@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   site, visaTypes, countries, faqs, workMarkets, departureSteps, skilledRoutes,
-  nomadVisas, investmentPrograms, languageCourses,
+  nomadVisas, investmentPrograms, languageCourses, officialSources, bmet,
 } from './data.mjs';
 import * as BN from './bn.mjs';
 
@@ -323,14 +323,34 @@ const procChip = (time, bn = false) => `<div class="vchips"><span class="chip">$
 
 const mbar = (root, bn) => `<nav class="mbar" aria-label="${bn ? 'দ্রুত যোগাযোগ' : 'Quick contact'}" data-mbar><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${ic('chat')}<span>WhatsApp</span></a><a href="tel:${tel}">${ic('phone')}<span>${bn ? 'কল' : 'Call'}</span></a><a class="is-main" href="${root}${bn ? 'bn/' : ''}contact.html#book">${ic('calendar')}<span>${bn ? 'পরামর্শ নিন' : 'Book'}</span></a></nav>`;
 
+// ---------- trust & reassurance ----------
+const trustStrip = (c, bn = false) => {
+  const src = [...(officialSources[c.slug] || []), ...((c.primary === 'work' || c.study === false) ? [bmet] : [])];
+  const study = c.study !== false && c.facts && !Array.isArray(c.facts);
+  const L = bn
+    ? { rev: 'হালনাগাদ', revV: BN.ui.reviewed, chk: 'Eximo পরামর্শদাতা যাচাই করেছেন', bud: 'পড়াশোনার খরচ', budV: ['', 'কম', 'মাঝারি', 'বেশি'], intake: 'পরের ইনটেক', src: 'সরকারি উৎস' }
+    : { rev: 'Reviewed', revV: site.reviewed, chk: 'Checked by an Eximo advisor', bud: 'Study budget', budV: ['', 'Lower', 'Mid-range', 'Higher'], intake: 'Next intake', src: 'Official sources' };
+  return `<div class="trust">
+      <span class="t-item">${ic('calendar')}<span><small>${L.rev}</small>${L.revV}</span></span>
+      <span class="t-item">${ic('shield')}<span><small>${bn ? 'যাচাই' : 'Verified'}</small>${L.chk}</span></span>
+      ${study && c.cost ? `<span class="t-item">${ic('info')}<span><small>${L.bud}</small>${L.budV[c.cost]}</span></span>` : ''}
+      ${src.length ? `<span class="t-item t-src">${ic('globe')}<span><small>${L.src}</small>${src.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</span></span>` : ''}
+    </div>`;
+};
+const nextSteps = (bn = false) => {
+  const items = bn
+    ? [['১', 'আমরা আপনার বার্তা পড়ি', 'এক কার্যদিবসের মধ্যে একজন পরামর্শদাতা হোয়াটসঅ্যাপ বা ফোনে উত্তর দেন।'], ['২', 'বিনামূল্যে প্রথম পরামর্শ', 'আপনার প্রোফাইল দেখে সৎভাবে জানাই কোন পথ বাস্তবসম্মত।'], ['৩', 'লিখিত পরিকল্পনা ও ফি', 'কাজ শুরুর আগে ধাপ, সময় ও খরচ লিখিতভাবে পান।']]
+    : [['1', 'We read your message', 'An advisor replies on WhatsApp or by phone within one working day.'], ['2', 'Free first consultation', 'We review your profile and tell you honestly which routes are realistic.'], ['3', 'Written plan and fees', 'You get the steps, timeline and costs in writing before any work starts.']];
+  return `<div class="nexts"><p class="label" style="margin-bottom:18px">${bn ? 'এরপর যা হবে' : 'What happens next'}</p><ol>${items.map(([n, t, d]) => `<li><span class="n">${n}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}</ol></div>`;
+};
 // ---------- shared blocks ----------
-const phead = ({ root, crumbs, label, h1, lede, extra = '' }) => `
+const phead = ({ root, crumbs, label, h1, lede, extra = '', review = true }) => `
 <section class="phead">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}index.html">Home</a>${crumbs.map((c) => `<span aria-hidden="true">/</span>${c}`).join('')}</nav>
     <div class="phead-grid">
       <div><span class="label">${label}</span><h1>${h1}</h1></div>
-      <div><p class="lede">${lede}</p><p class="small" style="margin:18px 0 0">Last reviewed: ${site.reviewed}</p></div>
+      <div><p class="lede">${lede}</p>${review ? `<p class="small" style="margin:18px 0 0">Last reviewed: ${site.reviewed}</p>` : ''}</div>
     </div>
     ${extra}
   </div>
@@ -367,7 +387,7 @@ const consultForm = (id = 'book') => `
     <div class="fld"><label for="f-goal">Interested in</label><select class="in" id="f-goal" name="goal">${visaTypes.map((v) => `<option>${v.title}</option>`).join('')}<option>Work abroad</option><option>Skilled migration</option><option>Digital nomad visa</option><option>Residency / second citizenship</option><option>Language course</option><option>Scholarships</option><option>Career counselling</option></select></div>
     <div class="fld"><label for="f-country">Destination</label><select class="in" id="f-country" name="country"><option>Not decided</option>${countries.map((c) => `<option>${c.name}</option>`).join('')}</select></div>
     <div class="fld full"><label for="f-msg">Your background (optional)</label><textarea class="in" id="f-msg" name="message" placeholder="e.g. BSc in Civil Engineering, 4 years’ experience, IELTS 7.0"></textarea></div>
-    <div class="full"><button class="btn" type="submit">Send via WhatsApp ${A}</button><p class="small" style="margin-top:14px">Opens WhatsApp with your details filled in. We use them only to respond to you.</p></div>
+    <div class="full form-send"><button class="btn" type="submit">Send via WhatsApp ${A}</button><p class="trust-note">${ic('shield')}<span><strong>Private and free.</strong> Your details go only to our advisors, are used only to reply to you and are never shared or sold.</span></p></div>
   </form>
   <div class="form-done" aria-live="polite"><h3>Almost done — press send in WhatsApp.</h3><p class="muted" style="margin-top:10px">Your details are ready in a WhatsApp message to our advisors. If it didn’t open, <a class="tlink" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">open WhatsApp</a>.</p></div>
 </div>`;
@@ -375,6 +395,7 @@ const consultForm = (id = 'book') => `
 const compareTool = () => `
 <div class="compare" data-compare>
   <form onsubmit="return false">
+    <ol class="cprog" aria-label="Your answers"><li data-step="goal">Goal</li><li data-step="budget">Budget</li><li data-step="ielts">English</li><li data-step="pref">Priorities</li></ol>
     <div class="ctrl"><span class="ctrl-label">Main goal</span><div class="opts" data-opt="goal"><button type="button" class="is-on" data-v="study">Study</button><button type="button" data-v="work">Work</button><button type="button" data-v="settle">Settle</button></div></div>
     <div class="ctrl"><span class="ctrl-label">Yearly budget</span><div class="opts" data-opt="budget"><button type="button" data-v="1">Under ৳15L</button><button type="button" class="is-on" data-v="2">৳15–35L</button><button type="button" data-v="3">৳35L+</button></div></div>
     <div class="ctrl"><div class="range-head"><label class="ctrl-label" for="c-ielts" style="margin:0">IELTS or equivalent</label><output data-ielts-val>6.5</output></div><input id="c-ielts" type="range" min="0" max="9" step="0.5" value="6.5" data-ielts><div class="range-ends"><span>No test yet</span><span>9.0</span></div></div>
@@ -416,10 +437,9 @@ function home() {
       <div><span class="label">${site.name} · Genova, Italy</span><h1>Considered advice for a life <em>abroad.</em></h1></div>
       <div class="hero-aside">
         <p class="lede">We help students, workers and professionals choose where to go, how to fund it and which visa gets them there — then prepare every document with care.</p>
-        <div class="hero-actions"><a class="btn" href="contact.html#book">Book a consultation ${A}</a><a class="btn btn--line" href="#services">Our services</a></div>
+        <div class="hero-actions"><a class="btn" href="contact.html#book">Book a free consultation ${A}</a></div>
       </div>
     </div>
-    ${goalChips(Object.fromEntries(visaTypes.map((v) => [v.key, v.label])), 'study', 'Choose your goal')}
     <div class="finder" data-finder data-root="${root}">
       <span class="f-label">Find your route</span>
       <span>I’d like to</span>
@@ -429,6 +449,11 @@ function home() {
       <a class="btn f-go" href="#" data-f-link>View route ${A}</a>
     </div>
     <div class="finder-meta" aria-live="polite"><span><strong data-f-name></strong></span><span data-f-time></span></div>
+  </div>
+</section>
+
+<section class="sec sec--flush figs">
+  <div class="wrap">
     <div class="figures">
       <div><strong data-count="1.13" data-dec="2" data-suf="m">1.13m</strong><span>Bangladeshis left for overseas jobs in 2025</span><small>Source: BMET</small></div>
       <div><strong data-count="${countries.length}">${countries.length}</strong><span>Destinations we advise on, each across five visa categories</span></div>
@@ -533,7 +558,7 @@ function countryPage(c) {
   }).join('');
   const facts = `<dl class="facts">${factsOf(c).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const body = `
-${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, `<span>${c.name}</span>`], label: `${regions.find(([r]) => r === c.region)[1]} · Visa guide for Bangladeshi nationals`, h1: c.name, lede: c.intro, extra: facts })}
+${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, `<span>${c.name}</span>`], label: `${regions.find(([r]) => r === c.region)[1]} · Visa guide for Bangladeshi nationals`, h1: c.name, lede: c.intro, extra: trustStrip(c) + facts, review: false })}
 <div class="tabs-bar"><div class="wrap"><div class="tabs" role="tablist" aria-label="Visa types">
   ${visaTypes.map((vt) => `<button class="tab" role="tab" id="tab-${vt.key}" aria-controls="${vt.key}" aria-selected="${vt.key === primary}" data-tab="${vt.key}">${ic(vt.key)}<span>${vt.label}</span></button>`).join('')}
 </div></div></div>
@@ -913,6 +938,7 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
         <div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
+      ${nextSteps()}
       <div class="callout"><strong>A note on fees</strong>We never ask you to pay visa, embassy or government fees into a personal account. Official fees are paid to the embassy, visa centre or government directly.</div>
     </div>
     ${consultForm()}
@@ -939,13 +965,13 @@ visaTypes.forEach((v) => out(`visas/${v.key}.html`, visaPage(v)));
 
 
 // ---------- Bangla pages (/bn/) ----------
-const bnPhead = ({ root, crumb, label, h1, lede, extra = '' }) => `
+const bnPhead = ({ root, crumb, label, h1, lede, extra = '', review = true }) => `
 <section class="phead">
   <div class="wrap">
     <nav class="crumbs" aria-label="ব্রেডক্রাম্ব"><a href="${root}bn/index.html">${BN.ui.home}</a><span aria-hidden="true">/</span><span>${crumb}</span></nav>
     <div class="phead-grid">
       <div><span class="label">${label}</span><h1>${h1}</h1></div>
-      <div><p class="lede">${lede}</p><p class="small" style="margin:18px 0 0">${BN.ui.lastReviewed}: ${BN.ui.reviewed}</p></div>
+      <div><p class="lede">${lede}</p>${review ? `<p class="small" style="margin:18px 0 0">${BN.ui.lastReviewed}: ${BN.ui.reviewed}</p>` : ''}</div>
     </div>
     ${extra}
   </div>
@@ -971,7 +997,7 @@ const bnForm = () => `
     <div class="fld"><label for="f-goal">আগ্রহের বিষয়</label><select class="in" id="f-goal" name="goal">${BN.goalsBn.map((g) => `<option>${g}</option>`).join('')}</select></div>
     <div class="fld"><label for="f-country">দেশ</label><select class="in" id="f-country" name="country"><option>এখনো ঠিক করিনি</option>${countriesBnOrder.map((c) => `<option>${BN.countryNames[c.slug]}</option>`).join('')}</select></div>
     <div class="fld full"><label for="f-msg">আপনার সম্পর্কে (ঐচ্ছিক)</label><textarea class="in" id="f-msg" name="message" placeholder="যেমন: বিএসসি সিভিল ইঞ্জিনিয়ারিং, ৪ বছরের অভিজ্ঞতা, IELTS ৬.৫"></textarea></div>
-    <div class="full"><button class="btn" type="submit">হোয়াটসঅ্যাপে পাঠান ${A}</button><p class="small" style="margin-top:14px">আপনার তথ্যসহ হোয়াটসঅ্যাপ খুলবে। তথ্য শুধু আপনাকে উত্তর দিতে ব্যবহার করা হয়।</p></div>
+    <div class="full form-send"><button class="btn" type="submit">হোয়াটসঅ্যাপে পাঠান ${A}</button><p class="trust-note">${ic('shield')}<span><strong>গোপনীয় ও বিনামূল্যে।</strong> আপনার তথ্য শুধু আমাদের পরামর্শদাতারা দেখেন, শুধু আপনাকে উত্তর দিতে ব্যবহার হয়, কখনো কারও সঙ্গে শেয়ার বা বিক্রি করা হয় না।</span></p></div>
   </form>
   <div class="form-done" aria-live="polite"><h3>প্রায় শেষ — হোয়াটসঅ্যাপে “সেন্ড” চাপুন।</h3><p class="muted" style="margin-top:10px">আপনার তথ্য আমাদের পরামর্শদাতাদের কাছে হোয়াটসঅ্যাপ মেসেজে তৈরি আছে। না খুললে <a class="tlink" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">এখানে হোয়াটসঅ্যাপ খুলুন</a>।</p></div>
 </div>`;
@@ -990,10 +1016,9 @@ function bnHome() {
       <div><span class="label">${site.name} · জেনোভা, ইতালি</span><h1>বিদেশে নতুন জীবনের জন্য <em>নির্ভরযোগ্য পরামর্শ।</em></h1></div>
       <div class="hero-aside">
         <p class="lede">কোথায় যাবেন, খরচ কীভাবে সামলাবেন, আর কোন ভিসায় যাবেন — শিক্ষার্থী, কর্মী ও পেশাজীবীদের এসব সিদ্ধান্তে আমরা সাহায্য করি, তারপর প্রতিটি কাগজ যত্ন নিয়ে প্রস্তুত করি।</p>
-        <div class="hero-actions"><a class="btn" href="contact.html#book">${BN.ui.book} ${A}</a><a class="btn btn--line" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.messageWa}</a></div>
+        <div class="hero-actions"><a class="btn" href="contact.html#book">${BN.ui.book} ${A}</a></div>
       </div>
     </div>
-    ${goalChips(BN.visaLabels, 'work', 'উদ্দেশ্য বেছে নিন')}
     <div class="finder" data-finder data-bn="${Object.keys(BN.countriesBn).join(',')}">
       <span class="f-label">আপনার পথ খুঁজুন</span>
       <span>আমি যেতে চাই</span>
@@ -1002,9 +1027,14 @@ function bnHome() {
       <a class="btn f-go" href="#" data-f-link>দেখুন ${A}</a>
     </div>
     <p class="small" style="margin-top:12px">${bnDigits(Object.keys(BN.countriesBn).length)}টি দেশের গাইড বাংলায় আছে; বাকি দেশগুলোর বিস্তারিত ইংরেজিতে।</p>
+  </div>
+</section>
+
+<section class="sec sec--flush figs">
+  <div class="wrap">
     <div class="figures">
       <div><strong>১১.৩ লাখ</strong><span>বাংলাদেশি ২০২৫ সালে বিদেশে চাকরি নিয়ে গেছেন</span><small>উৎস: BMET</small></div>
-      <div><strong>২০</strong><span>দেশ নিয়ে আমরা পরামর্শ দিই, প্রতিটিতে পাঁচ ধরনের ভিসা</span></div>
+      <div><strong>${bnDigits(countries.length)}</strong><span>দেশ নিয়ে আমরা পরামর্শ দিই, প্রতিটিতে পাঁচ ধরনের ভিসা</span></div>
       <div><strong>১০১</strong><span>দেশের সঙ্গে বাংলাদেশ দ্বৈত নাগরিকত্ব অনুমোদন করে</span><small>উৎস: স্বরাষ্ট্র মন্ত্রণালয়</small></div>
     </div>
   </div>
@@ -1114,6 +1144,7 @@ ${bnPhead({ root, crumb: BN.ui.contact, label: BN.ui.contact, h1: 'আপনা�
         <div><dt>${BN.ui.officeChina}</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div>
         <div><dt>${BN.ui.facebook}</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div>
       </dl>
+      ${nextSteps(true)}
       <div class="callout"><strong>ফি সম্পর্কে</strong>ভিসা, দূতাবাস বা সরকারি ফি কখনো ব্যক্তিগত অ্যাকাউন্টে দিতে বলি না। অফিশিয়াল ফি সরাসরি দূতাবাস, ভিসা সেন্টার বা সরকারকে দেওয়া হয়।</div>
     </div>
     ${bnForm()}
@@ -1157,7 +1188,7 @@ function bnCountry(slug) {
   }).join('');
   const facts = `<dl class="facts">${d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const body = `
-${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংলাদেশি নাগরিকদের ভিসা গাইড`, h1: name, lede: d.intro, extra: facts })}
+${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংলাদেশি নাগরিকদের ভিসা গাইড`, h1: name, lede: d.intro, extra: trustStrip(c, true) + facts, review: false })}
 <div class="tabs-bar"><div class="wrap"><div class="tabs" role="tablist" aria-label="ভিসার ধরন">
   ${order.map((k) => `<button class="tab" role="tab" id="tab-${k}" aria-controls="${k}" aria-selected="${k === primary}" data-tab="${k}">${ic(k)}<span>${BN.visaLabels[k]}</span></button>`).join('')}
 </div></div></div>
