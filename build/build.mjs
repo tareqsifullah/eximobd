@@ -10,7 +10,9 @@ import * as BN from './bn.mjs';
 import {
   EU_REVIEWED, EU_REVIEWED_BN, workStatus, shortStay, longStay, europeCountries, europeExisting, europeSmall, europeFaqs, europeFaqsBn,
 } from './europe.mjs';
+import { europeBn } from './europe-bn.mjs';
 
+Object.assign(BN.countriesBn, europeBn);
 for (const c of europeCountries) {
   countries.push(c);
   BN.countryNames[c.slug] = c.bn;
@@ -157,7 +159,7 @@ const bnChrome = {
         <a class="brand" href="${root}bn/index.html"><img src="${root}assets/img/logo-68.jpg" alt="" width="34" height="34"><span>${site.name}</span></a>
         <p>${BN.ui.footerAbout}</p>
       </div>
-      <div><p class="f-h">${BN.ui.fCountries}</p><ul>${bnGuides.map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
       <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
@@ -548,8 +550,16 @@ function home() {
 }
 
 // Where Bangladeshis lodge each kind of file, and whether the work route is open today
-function whereBox(c) {
+function whereBox(c, bn = false) {
   if (!c.researched) return '';
+  if (bn) {
+    const d = BN.countriesBn[c.slug];
+    return `<div class="where">
+      <div><small>স্বল্পমেয়াদি সফর (সর্বোচ্চ ৯০ দিন)</small><strong>${shortStay[c.short].bn}</strong></div>
+      <div><small>কাজ, পড়াশোনা বা পরিবারের ফাইল</small><strong>${longStay[c.long].bn}</strong><p>${d.longText}</p></div>
+      <div><small>বাংলাদেশিদের কাজের পথ</small><strong class="status${workStatus[c.work].cls}">${workStatus[c.work].bn}</strong><p>${d.workText}</p></div>
+    </div>`;
+  }
   return `<div class="where">
       <div><small>Short visit (up to 90 days)</small><strong>${shortStay[c.short].en}</strong></div>
       <div><small>Work, study or family file</small><strong>${longStay[c.long].en}</strong><p>${c.longText}</p></div>
@@ -1285,7 +1295,7 @@ function bnCountry(slug) {
   }).join('');
   const facts = `<dl class="facts">${d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const body = `
-${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংলাদেশি নাগরিকদের ভিসা গাইড`, h1: name, lede: d.intro, extra: trustStrip(c, true) + facts, review: false })}
+${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংলাদেশি নাগরিকদের ভিসা গাইড`, h1: name, lede: d.intro, extra: trustStrip(c, true) + facts + whereBox(c, true), review: false })}
 <div class="tabs-bar"><div class="wrap"><div class="tabs" role="tablist" aria-label="ভিসার ধরন">
   ${order.map((k) => `<button class="tab" role="tab" id="tab-${k}" aria-controls="${k}" aria-selected="${k === primary}" data-tab="${k}">${ic(k)}<span>${BN.visaLabels[k]}</span></button>`).join('')}
 </div></div></div>

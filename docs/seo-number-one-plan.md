@@ -27,7 +27,7 @@ These timings are estimates, not promises. The first three rows are where a new 
 
 Nothing else can be judged until this is done.
 
-- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (88 pages)
+- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (98 pages)
 - [ ] In Search Console, request indexing for: home, `/europe.html`, `/bn/europe.html`, `/work-abroad.html`, `/bn/work-abroad.html`, Italy, Saudi Arabia, Poland, Portugal, Malta
 - [ ] **Google Analytics 4**: send me the `G-…` ID
 - [ ] **Bing Webmaster Tools**: import from Search Console (also feeds ChatGPT search)
@@ -68,7 +68,7 @@ One good page a week beats fifty thin ones. Google's spam policy targets pages m
 14. Which skills pay abroad: nursing, welding, driving, IT, care
 15. CV and interview guide for Gulf and European jobs
 
-**Months 4–6: follow the data.** Use Search Console to find searches where you sit in positions 5–20, and improve those pages first. Translate the ten Europe guides with the most views into Bangla.
+**Months 4–6: follow the data.** Use Search Console to find searches where you sit in positions 5–20, and improve those pages first. Ten Europe guides are already in Bangla (Poland, Portugal, Greece, Malta, Bulgaria, France, Sweden, Finland, Netherlands, Hungary); translate more as views show demand.
 
 ## Phase 4: earn links and mentions (ongoing)
 

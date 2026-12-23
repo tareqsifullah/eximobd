@@ -646,7 +646,7 @@ html[lang=bn] .t-item small { letter-spacing: .02em; text-transform: none; font-
 .rgn summary { cursor: pointer; padding: 20px 0; font-family: var(--serif); font-size: 1.35rem; }
 .rgn summary small { font: 400 .82rem/1 var(--sans); color: var(--soft); margin-left: 10px; }
 .dd-all { font-weight: 500; }
-.dd--bn { max-height: 74vh; overflow-y: auto; }
+.dd--bn { min-width: 440px; display: grid; grid-template-columns: 1fr 1fr; }
 .figures--eu { margin-top: 36px; }
 .small-states { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 0; }
 .small-states div { padding: 18px 0; border-top: 1px solid var(--rule); }
