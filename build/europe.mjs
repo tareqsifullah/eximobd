@@ -456,7 +456,7 @@ export const europeCountries = [
     facts: { intakes: 'August', postStudy: '12 months to find work', test: 'IELTS 6.0–6.5', currency: 'NOK' },
     visas: {
       work: { name: 'Skilled worker residence permit', summary: 'For one employer, based on your education or trade.', points: ['Full-time job offer', 'Completed vocational training, degree or special skills', 'Pay at normal Norwegian or collective level', 'Authorisation for health jobs', 'UDI checklist documents'], note: 'Unskilled jobs do not qualify, apart from limited seasonal work.', time: 'About 1–3 months' },
-      study: { name: 'Study permit', summary: 'For full-time university study.', points: ['Admission letter', 'Living funds held in a Norwegian or university account', 'Tuition payment', 'Housing', 'Intention and academic progress'], note: 'Guides give between NOK 151,690 and NOK 170,368 a year for living costs. Use the amount UDI shows for your study year.', time: 'About 2–3 months' },
+      study: { name: 'Study permit', summary: 'For full-time university study.', points: ['Admission letter', 'Living funds held in a Norwegian or university account', 'Tuition payment', 'Housing', 'Intention and academic progress'], note: 'UDI asks for at least NOK 170,368 a year (NOK 15,488 a month) for living costs. Tuition is extra.', time: 'About 2–3 months' },
       tourist: sch('Denmark decides Norway’s short-stay visas in Dhaka.'),
       family: fam('Family immigration', ['Sponsor’s income above UDI’s limit', 'Both partners aged 24 or over in many cases'], 'Skilled workers’ families can apply together with the worker.', 'Up to 12 months'),
       medical: med('Schengen visa for treatment', 'Private care is limited and costly. Compare with Germany or Türkiye.'),

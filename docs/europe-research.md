@@ -34,3 +34,21 @@ Guide text lives in `build/europe.mjs`. Confidence matters more than detail: re-
 - **Italy**: old (pre-October 2024) authorisations largely rejected, new ones processed ([ambassador, September 2026](https://ambdhaka.esteri.it/en/news/dall_ambasciata/2026/09/interview-with-the-italian-ambassador-to-bangladesh-antonio-alessandro-with-kaler-kantho/)). 2027 click days: [Studio Vasca](https://www.studiovascasrl.it/decreto-flussi-2027-precompilazione-click-day/)
 - **Secondary sources only**: BMET Tk 5,500 fee and free card ([UA Visa BD](https://uavisa-bd.com/library/official-requirements/bmet-clearance)); appeal periods; Indian visa processing fee; current availability of the Indian double-entry visa
 - **General knowledge**: how to read each refusal reason; Malta single-permit steps
+
+## Student and career guides (24 December 2026)
+
+Sources are listed on each guide and in `build/articles.mjs`.
+
+**Read on official pages:** UK (£1,570 / £1,203), Australia (AUD 29,710), Denmark (DKK 7,426 a month), Norway (NOK 170,368), Sweden's June 2026 rules, Stipendium Hungaricum deadline (1 February 2027), World Bank scholarship windows, Australian Genuine Student rules, Oxford Brookes gap guidance.
+
+**Seen only in search summaries of the official page (the page blocked us):** Finland €800 a month, Germany €11,904, JFT-Basic / JLPT N4 rule, German B2 for nurses, the Italian VFS document checklists, Sweden's SEK 10,656.
+
+**Secondary sources only:** Canada CA$23,448 (CIC News, quoting IRCC), Finland's 2027 changes and Danish work hours (Nordisk Post), Bangladesh Bank student-file rules (FICC), Italian income thresholds and 150-day limit (Studio Immigrato and other law firms), Chinese scholarship date (Financial Express), Swedish Institute dates, Takamol fee and five-year validity, all "expected" scholarship windows.
+
+**General knowledge, not sourced:** care-Japanese test for care workers, most CV and interview advice, consent papers for children, sponsor-paper list.
+
+**Re-check by date**
+- January 2027: Italian income base, Swedish monthly amount, Stipendium Hungaricum and Chinese deadlines passed
+- February 2027: Türkiye, Korea and Australia Awards windows confirmed or changed
+- April and October 2027: Finland's new rules in force
+- Taka conversions: each quarter, or when the rate moves more than 3%

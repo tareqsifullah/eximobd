@@ -657,6 +657,7 @@ tr[hidden] { display: none !important; }
 
 /* ---------- Practical guides ---------- */
 .art-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 20px; }
+.art-group + .art-group { margin-top: 48px; }
 .art-cards a { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: border-color .2s, transform .2s; }
 .art-cards a:hover { border-color: var(--navy); transform: translateY(-2px); }
 .art-cards small { color: var(--soft); font-size: .8rem; }

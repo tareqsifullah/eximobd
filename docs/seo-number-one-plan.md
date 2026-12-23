@@ -27,7 +27,7 @@ These timings are estimates, not promises. The first three rows are where a new 
 
 Nothing else can be judged until this is done.
 
-- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (112 pages)
+- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (126 pages)
 - [ ] In Search Console, request indexing for: home, `/europe.html`, `/bn/europe.html`, `/work-abroad.html`, `/bn/work-abroad.html`, Italy, Saudi Arabia, Poland, Portugal, Malta
 - [ ] **Google Analytics 4**: send me the `G-…` ID
 - [ ] **Bing Webmaster Tools**: import from Search Console (also feeds ChatGPT search)
@@ -56,17 +56,17 @@ One good page a week beats fifty thin ones. Google's spam policy targets pages m
 
 **Month 2: students**
 6. Study in Europe without IELTS: what is true (done, EN + BN)
-7. Bank statement and sponsor rules by country, in BDT
-8. Fully funded scholarships calendar for Bangladeshis
-9. Study gap explained: how to write it
-10. Denmark, Sweden and Finland compared after the 2026 changes
+7. Bank statement and sponsor rules by country, in BDT (done, EN + BN)
+8. Fully funded scholarships calendar for Bangladeshis (done, EN + BN)
+9. Study gap explained: how to write it (done, EN + BN)
+10. Denmark, Sweden and Finland compared after the 2026 changes (done, EN + BN)
 
 **Month 3: Italy and careers**
 11. Decreto Flussi step by step, with click-day dates (done, EN + BN)
 12. Nulla osta check (done, inside item 11)
-13. Family reunification in Italy (Bangla and Italian)
-14. Which skills pay abroad: nursing, welding, driving, IT, care
-15. CV and interview guide for Gulf and European jobs
+13. Family reunification in Italy (done, EN + BN; Italian version not written)
+14. Which skills pay abroad: nursing, welding, driving, IT, care (done, EN + BN)
+15. CV and interview guide for Gulf and European jobs (done, EN + BN)
 
 **Months 4–6: follow the data.** Use Search Console to find searches where you sit in positions 5–20, and improve those pages first. Ten Europe guides are already in Bangla (Poland, Portugal, Greece, Malta, Bulgaria, France, Sweden, Finland, Netherlands, Hungary); translate more as views show demand.
 

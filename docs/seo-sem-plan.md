@@ -22,7 +22,7 @@ Audit: Lighthouse 12 (mobile), 22 Nov 2026.
 ### Technical SEO
 - [x] Keyword-led titles and meta descriptions on every page ("… Visa from Bangladesh", "Work Abroad from Bangladesh", etc.)
 - [x] Canonical URLs on www.eximobd.com, Open Graph + Twitter tags, share image
-- [x] `sitemap.xml` (112 URLs) and `robots.txt`
+- [x] `sitemap.xml` (126 URLs) and `robots.txt`
 - [x] Custom 404 page (noindex)
 - [x] Heading hierarchy and colour-contrast fixes
 - [x] Country pages labelled "Visa guide for Bangladeshi nationals"

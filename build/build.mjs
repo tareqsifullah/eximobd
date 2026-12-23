@@ -64,6 +64,7 @@ const studyLinks = [
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
   ['career-counselling.html', 'Career counselling', 'Choose the course for the career'],
+  ['guides/scholarship-deadlines-2027.html', 'Scholarship calendar', 'What closes when in 2027'],
   ['guides/study-in-europe-without-ielts.html', 'Europe without IELTS', 'What is actually true'],
 ];
 
@@ -917,6 +918,7 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Scholarships</span>'], lab
     ${head('01', 'Awards we support', 'Major <em>scholarships.</em>', 'Coverage and eligibility change each cycle. Check the current call with us before you apply.')}
     <div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr><th>Scholarship</th><th>Country</th><th>Level</th><th>Typically covers</th></tr></thead>
     <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td data-h="Country">${r[1]}</td><td data-h="Level">${r[2]}</td><td data-h="Covers">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="callout"><strong>Which ones are open now?</strong><a class="tlink" href="guides/scholarship-deadlines-2027.html">See the 2027 deadline calendar</a></div>
   </div>
 </section>
 <section class="sec sec--tint">
@@ -1080,10 +1082,10 @@ const artHref = (a, bn) => `${bn ? 'bn/' : ''}guides/${a.slug}.html`;
 const artCards = (root, bn, list) => `<div class="art-cards">${list.map((a) => { const d = a[bn ? 'bn' : 'en']; return `<a href="${root}${artHref(a, bn)}"><span class="svc-ic">${ic(a.topic === 'apply' ? 'passport' : a.topic)}</span><small>${artTopics[a.topic][bn ? 1 : 0]}</small><h3>${d.short}</h3><p>${d.lede}</p>${A}</a>`; }).join('')}</div>`;
 // Country and topic pages that should point at a guide
 const artFor = (slug) => ({
-  italy: ['italy-decreto-flussi-2027', 'check-european-work-permit'], romania: ['check-european-work-permit', 'bmet-clearance-europe'],
+  italy: ['italy-decreto-flussi-2027', 'italy-family-reunification'], romania: ['check-european-work-permit', 'bmet-clearance-europe'],
   poland: ['check-european-work-permit', 'india-double-entry-visa-new-delhi'], portugal: ['india-double-entry-visa-new-delhi', 'check-european-work-permit'],
   malta: ['check-european-work-permit', 'bmet-clearance-europe'], hungary: ['study-in-europe-without-ielts', 'check-european-work-permit'],
-  finland: ['india-double-entry-visa-new-delhi', 'study-in-europe-without-ielts'], sweden: ['study-in-europe-without-ielts', 'schengen-visa-refusal-bangladesh'],
+  finland: ['denmark-sweden-finland-norway', 'india-double-entry-visa-new-delhi'], sweden: ['denmark-sweden-finland-norway', 'study-in-europe-without-ielts'], denmark: ['denmark-sweden-finland-norway', 'bank-statement-student-visa'], norway: ['denmark-sweden-finland-norway', 'bank-statement-student-visa'], germany: ['bank-statement-student-visa', 'skills-in-demand-abroad'], uk: ['bank-statement-student-visa', 'study-gap-explained'],
   france: ['schengen-visa-refusal-bangladesh', 'study-in-europe-without-ielts'], netherlands: ['schengen-visa-refusal-bangladesh', 'study-in-europe-without-ielts'],
   serbia: ['bmet-clearance-europe', 'check-european-work-permit'], moldova: ['bmet-clearance-europe', 'check-european-work-permit'], 'north-macedonia': ['bmet-clearance-europe', 'check-european-work-permit'],
   austria: ['india-double-entry-visa-new-delhi', 'schengen-visa-refusal-bangladesh'],
@@ -1098,7 +1100,7 @@ function articlePage(a, bn) {
     ? { up: 'হালনাগাদ', based: 'তথ্যের ভিত্তি', basedV: 'সরকারি ও সংবাদ উৎস থেকে; আবেদনের আগে নিশ্চিত করুন', ans: 'সংক্ষেপে উত্তর', on: 'এই পেজে', faq: 'প্রশ্ন ও উত্তর', src: 'উৎস', more: 'আরও গাইড', see: 'সংশ্লিষ্ট পেজ', cta: 'কাগজ নিয়ে <em>সন্দেহ আছে?</em>', ctaP: 'টাকা দেওয়ার আগে আমাদের পাঠান। কোনটি ঠিক আর কোনটি ঠিক নয়, সোজাসুজি জানাব।' }
     : { up: 'Updated', based: 'Based on', basedV: 'Official pages and press reports; confirm before applying', ans: 'Short answer', on: 'On this page', faq: 'Questions', src: 'Sources', more: 'More guides', see: 'Related pages', cta: 'Not sure about <em>your papers?</em>', ctaP: 'Send them to us before you pay anyone. We will tell you plainly what looks right and what does not.' };
   const fix = (h) => h.replace(/"@\//g, `"${root}`);
-  const seeName = (h) => { const m = h.match(/^countries\/(.+)\.html$/); if (m) return bn ? BN.countryNames[m[1]] : countries.find((c) => c.slug === m[1]).name; if (h === 'europe.html') return bn ? 'ইউরোপের সব দেশ' : 'All of Europe'; if (h === 'work-abroad.html') return bn ? BN.ui.work : 'Work abroad'; const v = h.match(/^visas\/(.+)\.html$/); if (v) return bn ? `${BN.visaLabels[v[1]]} ভিসা (ইংরেজি)` : visaTypes.find((t) => t.key === v[1]).title; return (bn ? { 'scholarships.html': 'স্কলারশিপ (ইংরেজি)', 'languages.html': 'ভাষা কোর্স (ইংরেজি)' } : crumbNames)[h]; };
+  const seeName = (h) => { const m = h.match(/^countries\/(.+)\.html$/); if (m) return bn ? BN.countryNames[m[1]] : countries.find((c) => c.slug === m[1]).name; if (h === 'europe.html') return bn ? 'ইউরোপের সব দেশ' : 'All of Europe'; if (h === 'work-abroad.html') return bn ? BN.ui.work : 'Work abroad'; const v = h.match(/^visas\/(.+)\.html$/); if (v) return bn ? `${BN.visaLabels[v[1]]} ভিসা (ইংরেজি)` : visaTypes.find((t) => t.key === v[1]).title; return (bn ? { 'scholarships.html': 'স্কলারশিপ (ইংরেজি)', 'languages.html': 'ভাষা কোর্স (ইংরেজি)', 'career-counselling.html': 'ক্যারিয়ার কাউন্সেলিং (ইংরেজি)' } : crumbNames)[h]; };
   const crumbs = `<a href="${root}${bn ? 'bn/' : ''}guides.html">${bn ? 'জরুরি গাইড' : 'Guides'}</a>`;
   const strip = `<div class="trust"><span class="t-item">${ic('calendar')}<span><small>${T.up}</small>${artDateText(bn)}</span></span><span class="t-item">${ic('shield')}<span><small>${T.based}</small>${T.basedV}</span></span></div>`;
   const label = `${bn ? 'গাইড' : 'Guide'} · ${artTopics[a.topic][bn ? 1 : 0]}`;
@@ -1130,11 +1132,11 @@ function guidesPage(bn) {
     : phead({ root, crumbs: ['<span>Guides</span>'], label: 'For Bangladeshi applicants', h1: 'Read this <em>before you pay.</em>', lede: 'Straight answers to the questions that cost people the most money, with sources you can check.', review: false });
   const body = `
 ${top}
-<section class="sec sec--flush"><div class="wrap">${artCards(root, bn, articles)}</div></section>
+<section class="sec sec--flush"><div class="wrap">${Object.entries(artTopics).map(([k, t]) => `<div class="art-group"><h2 class="h4">${t[bn ? 1 : 0]}</h2>${artCards(root, bn, articles.filter((y) => y.topic === k))}</div>`).join('')}</div></section>
 ${(bn ? bnCta : cta)(root)}`;
   return layout({ lang: bn ? 'bn' : 'en', root, active: 'guides', path: bn ? 'bn/guides.html' : 'guides.html', body,
     title: bn ? `ভিসা ও বিদেশে কাজের জরুরি গাইড, বাংলাদেশিদের জন্য | ${site.name}` : `Visa & Work Abroad Guides for Bangladeshis | ${site.name}`,
-    description: bn ? 'ওয়ার্ক পারমিট যাচাই, BMET ছাড়পত্র, ভিসা রিজেক্ট, ইতালির ক্লিক ডে, দিল্লির অ্যাপয়েন্টমেন্ট ও IELTS ছাড়া পড়াশোনা নিয়ে সহজ গাইড।' : 'Plain guides on checking work permits, BMET clearance, Schengen refusals, Italy’s click days, New Delhi appointments and studying without IELTS.',
+    description: bn ? 'ওয়ার্ক পারমিট যাচাই, BMET ছাড়পত্র, ভিসা রিজেক্ট, ব্যাংক স্টেটমেন্ট, স্কলারশিপ, স্টাডি গ্যাপ, দক্ষতা ও সিভি নিয়ে সহজ গাইড।' : 'Plain guides for Bangladeshis on work permits, BMET clearance, visa refusals, bank statements, scholarships, study gaps, skills and CVs.',
     schema: [{ '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a[bn ? 'bn' : 'en'].short, url: pageUrl(artHref(a, bn)) })) }] });
 }
 
