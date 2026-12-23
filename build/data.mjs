@@ -1482,7 +1482,7 @@ export const countries = [
         name: 'Work visa (Decreto Flussi) & EU Blue Card',
         summary: 'Seasonal and non-seasonal work visas within annual government quotas, and the EU Blue Card for graduates.',
         points: ['Italian employer applies for a work authorisation (nulla osta) on the quota click-day', 'Nulla osta issued by the Sportello Unico per l\'Immigrazione', 'Visa application at the Italian Embassy in Dhaka with contract and housing', 'Residence permit (permesso di soggiorno) requested within 8 days of arrival', 'Blue Card: degree and qualifying salary'],
-        note: 'Italy has flagged forged documents in applications. A nulla osta is requested by the employer and is free — never buy one.',
+        note: 'Work authorisations issued before October 2024 were suspended for checks and many were later rejected; new ones are being processed. A nulla osta is requested by the employer and cannot be bought.',
         time: 'Months, tied to the quota cycle',
       },
       study: {
@@ -1518,17 +1518,17 @@ export const countries = [
   {
     slug: 'romania', flag: 'ro', name: 'Romania', region: 'Europe', primary: 'work',
     tagline: 'Employer-sponsored jobs in construction, logistics and food services inside the EU.',
-    intro: 'Romania issues work permits to non-EU workers each year and joined the Schengen area in 2025. Choose employers carefully — leaving for another EU country without authorisation puts your status at risk.',
-    facts: [['Route', 'Work permit + D/AM visa'], ['Schengen', 'Member since 2025'], ['Residence', 'Single permit'], ['Currency', 'RON']],
+    intro: 'Romania admits non-EU workers under a yearly quota (90,000 for 2026) and joined the Schengen area in 2025. Its hiring system changed in August 2026: one online application replaced the old work permit. Choose employers carefully — leaving for another EU country without authorisation puts your status at risk.',
+    facts: [['Route', 'WorkinRomania + D/AM visa'], ['Schengen', 'Member since 2025'], ['Residence', 'Single permit'], ['Currency', 'RON']],
     studyFacts: { intakes: 'October', postStudy: 'Up to 9 months to find work' },
     cost: 1, ielts: 5.5, pr: true, english: false,
     visas: {
       work: {
-        name: 'Work permit & long-stay work visa (D/AM)',
-        summary: 'Employer obtains a work permit; you then apply for a long-stay employment visa.',
-        points: ['Work permit issued to the employer by the General Inspectorate for Immigration', 'Long-stay employment visa (D/AM) application with the permit', 'Criminal record and medical certificates', 'Accommodation proof', 'Single residence permit after arrival'],
-        note: 'We review contracts and employer records before you pay any agency fee.',
-        time: 'About 1–3 months',
+        name: 'Long-stay work visa (D/AM1 & D/AM2)',
+        summary: 'The employer or an authorised agency files one application on WorkinRomania.gov.ro; you then apply for the visa. Since 8 August 2026 there is no separate work permit for new hires.',
+        points: ['Single application approved on WorkinRomania.gov.ro', 'D/AM2 for most jobs: occupation on the shortage list, through an authorised agency or employer', 'D/AM1 for highly qualified staff, filed by the employer', 'Visa application on the Romanian eViza portal, then the consulate (reported fee €300)', 'Legalised criminal record, travel medical insurance and passport', 'BMET clearance before departure'],
+        note: 'If someone shows you a new Romanian “work permit” for an application made after the change, treat it as a warning sign. Filing for D/AM2 jobs paused in September 2026 and reopened on 12 November.',
+        time: 'About 30 days for the application, then about 30 for the visa',
       },
       study: {
         name: 'Study visa',
@@ -1576,7 +1576,7 @@ export const workMarkets = [
   { name: 'Malaysia', slug: 'malaysia', figure: '—', status: 'Reopening announced 2026', sectors: 'Manufacturing, construction, plantation', route: 'Government-approved channel only' },
   { name: 'South Korea', slug: 'south-korea', figure: 'EPS quota', status: 'Open — G2G', sectors: 'Manufacturing, agriculture, shipbuilding', route: 'EPS-TOPIK via BOESL' },
   { name: 'Japan', slug: 'japan', figure: 'Growing', status: 'Open', sectors: 'Care, food service, construction, manufacturing', route: 'Specified Skilled Worker (JLPT N4 / JFT-Basic + skills test)' },
-  { name: 'Romania', slug: 'romania', figure: '—', status: 'Open', sectors: 'Construction, logistics, food services', route: 'Employer work permit + D/AM visa' },
+  { name: 'Romania', slug: 'romania', figure: '—', status: 'Open', sectors: 'Construction, logistics, food services', route: 'WorkinRomania application + D/AM visa' },
   { name: 'Oman', slug: null, figure: '—', status: 'Restricted since Oct 2023', sectors: 'Agriculture, fisheries (10,000-worker plan)', route: 'Limited government arrangement' },
 ];
 

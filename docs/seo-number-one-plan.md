@@ -27,7 +27,7 @@ These timings are estimates, not promises. The first three rows are where a new 
 
 Nothing else can be judged until this is done.
 
-- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (98 pages)
+- [ ] **Google Search Console**: verify the site, send me the code, submit `sitemap.xml` (112 pages)
 - [ ] In Search Console, request indexing for: home, `/europe.html`, `/bn/europe.html`, `/work-abroad.html`, `/bn/work-abroad.html`, Italy, Saudi Arabia, Poland, Portugal, Malta
 - [ ] **Google Analytics 4**: send me the `G-…` ID
 - [ ] **Bing Webmaster Tools**: import from Search Console (also feeds ChatGPT search)
@@ -49,21 +49,21 @@ One good page a week beats fifty thin ones. Google's spam policy targets pages m
 
 **Month 1: urgent questions, English and Bangla**
 1. Which European countries are open to Bangladeshi workers now (done: `/europe.html`, update monthly)
-2. How to check a European work permit is real, country by country
-3. BMET clearance for Europe: steps, delays, documents
-4. Indian double-entry visa for a New Delhi embassy appointment
-5. Schengen refusal: the reasons in Bangladesh and how to reapply
+2. How to check a European work permit is real, country by country (done, EN + BN)
+3. BMET clearance for Europe: steps, delays, documents (done, EN + BN)
+4. Indian double-entry visa for a New Delhi embassy appointment (done, EN + BN)
+5. Schengen refusal: the reasons in Bangladesh and how to reapply (done, EN + BN)
 
 **Month 2: students**
-6. Study in Europe without IELTS: what is true
+6. Study in Europe without IELTS: what is true (done, EN + BN)
 7. Bank statement and sponsor rules by country, in BDT
 8. Fully funded scholarships calendar for Bangladeshis
 9. Study gap explained: how to write it
 10. Denmark, Sweden and Finland compared after the 2026 changes
 
 **Month 3: Italy and careers**
-11. Decreto Flussi step by step, with click-day dates
-12. Nulla osta check
+11. Decreto Flussi step by step, with click-day dates (done, EN + BN)
+12. Nulla osta check (done, inside item 11)
 13. Family reunification in Italy (Bangla and Italian)
 14. Which skills pay abroad: nursing, welding, driving, IT, care
 15. CV and interview guide for Gulf and European jobs
@@ -96,7 +96,7 @@ Search ads can appear at the top at once. Start small with exact phrases such as
 | When | Task |
 |---|---|
 | 1st week | Re-check the `work` status of every European country in `build/europe.mjs`; change `EU_REVIEWED` only if it was really checked |
-| 2nd week | Publish or improve one page |
+| 2nd week | Publish or improve one page in `build/articles.mjs`; change `ART_DATE` only after re-checking the facts |
 | 3rd week | Search Console: positions 5–20, pages not indexed, new questions |
 | 4th week | Count reviews, links and WhatsApp enquiries |
 

@@ -11,6 +11,7 @@ import {
   EU_REVIEWED, EU_REVIEWED_BN, workStatus, shortStay, longStay, europeCountries, europeExisting, europeSmall, europeFaqs, europeFaqsBn,
 } from './europe.mjs';
 import { europeBn } from './europe-bn.mjs';
+import { articles, artSources, ART_DATE } from './articles.mjs';
 
 Object.assign(BN.countriesBn, europeBn);
 for (const c of europeCountries) {
@@ -63,6 +64,7 @@ const studyLinks = [
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
   ['career-counselling.html', 'Career counselling', 'Choose the course for the career'],
+  ['guides/study-in-europe-without-ielts.html', 'Europe without IELTS', 'What is actually true'],
 ];
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -94,22 +96,29 @@ const orgSchema = {
   ],
 };
 const crumbNames = {
-  'europe.html': 'Europe',
+  'europe.html': 'Europe', 'guides.html': 'Guides',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
   'digital-nomad.html': 'Digital nomad visas', 'residency-citizenship.html': 'Residency & second citizenship', 'languages.html': 'Language courses',
   'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact',
 };
 const BN_PAIRS = Object.fromEntries([
-  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'],
+  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'],
+  ...articles.map((a) => [`guides/${a.slug}.html`, `bn/guides/${a.slug}.html`]),
   ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
 ]);
 const EN_PAIRS = Object.fromEntries(Object.entries(BN_PAIRS).map(([e, n]) => [n, e]));
 const pageUrl = (p) => `${site.url}/${p.replace(/(^|\/)index\.html$/, '$1')}`;
 function breadcrumbSchema(path) {
   if (path === 'index.html' || path === 'bn/index.html') return null;
+  const art = articles.find((a) => path.endsWith(`guides/${a.slug}.html`));
+  if (art) {
+    const b = path.startsWith('bn/');
+    const items = [[b ? BN.ui.home : 'Home', b ? 'bn/index.html' : 'index.html'], [b ? 'জরুরি গাইড' : 'Guides', b ? 'bn/guides.html' : 'guides.html'], [art[b ? 'bn' : 'en'].short, path]];
+    return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, q], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(q) })) };
+  }
   if (path.startsWith('bn/')) {
     const slug = path.match(/^bn\/countries\/(.+)\.html$/)?.[1];
-    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : BN.ui.contact;
+    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : BN.ui.contact;
     const items = [[BN.ui.home, 'bn/index.html'], [name, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(p) })) };
   }
@@ -133,6 +142,7 @@ const bnChrome = {
       <a href="${root}bn/index.html">${BN.ui.home}</a>
       <a href="${root}bn/work-abroad.html">${BN.ui.work}</a>
       <div class="nav-item"><button type="button">${BN.ui.destinations}</button><div class="dd dd--bn">${cLinks}<a href="${root}bn/europe.html">ইউরোপের সব দেশ ${A}</a><a href="${root}destinations.html">${BN.ui.allCountriesEn} ${A}</a></div></div>
+      <a href="${root}bn/guides.html">জরুরি গাইড</a>
       <a href="${root}bn/contact.html">${BN.ui.contact}</a>
     </nav>
     <a class="lang-switch" href="${root}${enAlt || 'index.html'}" hreflang="en" lang="en">${BN.ui.english}</a>
@@ -146,6 +156,7 @@ const bnChrome = {
     <a class="d-link" href="${root}bn/index.html">${BN.ui.home}</a>
     <a class="d-link" href="${root}bn/work-abroad.html">${BN.ui.work}</a>
     <details><summary>${BN.ui.destinations}</summary><div class="d-sub">${cLinks}<a href="${root}bn/europe.html">ইউরোপের সব দেশ</a><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></details>
+    <a class="d-link" href="${root}bn/guides.html">জরুরি গাইড</a>
     <a class="d-link" href="${root}bn/contact.html">${BN.ui.contact}</a>
     <a class="d-link" href="${root}${enAlt || 'index.html'}" lang="en">English</a>
     <a class="btn btn--block" href="${root}bn/contact.html#book">${BN.ui.book} ${A}</a>
@@ -161,7 +172,7 @@ const bnChrome = {
       </div>
       <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.whatsapp}</a></li>
@@ -230,6 +241,7 @@ ${bn ? bnChrome.header({ root, path, enAlt }) : `<header class="header">
       <a class="${act('work').trim()}" href="${root}work-abroad.html">Work abroad</a>
       <div class="nav-item${act('migration')}"><button type="button">Migration</button><div class="dd">${ddLinks(migrationLinks)}</div></div>
       <div class="nav-item${act('study')}"><button type="button">Study</button><div class="dd">${ddLinks(studyLinks)}</div></div>
+      <a class="${act('guides').trim()}" href="${root}guides.html">Guides</a>
       <a class="${act('contact').trim()}" href="${root}contact.html">Contact</a>
     </nav>
     <a class="lang-switch" href="${root}${bnAlt || 'bn/index.html'}" hreflang="bn" lang="bn">বাংলা</a>
@@ -245,6 +257,7 @@ ${bn ? bnChrome.header({ root, path, enAlt }) : `<header class="header">
     <a class="d-link" href="${root}work-abroad.html">Work abroad</a>
     <details><summary>Migration</summary><div class="d-sub">${migrationLinks.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div></details>
     <details><summary>Study</summary><div class="d-sub">${studyLinks.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div></details>
+    <a class="d-link" href="${root}guides.html">Guides</a>
     <a class="d-link" href="${root}about.html">About</a>
     <a class="d-link" href="${root}contact.html">Contact</a>
     <a class="d-link" href="${root}${bnAlt || 'bn/index.html'}" lang="bn">বাংলা</a>
@@ -262,7 +275,7 @@ ${bn ? bnChrome.footer({ root }) : `<footer class="footer">
         <p>Independent advice on studying, working and settling abroad — for students, workers and professionals from Bangladesh.</p>
       </div>
       <div><p class="f-h">Visas</p><ul>${visaTypes.map((v) => `<li><a href="${root}visas/${v.key}.html">${v.label}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">Services</p><ul><li><a href="${root}work-abroad.html">Work abroad</a></li>${migrationLinks.concat(studyLinks).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
+      <div><p class="f-h">Services</p><ul><li><a href="${root}work-abroad.html">Work abroad</a></li><li><a href="${root}guides.html">Guides</a></li>${migrationLinks.concat(studyLinks).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
       <div><p class="f-h">Destinations</p><ul>${['uk', 'canada', 'australia', 'germany', 'saudi-arabia', 'japan', 'malaysia'].map((s) => countries.find((c) => c.slug === s)).map((c) => `<li><a href="${root}countries/${c.slug}.html">${c.name}</a></li>`).join('')}<li><a href="${root}destinations.html">All destinations</a></li></ul></div>
       <div><p class="f-h">Contact</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
@@ -603,6 +616,7 @@ ${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, 
 ${panels}
 ${c.slug === 'china' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our China office</span><h2>On the ground in <em>Dalian.</em></h2></div><div><p class="lede">Eximo has an office in Dalian, Liaoning Province. Students and patients in China can reach us locally; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 ${c.slug === 'italy' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our official office</span><h2>Based in <em>Genova.</em></h2></div><div><p class="lede">Eximo’s official office is in Sestri Ponente, Genova. Clients in Italy can meet us in person; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
+${c.region === 'Europe' ? artStrip(root, false, c.slug) : ''}
 <section class="sec sec--sm" style="margin-top:56px">
   <div class="wrap"><span class="label">More in ${regions.find(([r]) => r === c.region)[1]}</span><div class="others">${byRegion(c.region).filter((o) => o.slug !== c.slug).map((o) => `<a href="${o.slug}.html">${o.name}</a>`).join('')}${c.region === 'Europe' ? `<a href="${root}europe.html">Europe overview ${A}</a>` : ''}<a href="${root}destinations.html">All ${countries.length} destinations ${A}</a></div></div>
 </section>
@@ -663,7 +677,7 @@ function workPage() {
   const body = `
 ${phead({ root, crumbs: ['<span>Work abroad</span>'], label: 'Overseas employment', h1: 'Work abroad, <em>safely.</em>', lede: 'More than a million Bangladeshis took jobs overseas in 2025. We help you pick the right market, check that the offer is real, and prepare for departure — working only with BMET-licensed recruiting agencies.' })}
 <section class="sec band sec--flush">
-  <div class="wrap">${head('01', 'Market snapshot', 'The largest destinations <em>for Bangladeshi workers.</em>')}${marketTable(root, workMarkets)}<div class="callout"><strong>Looking at Europe?</strong>See <a class="tlink" href="europe.html">which of the ${euCount} European countries are open to Bangladeshi workers now</a>, and where you apply.</div></div>
+  <div class="wrap">${head('01', 'Market snapshot', 'The largest destinations <em>for Bangladeshi workers.</em>')}${marketTable(root, workMarkets)}<div class="callout"><strong>Have a European offer?</strong><a class="tlink" href="guides/check-european-work-permit.html">How to check the permit is real</a> · <a class="tlink" href="guides/bmet-clearance-europe.html">BMET clearance</a> · <a class="tlink" href="guides/italy-decreto-flussi-2027.html">Italy 2027 click days</a></div><div class="callout"><strong>Looking at Europe?</strong>See <a class="tlink" href="europe.html">which of the ${euCount} European countries are open to Bangladeshi workers now</a>, and where you apply.</div></div>
 </section>
 <section class="sec">
   <div class="wrap">
@@ -1022,10 +1036,13 @@ ${phead({ root, crumbs: ['<span>Europe</span>'], label: 'Europe · For Banglades
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">${head('03', 'Small states & conflict zones', 'The rest of <em>the map.</em>')}<dl class="small-states">${europeSmall.map(([n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+  <div class="wrap">${head('03', 'Guides', 'Read before <em>you pay.</em>')}${artCards(root, false, articles)}</div>
 </section>
 <section class="sec sec--tint">
-  <div class="wrap cols"><div class="sticky"><span class="label"><b>04</b>Questions</span><h2>Europe, <em>answered.</em></h2></div>${euFaq(europeFaqs)}</div>
+  <div class="wrap">${head('04', 'Small states & conflict zones', 'The rest of <em>the map.</em>')}<dl class="small-states">${europeSmall.map(([n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+</section>
+<section class="sec">
+  <div class="wrap cols"><div class="sticky"><span class="label"><b>05</b>Questions</span><h2>Europe, <em>answered.</em></h2></div>${euFaq(europeFaqs)}</div>
 </section>
 ${cta(root, 'Have a European job or <em>study offer?</em>', 'Send it to us before you pay. We will check the employer, permit and route, and tell you honestly if it will not work.')}`;
   return layout({ title: `Europe Visa from Bangladesh 2026: Work & Study in ${euCount} Countries`, description: `Which European countries are open to Bangladeshis for work, study and visits, and whether to apply in Dhaka or New Delhi. ${euCount} country guides.`, root, active: 'destinations', body, path: 'europe.html', schema: [faqSchema(europeFaqs), { '@type': 'ItemList', name: 'European visa guides for Bangladeshi nationals', itemListElement: byRegion('Europe').map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${site.url}/countries/${c.slug}.html` })) }] });
@@ -1045,13 +1062,80 @@ ${bnPhead({ root, crumb: 'ইউরোপ', label: 'ইউরোপ · বাং
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">${head('03', 'ছোট দেশ ও যুদ্ধ এলাকা', 'মানচিত্রের <em>বাকি অংশ।</em>')}<dl class="small-states">${europeSmall.map(([, n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+  <div class="wrap">${head('03', 'জরুরি গাইড', 'টাকা দেওয়ার আগে <em>পড়ুন।</em>')}${artCards(root, true, articles)}</div>
 </section>
 <section class="sec sec--tint">
-  <div class="wrap cols"><div class="sticky"><span class="label"><b>04</b>প্রশ্ন ও উত্তর</span><h2>ইউরোপ নিয়ে <em>সোজা উত্তর।</em></h2></div>${euFaq(europeFaqsBn)}</div>
+  <div class="wrap">${head('04', 'ছোট দেশ ও যুদ্ধ এলাকা', 'মানচিত্রের <em>বাকি অংশ।</em>')}<dl class="small-states">${europeSmall.map(([, n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+</section>
+<section class="sec">
+  <div class="wrap cols"><div class="sticky"><span class="label"><b>05</b>প্রশ্ন ও উত্তর</span><h2>ইউরোপ নিয়ে <em>সোজা উত্তর।</em></h2></div>${euFaq(europeFaqsBn)}</div>
 </section>
 ${bnCta(root, 'ইউরোপে চাকরি বা <em>পড়ার অফার পেয়েছেন?</em>', 'টাকা দেওয়ার আগে আমাদের পাঠান। নিয়োগকর্তা, পারমিট ও পথ যাচাই করে সৎভাবে জানাব।')}`;
   return layout({ lang: 'bn', root, path: 'bn/europe.html', body, title: `বাংলাদেশ থেকে ইউরোপের ভিসা ২০২৬: ${bnDigits(euCount)}টি দেশ | ${site.name}`, description: `ইউরোপের কোন দেশে এখন বাংলাদেশিরা কাজ ও পড়াশোনার ভিসা পাচ্ছেন, আবেদন ঢাকায় না নয়াদিল্লিতে। ${bnDigits(euCount)}টি দেশের তালিকা ও প্রতারণা এড়ানোর উপায়।`, schema: [faqSchema(europeFaqsBn)] });
+}
+
+// ---------- practical guides ----------
+const artTopics = { work: ['Work', 'কাজ'], apply: ['Applying', 'আবেদন'], study: ['Study', 'পড়াশোনা'] };
+const artHref = (a, bn) => `${bn ? 'bn/' : ''}guides/${a.slug}.html`;
+const artCards = (root, bn, list) => `<div class="art-cards">${list.map((a) => { const d = a[bn ? 'bn' : 'en']; return `<a href="${root}${artHref(a, bn)}"><span class="svc-ic">${ic(a.topic === 'apply' ? 'passport' : a.topic)}</span><small>${artTopics[a.topic][bn ? 1 : 0]}</small><h3>${d.short}</h3><p>${d.lede}</p>${A}</a>`; }).join('')}</div>`;
+// Country and topic pages that should point at a guide
+const artFor = (slug) => ({
+  italy: ['italy-decreto-flussi-2027', 'check-european-work-permit'], romania: ['check-european-work-permit', 'bmet-clearance-europe'],
+  poland: ['check-european-work-permit', 'india-double-entry-visa-new-delhi'], portugal: ['india-double-entry-visa-new-delhi', 'check-european-work-permit'],
+  malta: ['check-european-work-permit', 'bmet-clearance-europe'], hungary: ['study-in-europe-without-ielts', 'check-european-work-permit'],
+  finland: ['india-double-entry-visa-new-delhi', 'study-in-europe-without-ielts'], sweden: ['study-in-europe-without-ielts', 'schengen-visa-refusal-bangladesh'],
+  france: ['schengen-visa-refusal-bangladesh', 'study-in-europe-without-ielts'], netherlands: ['schengen-visa-refusal-bangladesh', 'study-in-europe-without-ielts'],
+  serbia: ['bmet-clearance-europe', 'check-european-work-permit'], moldova: ['bmet-clearance-europe', 'check-european-work-permit'], 'north-macedonia': ['bmet-clearance-europe', 'check-european-work-permit'],
+  austria: ['india-double-entry-visa-new-delhi', 'schengen-visa-refusal-bangladesh'],
+}[slug] || ['check-european-work-permit', 'schengen-visa-refusal-bangladesh']).map((s) => articles.find((a) => a.slug === s));
+const artStrip = (root, bn, slug) => `<section class="sec sec--sm"><div class="wrap"><span class="label">${bn ? 'আবেদনের আগে পড়ুন' : 'Read before you apply'}</span>${artCards(root, bn, artFor(slug))}</div></section>`;
+const artDateText = (bn) => { const [y, m, d] = ART_DATE.split('-').map(Number); return bn ? `${bnDigits(d)} ${['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'][m - 1]} ${bnDigits(y)}` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; };
+
+function articlePage(a, bn) {
+  const root = bn ? '../../' : '../';
+  const d = a[bn ? 'bn' : 'en'];
+  const T = bn
+    ? { up: 'হালনাগাদ', based: 'তথ্যের ভিত্তি', basedV: 'সরকারি ও সংবাদ উৎস থেকে; আবেদনের আগে নিশ্চিত করুন', ans: 'সংক্ষেপে উত্তর', on: 'এই পেজে', faq: 'প্রশ্ন ও উত্তর', src: 'উৎস', more: 'আরও গাইড', see: 'সংশ্লিষ্ট পেজ', cta: 'কাগজ নিয়ে <em>সন্দেহ আছে?</em>', ctaP: 'টাকা দেওয়ার আগে আমাদের পাঠান। কোনটি ঠিক আর কোনটি ঠিক নয়, সোজাসুজি জানাব।' }
+    : { up: 'Updated', based: 'Based on', basedV: 'Official pages and press reports; confirm before applying', ans: 'Short answer', on: 'On this page', faq: 'Questions', src: 'Sources', more: 'More guides', see: 'Related pages', cta: 'Not sure about <em>your papers?</em>', ctaP: 'Send them to us before you pay anyone. We will tell you plainly what looks right and what does not.' };
+  const fix = (h) => h.replace(/"@\//g, `"${root}`);
+  const seeName = (h) => { const m = h.match(/^countries\/(.+)\.html$/); if (m) return bn ? BN.countryNames[m[1]] : countries.find((c) => c.slug === m[1]).name; if (h === 'europe.html') return bn ? 'ইউরোপের সব দেশ' : 'All of Europe'; if (h === 'work-abroad.html') return bn ? BN.ui.work : 'Work abroad'; const v = h.match(/^visas\/(.+)\.html$/); if (v) return bn ? `${BN.visaLabels[v[1]]} ভিসা (ইংরেজি)` : visaTypes.find((t) => t.key === v[1]).title; return (bn ? { 'scholarships.html': 'স্কলারশিপ (ইংরেজি)', 'languages.html': 'ভাষা কোর্স (ইংরেজি)' } : crumbNames)[h]; };
+  const crumbs = `<a href="${root}${bn ? 'bn/' : ''}guides.html">${bn ? 'জরুরি গাইড' : 'Guides'}</a>`;
+  const strip = `<div class="trust"><span class="t-item">${ic('calendar')}<span><small>${T.up}</small>${artDateText(bn)}</span></span><span class="t-item">${ic('shield')}<span><small>${T.based}</small>${T.basedV}</span></span></div>`;
+  const label = `${bn ? 'গাইড' : 'Guide'} · ${artTopics[a.topic][bn ? 1 : 0]}`;
+  const top = bn
+    ? bnPhead({ root, crumb: `${crumbs}</span><span aria-hidden="true">/</span><span>${d.short}`, label, h1: d.h1, lede: d.lede, extra: strip, review: false })
+    : phead({ root, crumbs: [crumbs, `<span>${d.short}</span>`], label, h1: d.h1, lede: d.lede, extra: strip, review: false });
+  const body = `
+${top}
+<section class="sec sec--flush"><div class="wrap art">
+  <aside class="art-side"><nav class="sticky" aria-label="${T.on}"><p class="f-h">${T.on}</p><ol>${d.sections.map(([h], i) => `<li><a href="#s${i + 1}">${h}</a></li>`).join('')}<li><a href="#faq">${T.faq}</a></li></ol></nav></aside>
+  <article class="art-body">
+    <div class="art-answer"><strong>${T.ans}</strong><p>${d.answer}</p></div>
+    ${d.sections.map(([h, html], i) => `<section id="s${i + 1}"><h2>${h}</h2>${fix(html)}</section>`).join('\n    ')}
+    <section id="faq"><h2>${T.faq}</h2>${euFaq(d.faq)}</section>
+    <section class="art-src"><h2 class="h4">${T.src}</h2><ul>${a.src.map((k) => `<li><a href="${artSources[k][1]}" target="_blank" rel="noopener">${artSources[k][0]}</a></li>`).join('')}</ul></section>
+    <section class="art-src"><h2 class="h4">${T.see}</h2><div class="others">${a.see.map((h) => `<a href="${root}${bn && BN_PAIRS[h] ? BN_PAIRS[h] : h}">${seeName(h)}</a>`).join('')}</div></section>
+  </article>
+</div></section>
+<section class="sec sec--tint"><div class="wrap"><span class="label">${T.more}</span>${artCards(root, bn, a.rel.map((s) => articles.find((y) => y.slug === s)))}</div></section>
+${(bn ? bnCta : cta)(root, T.cta, T.ctaP)}`;
+  const path = artHref(a, bn);
+  return layout({ lang: bn ? 'bn' : 'en', root, active: 'guides', path, body, title: `${d.title} | ${site.name}`, description: d.desc,
+    schema: [{ '@type': 'Article', headline: d.title, description: d.desc, inLanguage: bn ? 'bn' : 'en', datePublished: ART_DATE, dateModified: ART_DATE, image: `${site.url}/assets/img/logo-512.png`, mainEntityOfPage: pageUrl(path), author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` }, citation: a.src.map((k) => artSources[k][1]) }, faqSchema(d.faq)] });
+}
+function guidesPage(bn) {
+  const root = bn ? '../' : '';
+  const top = bn
+    ? bnPhead({ root, crumb: 'জরুরি গাইড', label: 'বাংলাদেশি আবেদনকারীদের জন্য', h1: 'টাকা দেওয়ার আগে <em>পড়ুন।</em>', lede: 'কাজ, পড়াশোনা ও ভিসা নিয়ে সবচেয়ে জরুরি প্রশ্নগুলোর সোজা উত্তর, উৎসসহ।', review: false })
+    : phead({ root, crumbs: ['<span>Guides</span>'], label: 'For Bangladeshi applicants', h1: 'Read this <em>before you pay.</em>', lede: 'Straight answers to the questions that cost people the most money, with sources you can check.', review: false });
+  const body = `
+${top}
+<section class="sec sec--flush"><div class="wrap">${artCards(root, bn, articles)}</div></section>
+${(bn ? bnCta : cta)(root)}`;
+  return layout({ lang: bn ? 'bn' : 'en', root, active: 'guides', path: bn ? 'bn/guides.html' : 'guides.html', body,
+    title: bn ? `ভিসা ও বিদেশে কাজের জরুরি গাইড, বাংলাদেশিদের জন্য | ${site.name}` : `Visa & Work Abroad Guides for Bangladeshis | ${site.name}`,
+    description: bn ? 'ওয়ার্ক পারমিট যাচাই, BMET ছাড়পত্র, ভিসা রিজেক্ট, ইতালির ক্লিক ডে, দিল্লির অ্যাপয়েন্টমেন্ট ও IELTS ছাড়া পড়াশোনা নিয়ে সহজ গাইড।' : 'Plain guides on checking work permits, BMET clearance, Schengen refusals, Italy’s click days, New Delhi appointments and studying without IELTS.',
+    schema: [{ '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a[bn ? 'bn' : 'en'].short, url: pageUrl(artHref(a, bn)) })) }] });
 }
 
 // ---------- write ----------
@@ -1064,7 +1148,7 @@ const pages = [
   ['index.html', home], ['destinations.html', destinationsPage], ['europe.html', europePage], ['work-abroad.html', workPage],
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
   ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
-  ['about.html', aboutPage], ['contact.html', contactPage],
+  ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)],
 ];
 pages.forEach(([p, fn]) => out(p, fn()));
 countries.forEach((c) => out(`countries/${c.slug}.html`, countryPage(c)));
@@ -1300,6 +1384,7 @@ ${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংল
   ${order.map((k) => `<button class="tab" role="tab" id="tab-${k}" aria-controls="${k}" aria-selected="${k === primary}" data-tab="${k}">${ic(k)}<span>${BN.visaLabels[k]}</span></button>`).join('')}
 </div></div></div>
 ${panels}
+${c.region === 'Europe' ? artStrip(root, true, slug) : ''}
 <section class="sec sec--sm" style="margin-top:56px">
   <div class="wrap"><span class="label">অন্যান্য দেশের গাইড</span><div class="others">${bnGuides.filter((s) => s !== slug).map((s) => `<a href="${s}.html">${BN.countryNames[s]}</a>`).join('')}<a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></div>
 </section>
@@ -1314,10 +1399,12 @@ out('bn/index.html', bnHome());
 out('bn/work-abroad.html', bnWork());
 out('bn/europe.html', bnEurope());
 out('bn/contact.html', bnContact());
+out('bn/guides.html', guidesPage(true));
+articles.forEach((a) => { out(artHref(a, false), articlePage(a, false)); out(artHref(a, true), articlePage(a, true)); });
 bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
 
 // ---------- SEO & AI files ----------
-const allPaths = [...pages.map(([p]) => p), ...countries.map((c) => `countries/${c.slug}.html`), ...visaTypes.map((v) => `visas/${v.key}.html`), ...Object.values(BN_PAIRS)];
+const allPaths = [...pages.map(([p]) => p), ...countries.map((c) => `countries/${c.slug}.html`), ...visaTypes.map((v) => `visas/${v.key}.html`), ...articles.map((a) => artHref(a, false)), ...Object.values(BN_PAIRS)];
 const prio = (p) => (/(^|\/)index\.html$/.test(p) ? '1.0' : p.split('/').length > 2 || p.startsWith('countries/') || p.startsWith('visas/') ? '0.8' : '0.9');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -1369,6 +1456,9 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 
 ## Visa types
 ${visaTypes.map((v) => `- [${v.title} from Bangladesh](${site.url}/visas/${v.key}.html): ${v.short}`).join('\n')}
+
+## Practical guides
+${articles.map((a) => `- [${a.en.title}](${pageUrl(artHref(a, false))}): ${a.en.answer}`).join('\n')}
 
 ## Country guides
 ${countries.map((c) => `- [${c.name}](${site.url}/countries/${c.slug}.html): ${c.tagline}`).join('\n')}

@@ -77,7 +77,7 @@ export const europeCountries = [
       family: fam('Family residence title', ['Sponsor’s residence title, income and housing', 'German A1 certificate in most cases'], 'Yearly quotas apply to some family permits, so timing matters.'),
       medical: med('Schengen visa for treatment', 'If treatment will run beyond 90 days, ask the embassy about a Visa D before you book.'),
     },
-    src: [['Austria migration portal', 'https://www.migration.gv.at/en/'], ['Austrian Embassy New Delhi', 'https://www.bmeia.gv.at/en/austrian-embassy-new-delhi']],
+    src: [['Austria migration portal', 'https://www.migration.gv.at/en/'], ['Austrian Embassy New Delhi', 'https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/']],
   }),
   C({
     slug: 'belgium', flag: 'be', name: 'Belgium', bn: 'বেলজিয়াম', cost: 2, ielts: 6.5, work: 'skilled', short: 'nd', long: 'delhi',

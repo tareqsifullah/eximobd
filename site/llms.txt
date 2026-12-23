@@ -21,6 +21,14 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Family & dependant visas from Bangladesh](https://www.eximobd.com/visas/family.html): Spouse, partner, children and parent visas — and dependants of students and workers.
 - [Medical treatment visas from Bangladesh](https://www.eximobd.com/visas/medical.html): Treatment visas for patients and attendants, with hospital coordination.
 
+## Practical guides
+- [Is Your European Work Permit Real? How to Check It](https://www.eximobd.com/guides/check-european-work-permit.html): Most European countries have no public website where you type in a permit number. The reliable check is to confirm with the office that issued it, and to confirm the employer through a contact you found yourself. If an agent refuses to give you the permit number and the employer’s registration number, stop.
+- [BMET Clearance for Europe: Documents, Fee and Steps](https://www.eximobd.com/guides/bmet-clearance-europe.html): Everyone leaving Bangladesh for a job needs BMET emigration clearance on a smart card. It comes after the work permit and visa. The card itself is reported to be free; the Wage Earners’ Welfare Board fee is reported as Tk 5,500 since 1 October 2026. Students and tourists do not need it.
+- [Indian Double-Entry Visa for a New Delhi Embassy Visit](https://www.eximobd.com/guides/india-double-entry-visa-new-delhi.html): India has a double-entry category for Bangladeshis who must visit a foreign embassy in India that also covers Bangladesh. Portugal’s centre in New Delhi accepts Bangladeshis only with this visa, issued in Dhaka. A tourist visa is not a safe substitute. Check that the category is being issued before you accept an appointment date.
+- [Schengen Visa Refused in Bangladesh? What to Do Next](https://www.eximobd.com/guides/schengen-visa-refusal-bangladesh.html): You can appeal or apply again. If the embassy misread a complete file, appeal within the deadline on your letter. If something was missing or weak, a new and better application is usually faster. EU law says an earlier refusal must not lead to automatic refusal of a new application, but consulates can see it, so do not hide it.
+- [Italy Decreto Flussi 2027: Click Days for Bangladeshis](https://www.eximobd.com/guides/italy-decreto-flussi-2027.html): The 2027 click days are 12 January (seasonal farm work), 9 February (seasonal tourism), 16 February (non-seasonal work) and 18 February (family care). The period for employers to prepare new applications ran from 23 October to 7 December 2026. Around 10,000 Bangladeshis got Italian work visas in 2025, and the ambassador expected a similar number in 2026.
+- [Study in Europe Without IELTS: What Is Actually True](https://www.eximobd.com/guides/study-in-europe-without-ielts.html): It is possible at some universities, but there is no Europe-wide rule. Each university decides, and then the visa officer looks at your English again. The University of Debrecen in Hungary says IELTS is not required. Sweden says English from a Bangladeshi HSC is not enough. Always get the university’s rule in writing.
+
 ## Country guides
 - [Albania](https://www.eximobd.com/countries/albania.html): A fast-growing tourism economy with an online visa system. It is not in the EU.
 - [Australia](https://www.eximobd.com/countries/australia.html): Strong universities, part-time work rights and skilled migration.
@@ -87,6 +95,13 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/europe.html](https://www.eximobd.com/bn/europe.html)
 - [bn/work-abroad.html](https://www.eximobd.com/bn/work-abroad.html)
 - [bn/contact.html](https://www.eximobd.com/bn/contact.html)
+- [bn/guides.html](https://www.eximobd.com/bn/guides.html)
+- [bn/guides/check-european-work-permit.html](https://www.eximobd.com/bn/guides/check-european-work-permit.html)
+- [bn/guides/bmet-clearance-europe.html](https://www.eximobd.com/bn/guides/bmet-clearance-europe.html)
+- [bn/guides/india-double-entry-visa-new-delhi.html](https://www.eximobd.com/bn/guides/india-double-entry-visa-new-delhi.html)
+- [bn/guides/schengen-visa-refusal-bangladesh.html](https://www.eximobd.com/bn/guides/schengen-visa-refusal-bangladesh.html)
+- [bn/guides/italy-decreto-flussi-2027.html](https://www.eximobd.com/bn/guides/italy-decreto-flussi-2027.html)
+- [bn/guides/study-in-europe-without-ielts.html](https://www.eximobd.com/bn/guides/study-in-europe-without-ielts.html)
 - [bn/countries/italy.html](https://www.eximobd.com/bn/countries/italy.html)
 - [bn/countries/qatar.html](https://www.eximobd.com/bn/countries/qatar.html)
 - [bn/countries/kuwait.html](https://www.eximobd.com/bn/countries/kuwait.html)
