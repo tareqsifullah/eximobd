@@ -1475,6 +1475,7 @@ export const countries = [
     tagline: 'Europe\'s main legal work channel for Bangladeshis, plus income-based DSU scholarships.',
     intro: 'Italy hired about 9,400 Bangladeshi workers in 2025 through its annual Decreto Flussi quotas, mostly in seasonal agriculture. Students can also get regional DSU scholarships based on family income.',
     facts: [['2025 work visas', '≈ 9,400'], ['Route', 'Decreto Flussi quota'], ['Study aid', 'DSU regional scholarships'], ['Currency', 'EUR']],
+    studyFacts: { intakes: 'September–October', postStudy: 'Up to 12 months to find work' },
     cost: 2, ielts: 6.0, pr: true, english: false,
     visas: {
       work: {
@@ -1519,6 +1520,7 @@ export const countries = [
     tagline: 'Employer-sponsored jobs in construction, logistics and food services inside the EU.',
     intro: 'Romania issues work permits to non-EU workers each year and joined the Schengen area in 2025. Choose employers carefully — leaving for another EU country without authorisation puts your status at risk.',
     facts: [['Route', 'Work permit + D/AM visa'], ['Schengen', 'Member since 2025'], ['Residence', 'Single permit'], ['Currency', 'RON']],
+    studyFacts: { intakes: 'October', postStudy: 'Up to 9 months to find work' },
     cost: 1, ielts: 5.5, pr: true, english: false,
     visas: {
       work: {

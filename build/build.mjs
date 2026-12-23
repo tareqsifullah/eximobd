@@ -7,6 +7,16 @@ import {
   nomadVisas, investmentPrograms, languageCourses, officialSources,
 } from './data.mjs';
 import * as BN from './bn.mjs';
+import {
+  EU_REVIEWED, EU_REVIEWED_BN, workStatus, shortStay, longStay, europeCountries, europeExisting, europeSmall, europeFaqs, europeFaqsBn,
+} from './europe.mjs';
+
+for (const c of europeCountries) {
+  countries.push(c);
+  BN.countryNames[c.slug] = c.bn;
+  officialSources[c.slug] = c.src;
+}
+const euInfo = (c) => (c.researched ? c : europeExisting[c.slug]);
 
 // Every country list is shown A to Z (Bangla lists by Bangla name).
 countries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -35,6 +45,12 @@ const byRegion = (r) => countries.filter((c) => c.region === r);
 const factsOf = (c) => Array.isArray(c.facts)
   ? c.facts
   : [['Main intakes', c.facts.intakes], ['After study', c.facts.postStudy], ['Language tests', c.facts.test], ['Currency', c.facts.currency]];
+
+const studyOf = (c) => (Array.isArray(c.facts) ? c.studyFacts || {} : c.facts);
+// Menus list the most-asked European countries; the Europe page lists all of them
+const EU_MENU = ['france', 'germany', 'greece', 'ireland', 'italy', 'malta', 'netherlands', 'poland', 'portugal', 'romania', 'spain', 'sweden', 'uk'];
+const inMenu = (c) => c.region !== 'Europe' || EU_MENU.includes(c.slug);
+const euCount = countries.filter((c) => c.region === 'Europe').length;
 
 const migrationLinks = [
   ['skilled-migration.html', 'Skilled migration', 'Points-based permanent residence'],
@@ -76,12 +92,13 @@ const orgSchema = {
   ],
 };
 const crumbNames = {
+  'europe.html': 'Europe',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
   'digital-nomad.html': 'Digital nomad visas', 'residency-citizenship.html': 'Residency & second citizenship', 'languages.html': 'Language courses',
   'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact',
 };
 const BN_PAIRS = Object.fromEntries([
-  ['index.html', 'bn/index.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'],
+  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'],
   ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
 ]);
 const EN_PAIRS = Object.fromEntries(Object.entries(BN_PAIRS).map(([e, n]) => [n, e]));
@@ -90,7 +107,7 @@ function breadcrumbSchema(path) {
   if (path === 'index.html' || path === 'bn/index.html') return null;
   if (path.startsWith('bn/')) {
     const slug = path.match(/^bn\/countries\/(.+)\.html$/)?.[1];
-    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : BN.ui.contact;
+    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : BN.ui.contact;
     const items = [[BN.ui.home, 'bn/index.html'], [name, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(p) })) };
   }
@@ -113,7 +130,7 @@ const bnChrome = {
     <nav class="nav" aria-label="প্রধান মেনু">
       <a href="${root}bn/index.html">${BN.ui.home}</a>
       <a href="${root}bn/work-abroad.html">${BN.ui.work}</a>
-      <div class="nav-item"><button type="button">${BN.ui.destinations}</button><div class="dd">${cLinks}<a href="${root}destinations.html">${BN.ui.allCountriesEn} ${A}</a></div></div>
+      <div class="nav-item"><button type="button">${BN.ui.destinations}</button><div class="dd dd--bn">${cLinks}<a href="${root}bn/europe.html">ইউরোপের সব দেশ ${A}</a><a href="${root}destinations.html">${BN.ui.allCountriesEn} ${A}</a></div></div>
       <a href="${root}bn/contact.html">${BN.ui.contact}</a>
     </nav>
     <a class="lang-switch" href="${root}${enAlt || 'index.html'}" hreflang="en" lang="en">${BN.ui.english}</a>
@@ -126,7 +143,7 @@ const bnChrome = {
     <div class="drawer-top"><a class="brand" href="${root}bn/index.html"><img src="${root}assets/img/logo-68.jpg" alt="" width="34" height="34"><span>${site.name}</span></a><button class="menu-btn" style="display:inline-block;margin:0" type="button" data-drawer-close>${BN.ui.close}</button></div>
     <a class="d-link" href="${root}bn/index.html">${BN.ui.home}</a>
     <a class="d-link" href="${root}bn/work-abroad.html">${BN.ui.work}</a>
-    <details><summary>${BN.ui.destinations}</summary><div class="d-sub">${cLinks}<a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></details>
+    <details><summary>${BN.ui.destinations}</summary><div class="d-sub">${cLinks}<a href="${root}bn/europe.html">ইউরোপের সব দেশ</a><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></details>
     <a class="d-link" href="${root}bn/contact.html">${BN.ui.contact}</a>
     <a class="d-link" href="${root}${enAlt || 'index.html'}" lang="en">English</a>
     <a class="btn btn--block" href="${root}bn/contact.html#book">${BN.ui.book} ${A}</a>
@@ -165,7 +182,7 @@ function layout({ title, description, root, active = '', body, path, schema = []
   const enAlt = bn ? EN_PAIRS[path] : path;
   const bnAlt = bn ? path : BN_PAIRS[path];
   const ddLinks = (list) => list.map(([h, t, s]) => `<a href="${root}${h}">${t}<small>${s}</small></a>`).join('');
-  const dest = regions.map(([r, label]) => `<div><p class="f-h">${label}</p>${byRegion(r).map((c) => `<a href="${root}countries/${c.slug}.html">${c.name}</a>`).join('')}</div>`).join('');
+  const dest = regions.map(([r, label]) => `<div><p class="f-h">${label}</p>${byRegion(r).filter(inMenu).map((c) => `<a href="${root}countries/${c.slug}.html">${c.name}</a>`).join('')}${r === 'Europe' ? `<a class="dd-all" href="${root}europe.html">All ${euCount} in Europe ${A}</a>` : ''}</div>`).join('');
   const act = (k) => (active === k ? ' is-active' : '');
   const url = pageUrl(path);
   const graph = [orgSchema, breadcrumbSchema(path), ...schema].filter(Boolean);
@@ -221,7 +238,7 @@ ${bn ? bnChrome.header({ root, path, enAlt }) : `<header class="header">
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="wrap">
     <div class="drawer-top"><a class="brand" href="${root}index.html"><img src="${root}assets/img/logo-68.jpg" alt="" width="34" height="34"><span>${site.name}</span></a><button class="menu-btn" style="display:inline-block;margin:0" type="button" data-drawer-close>Close</button></div>
-    <details><summary>Destinations</summary><div class="d-sub">${countries.map((c) => `<a href="${root}countries/${c.slug}.html">${c.name}</a>`).join('')}</div></details>
+    <details><summary>Destinations</summary><div class="d-sub"><a href="${root}europe.html"><strong>All Europe (${euCount})</strong></a><a href="${root}destinations.html"><strong>Compare all</strong></a>${countries.filter(inMenu).map((c) => `<a href="${root}countries/${c.slug}.html">${c.name}</a>`).join('')}</div></details>
     <details><summary>Visas</summary><div class="d-sub">${visaTypes.map((v) => `<a href="${root}visas/${v.key}.html">${v.title}</a>`).join('')}</div></details>
     <a class="d-link" href="${root}work-abroad.html">Work abroad</a>
     <details><summary>Migration</summary><div class="d-sub">${migrationLinks.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div></details>
@@ -330,9 +347,10 @@ const trustStrip = (c, bn = false) => {
   const L = bn
     ? { rev: 'হালনাগাদ', revV: BN.ui.reviewed, chk: 'Eximo পরামর্শদাতা যাচাই করেছেন', bud: 'পড়াশোনার খরচ', budV: ['', 'কম', 'মাঝারি', 'বেশি'], intake: 'পরের ইনটেক', src: 'সরকারি উৎস' }
     : { rev: 'Reviewed', revV: site.reviewed, chk: 'Checked by an Eximo advisor', bud: 'Study budget', budV: ['', 'Lower', 'Mid-range', 'Higher'], intake: 'Next intake', src: 'Official sources' };
+  if (c.researched) Object.assign(L, bn ? { revV: EU_REVIEWED_BN, chk: 'সরকারি ও সংবাদ উৎস থেকে; আবেদনের আগে নিশ্চিত করুন' } : { rev: 'Updated', revV: EU_REVIEWED, chk: 'From public sources; confirm before applying' });
   return `<div class="trust">
       <span class="t-item">${ic('calendar')}<span><small>${L.rev}</small>${L.revV}</span></span>
-      <span class="t-item">${ic('shield')}<span><small>${bn ? 'যাচাই' : 'Verified'}</small>${L.chk}</span></span>
+      <span class="t-item">${ic('shield')}<span><small>${c.researched ? (bn ? 'তথ্যের ভিত্তি' : 'Based on') : bn ? 'যাচাই' : 'Verified'}</small>${L.chk}</span></span>
       ${study && c.cost ? `<span class="t-item">${ic('info')}<span><small>${L.bud}</small>${L.budV[c.cost]}</span></span>` : ''}
       ${src.length ? `<span class="t-item t-src">${ic('globe')}<span><small>${L.src}</small>${src.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</span></span>` : ''}
     </div>`;
@@ -479,7 +497,7 @@ function home() {
 
 <section class="sec">
   <div class="wrap">
-    ${head('03', 'Destinations', 'Twenty countries, <em>five visa types</em> each.', 'Study, work, visit, family and medical requirements laid out the same way for every country, so you can compare.')}
+    ${head('03', 'Destinations', `${countries.length} countries, <em>five visa types</em> each.`, 'Study, work, visit, family and medical requirements laid out the same way for every country, so you can compare.')}
     ${directory(root)}
   </div>
 </section>
@@ -529,6 +547,16 @@ function home() {
   return layout({ title: `${site.name} | Study Abroad, Work Visa & Migration Consultancy`, description: `Study abroad, work visas, skilled migration and second residency for Bangladeshi students, workers and professionals. ${countries.length} countries, five visa types. Free consultation.`, root, body, path: 'index.html', schema: [{ '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en' }, faqSchema(faqs)] });
 }
 
+// Where Bangladeshis lodge each kind of file, and whether the work route is open today
+function whereBox(c) {
+  if (!c.researched) return '';
+  return `<div class="where">
+      <div><small>Short visit (up to 90 days)</small><strong>${shortStay[c.short].en}</strong></div>
+      <div><small>Work, study or family file</small><strong>${longStay[c.long].en}</strong><p>${c.longText}</p></div>
+      <div><small>Work route for Bangladeshis</small><strong class="status${workStatus[c.work].cls}">${workStatus[c.work].en}</strong><p>${c.workText}</p></div>
+    </div>`;
+}
+
 function countryPage(c) {
   const root = '../';
   const primary = c.primary || 'study';
@@ -558,7 +586,7 @@ function countryPage(c) {
   }).join('');
   const facts = `<dl class="facts">${factsOf(c).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const body = `
-${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, `<span>${c.name}</span>`], label: `${regions.find(([r]) => r === c.region)[1]} · Visa guide for Bangladeshi nationals`, h1: c.name, lede: c.intro, extra: trustStrip(c) + facts, review: false })}
+${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, `<span>${c.name}</span>`], label: `${regions.find(([r]) => r === c.region)[1]} · Visa guide for Bangladeshi nationals`, h1: c.name, lede: c.intro, extra: trustStrip(c) + facts + whereBox(c), review: false })}
 <div class="tabs-bar"><div class="wrap"><div class="tabs" role="tablist" aria-label="Visa types">
   ${visaTypes.map((vt) => `<button class="tab" role="tab" id="tab-${vt.key}" aria-controls="${vt.key}" aria-selected="${vt.key === primary}" data-tab="${vt.key}">${ic(vt.key)}<span>${vt.label}</span></button>`).join('')}
 </div></div></div>
@@ -566,7 +594,7 @@ ${panels}
 ${c.slug === 'china' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our China office</span><h2>On the ground in <em>Dalian.</em></h2></div><div><p class="lede">Eximo has an office in Dalian, Liaoning Province. Students and patients in China can reach us locally; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 ${c.slug === 'italy' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our official office</span><h2>Based in <em>Genova.</em></h2></div><div><p class="lede">Eximo’s official office is in Sestri Ponente, Genova. Clients in Italy can meet us in person; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 <section class="sec sec--sm" style="margin-top:56px">
-  <div class="wrap"><span class="label">Other destinations</span><div class="others">${countries.filter((o) => o.slug !== c.slug).map((o) => `<a href="${o.slug}.html">${o.name}</a>`).join('')}</div></div>
+  <div class="wrap"><span class="label">More in ${regions.find(([r]) => r === c.region)[1]}</span><div class="others">${byRegion(c.region).filter((o) => o.slug !== c.slug).map((o) => `<a href="${o.slug}.html">${o.name}</a>`).join('')}${c.region === 'Europe' ? `<a href="${root}europe.html">Europe overview ${A}</a>` : ''}<a href="${root}destinations.html">All ${countries.length} destinations ${A}</a></div></div>
 </section>
 ${cta(root, `Planning a move to <em>${c.name}?</em>`)}`;
   return layout({ title: `${c.name} Visa from Bangladesh: ${visaTypes.find((v) => v.key === (c.primary || 'study')).label} & More | ${site.name}`, description: clip(`${c.name} visa guide for Bangladeshi nationals: ${c.visas[c.primary || 'study'].name}, plus study, work, tourist, family and medical visa requirements and processing times.`), root, active: 'destinations', body, path: `countries/${c.slug}.html`, schema: [faqSchema(visaTypes.map((vt) => { const v = c.visas[vt.key]; return [`What do I need for a ${c.name} ${vt.label.toLowerCase()} visa from Bangladesh?`, `${v.name}: ${v.summary} Key requirements: ${v.points.join('; ')}. ${v.note} Typical processing: ${v.time}.`]; }))] });
@@ -588,10 +616,10 @@ ${phead({ root, crumbs: ['<span>Visas</span>', `<span>${vt.title}</span>`], labe
 <section class="sec" id="countries">
   <div class="wrap">
     ${head('03', 'By destination', `${vt.label} visas in <em>${countries.length} countries.</em>`, 'Select a country for the full requirement list.')}
-    <div class="tbl-wrap"><table class="tbl tbl--stack">
+    ${regions.map(([r, label], i) => `<details class="rgn"${i === 0 ? ' open' : ''}><summary>${label} <small>${byRegion(r).length} countries</small></summary><div class="tbl-wrap"><table class="tbl tbl--stack">
       <thead><tr><th>Country</th><th>Visa</th><th>Typical processing</th><th></th></tr></thead>
-      <tbody>${countries.map((c) => { const v = c.visas[vt.key]; return `<tr><td>${c.name}</td><td data-h="Visa"><strong style="font-weight:500">${v.name}</strong><br><span class="muted">${v.summary}</span></td><td data-h="Processing">${v.time}</td><td><a class="tlink" href="${root}countries/${c.slug}.html#${vt.key}">Details ${A}</a></td></tr>`; }).join('')}</tbody>
-    </table></div>
+      <tbody>${byRegion(r).map((c) => { const v = c.visas[vt.key]; return `<tr><td>${c.name}</td><td data-h="Visa"><strong style="font-weight:500">${v.name}</strong><br><span class="muted">${v.summary}</span></td><td data-h="Processing">${v.time}</td><td><a class="tlink" href="${root}countries/${c.slug}.html#${vt.key}">Details ${A}</a></td></tr>`; }).join('')}</tbody>
+    </table></div></details>`).join('')}
   </div>
 </section>
 ${cta(root)}`;
@@ -601,7 +629,7 @@ ${cta(root)}`;
 function destinationsPage() {
   const root = '';
   const body = `
-${phead({ root, crumbs: ['<span>Destinations</span>'], label: 'Destinations', h1: `Twenty countries, <em>compared.</em>`, lede: 'Costs, intakes, post-study options and the right visa for each goal — in one place.' })}
+${phead({ root, crumbs: ['<span>Destinations</span>'], label: 'Destinations', h1: `${countries.length} countries, <em>compared.</em>`, lede: 'Costs, intakes, post-study options and the right visa for each goal — in one place.' })}
 <section class="sec sec--flush">
   <div class="wrap">${head('01', 'All destinations', 'Choose a <em>country.</em>')}${directory(root)}</div>
 </section>
@@ -612,7 +640,7 @@ ${phead({ root, crumbs: ['<span>Destinations</span>'], label: 'Destinations', h1
   <div class="wrap">${head('03', 'At a glance', 'Study destinations <em>side by side.</em>')}
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>Country</th><th>Cost</th><th>Typical IELTS</th><th>Intakes</th><th>After study</th><th>Residence path</th></tr></thead>
-      <tbody>${countries.filter((c) => c.study !== false).map((c) => `<tr><td><a class="row-link" href="countries/${c.slug}.html">${c.name}</a></td><td>${['', 'Lower', 'Mid', 'Higher'][c.cost]}</td><td>${c.ielts.toFixed(1)}+</td><td>${factsOf(c)[0][1]}</td><td>${factsOf(c)[1][1]}</td><td>${c.pr ? 'Yes' : 'Limited'}</td></tr>`).join('')}</tbody>
+      <tbody>${countries.filter((c) => c.study !== false).map((c) => `<tr><td><a class="row-link" href="countries/${c.slug}.html">${c.name}</a></td><td>${['', 'Lower', 'Mid', 'Higher'][c.cost]}</td><td>${c.ielts.toFixed(1)}+</td><td>${studyOf(c).intakes || '—'}</td><td>${studyOf(c).postStudy || '—'}</td><td>${c.pr ? 'Yes' : 'Limited'}</td></tr>`).join('')}</tbody>
     </table></div>
   </div>
 </section>
@@ -625,7 +653,7 @@ function workPage() {
   const body = `
 ${phead({ root, crumbs: ['<span>Work abroad</span>'], label: 'Overseas employment', h1: 'Work abroad, <em>safely.</em>', lede: 'More than a million Bangladeshis took jobs overseas in 2025. We help you pick the right market, check that the offer is real, and prepare for departure — working only with BMET-licensed recruiting agencies.' })}
 <section class="sec band sec--flush">
-  <div class="wrap">${head('01', 'Market snapshot', 'The largest destinations <em>for Bangladeshi workers.</em>')}${marketTable(root, workMarkets)}</div>
+  <div class="wrap">${head('01', 'Market snapshot', 'The largest destinations <em>for Bangladeshi workers.</em>')}${marketTable(root, workMarkets)}<div class="callout"><strong>Looking at Europe?</strong>See <a class="tlink" href="europe.html">which of the ${euCount} European countries are open to Bangladeshi workers now</a>, and where you apply.</div></div>
 </section>
 <section class="sec">
   <div class="wrap">
@@ -947,6 +975,75 @@ ${phead({ root, crumbs: ['<span>Contact</span>'], label: 'Contact', h1: 'Let’s
   return layout({ title: `Contact ${site.name} | Free Consultation on WhatsApp`, description: `Call or WhatsApp ${site.phone}, or visit our offices in Genova, Italy and Dalian, China. Your first consultation is free.`, root, active: 'contact', body, path: 'contact.html' });
 }
 
+// ---------- Europe overview (EN + BN) ----------
+const euRows = () => byRegion('Europe').map((c) => ({ c, i: euInfo(c) }));
+function europeBody(root, bn) {
+  const l = bn ? 'bn' : 'en';
+  const T = bn
+    ? { c: 'দেশ', w: 'কাজের পথ (বাংলাদেশি)', s: 'স্বল্পমেয়াদি ভিসা', lg: 'কাজ / পড়াশোনার ফাইল', all: 'সব', open: 'কাজের পথ খোলা', dhaka: 'পুরো ফাইল ঢাকায়', en: 'বিস্তারিত (ইংরেজি)', bnl: 'বাংলা গাইড' }
+    : { c: 'Country', w: 'Work route for Bangladeshis', s: 'Short visit', lg: 'Work / study file', all: 'All', open: 'Work route open', dhaka: 'Long-stay file in Dhaka' };
+  const rows = euRows();
+  if (bn) rows.sort((a, b) => bnSort(a.c.slug, b.c.slug));
+  const n = (x) => (bn ? bnDigits(x) : x);
+  const tag = ({ i }) => ['all', i.work === 'open' ? 'open' : '', i.long === 'dhaka' ? 'dhaka' : ''].filter(Boolean).join(' ');
+  const count = (k) => rows.filter((x) => tag(x).split(' ').includes(k)).length;
+  const chip = (k, t) => `<button type="button" aria-pressed="${k === 'all'}"${k === 'all' ? ' class="is-on"' : ''} data-t="${k}">${t} <small>${n(count(k))}</small></button>`;
+  return `<div class="chips" role="group" aria-label="${bn ? 'দেশ বাছাই' : 'Filter countries'}" data-tagfilter="eu-table">${chip('all', T.all)}${chip('open', T.open)}${chip('dhaka', T.dhaka)}</div>
+    <div class="tbl-wrap"><table class="tbl tbl--stack" id="eu-table">
+      <thead><tr><th>${T.c}</th><th>${T.w}</th><th>${T.lg}</th><th>${T.s}</th></tr></thead>
+      <tbody>${rows.map((x) => { const { c, i } = x; const has = bn && BN.countriesBn[c.slug]; const name = bn ? BN.countryNames[c.slug] : c.name; const href = has ? `countries/${c.slug}.html` : `${root}countries/${c.slug}.html`; return `<tr data-tags="${tag(x)}"><td><a class="row-link" href="${href}">${name}</a>${bn ? `<br><span class="small">${has ? T.bnl : T.en}</span>` : ''}</td><td><span class="status${workStatus[i.work].cls}">${workStatus[i.work][l]}</span></td><td data-h="${T.lg}">${longStay[i.long][l]}</td><td data-h="${T.s}">${shortStay[i.short][l]}</td></tr>`; }).join('')}</tbody>
+    </table></div>`;
+}
+const euSources = `<a href="https://www.eeas.europa.eu/bangladesh/travel-study_en" target="_blank" rel="noopener">EU Delegation to Bangladesh</a> · <a href="https://www.tbsnews.net/node/1475796" target="_blank" rel="noopener">The Business Standard</a> · <a href="https://schengendoc.com/schengen-visa-from-bangladesh" target="_blank" rel="noopener">SchengenDoc (European Commission data)</a>`;
+const euFigures = (items) => `<div class="figures figures--eu">${items.map(([a, b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>`;
+const euFaq = (list) => `<div class="faq">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+
+function europePage() {
+  const root = '';
+  const body = `
+${phead({ root, crumbs: ['<span>Europe</span>'], label: 'Europe · For Bangladeshi nationals', h1: 'Europe visas <em>from Bangladesh.</em>', lede: `Work, study, tourist, family and medical visas for ${euCount} European countries: which routes are open to Bangladeshis now, and whether you apply in Dhaka or New Delhi.`, review: false, extra: euFigures([['18,220', 'Bangladeshis went to Europe for work in the first half of 2026, up 46%'], ['4,645', 'of them went to Italy, the largest European market'], ['54.5%', 'of short-stay applications in Bangladesh were refused in 2025']]) + `<p class="source">Researched ${EU_REVIEWED}. Sources: ${euSources}. Rules change often; confirm with the embassy before you pay or travel.</p>` })}
+<section class="sec sec--flush">
+  <div class="wrap">${head('01', 'Country by country', 'Open, limited <em>or closed?</em>', 'Select a country for all five visa types, requirements and official links.')}${europeBody(root, false)}</div>
+</section>
+<section class="sec sec--tint">
+  <div class="wrap cols">
+    <div class="sticky"><span class="label"><b>02</b>Before you pay anyone</span><h2>Five checks for a <em>European job offer.</em></h2></div>
+    ${steps([['Is the country open?', 'Check the table above. Offers for closed or restricted countries are the most common scam.'], ['Is the employer real?', 'Find the company in that country’s business register and call the number listed there, not the agent’s.'], ['Does the permit exist?', 'Ask for the permit or approval number and verify it with the authority that issued it.'], ['Is the agency licensed?', 'Search its RL number on the government’s Overseas Employment Platform, oep.gov.bd.'], ['Will BMET clear it?', 'Confirm clearance and attestation before you resign or borrow money. A visa alone will not get you through the airport.']])}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">${head('03', 'Small states & conflict zones', 'The rest of <em>the map.</em>')}<dl class="small-states">${europeSmall.map(([n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+</section>
+<section class="sec sec--tint">
+  <div class="wrap cols"><div class="sticky"><span class="label"><b>04</b>Questions</span><h2>Europe, <em>answered.</em></h2></div>${euFaq(europeFaqs)}</div>
+</section>
+${cta(root, 'Have a European job or <em>study offer?</em>', 'Send it to us before you pay. We will check the employer, permit and route, and tell you honestly if it will not work.')}`;
+  return layout({ title: `Europe Visa from Bangladesh 2026: Work & Study in ${euCount} Countries`, description: `Which European countries are open to Bangladeshis for work, study and visits, and whether to apply in Dhaka or New Delhi. ${euCount} country guides.`, root, active: 'destinations', body, path: 'europe.html', schema: [faqSchema(europeFaqs), { '@type': 'ItemList', name: 'European visa guides for Bangladeshi nationals', itemListElement: byRegion('Europe').map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${site.url}/countries/${c.slug}.html` })) }] });
+}
+
+function bnEurope() {
+  const root = '../';
+  const body = `
+${bnPhead({ root, crumb: 'ইউরোপ', label: 'ইউরোপ · বাংলাদেশি নাগরিকদের জন্য', h1: 'বাংলাদেশ থেকে <em>ইউরোপের ভিসা।</em>', lede: `ইউরোপের ${bnDigits(euCount)}টি দেশের কাজ, পড়াশোনা, ভ্রমণ, পরিবার ও চিকিৎসা ভিসা: কোন পথ এখন বাংলাদেশিদের জন্য খোলা, আর আবেদন ঢাকায় না নয়াদিল্লিতে।`, review: false, extra: euFigures([['১৮,২২০', 'জন বাংলাদেশি ২০২৬ সালের প্রথম ছয় মাসে কাজ নিয়ে ইউরোপ গেছেন, আগের চেয়ে ৪৬% বেশি'], ['৪,৬৪৫', 'জন গেছেন ইতালি, ইউরোপের সবচেয়ে বড় বাজার'], ['৫৪.৫%', 'স্বল্পমেয়াদি ভিসার আবেদন ২০২৫ সালে বাংলাদেশে প্রত্যাখ্যাত']]) + `<p class="source">তথ্য সংগ্রহ: ${EU_REVIEWED_BN}। উৎস: ${euSources}। নিয়ম প্রায়ই বদলায়; টাকা দেওয়া বা যাত্রার আগে দূতাবাসে নিশ্চিত করুন।</p>` })}
+<section class="sec sec--flush">
+  <div class="wrap">${head('01', 'দেশভিত্তিক তালিকা', 'খোলা, সীমিত <em>নাকি বন্ধ?</em>')}${europeBody(root, true)}</div>
+</section>
+<section class="sec sec--tint">
+  <div class="wrap cols">
+    <div class="sticky"><span class="label"><b>02</b>টাকা দেওয়ার আগে</span><h2>ইউরোপের চাকরির অফারে <em>পাঁচটি যাচাই।</em></h2></div>
+    ${steps([['দেশটি কি খোলা?', 'উপরের তালিকা দেখুন। বন্ধ বা সীমিত দেশের অফারেই প্রতারণা সবচেয়ে বেশি হয়।'], ['নিয়োগকর্তা কি আসল?', 'সেই দেশের কোম্পানি রেজিস্টারে খুঁজুন, আর এজেন্টের নয়, সেখানে দেওয়া নম্বরে ফোন করুন।'], ['পারমিট কি সত্যিই আছে?', 'পারমিট বা অনুমোদনের নম্বর চান এবং যে কর্তৃপক্ষ দিয়েছে তাদের কাছে যাচাই করুন।'], ['এজেন্সির লাইসেন্স আছে?', 'সরকারের ওভারসিজ এমপ্লয়মেন্ট প্ল্যাটফর্ম oep.gov.bd-তে RL নম্বর খুঁজে দেখুন।'], ['BMET ছাড়পত্র মিলবে?', 'চাকরি ছাড়া বা ঋণ নেওয়ার আগে ছাড়পত্র ও সত্যায়ন নিশ্চিত করুন। শুধু ভিসা থাকলেই বিমানবন্দর পার হওয়া যায় না।']])}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">${head('03', 'ছোট দেশ ও যুদ্ধ এলাকা', 'মানচিত্রের <em>বাকি অংশ।</em>')}<dl class="small-states">${europeSmall.map(([, n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
+</section>
+<section class="sec sec--tint">
+  <div class="wrap cols"><div class="sticky"><span class="label"><b>04</b>প্রশ্ন ও উত্তর</span><h2>ইউরোপ নিয়ে <em>সোজা উত্তর।</em></h2></div>${euFaq(europeFaqsBn)}</div>
+</section>
+${bnCta(root, 'ইউরোপে চাকরি বা <em>পড়ার অফার পেয়েছেন?</em>', 'টাকা দেওয়ার আগে আমাদের পাঠান। নিয়োগকর্তা, পারমিট ও পথ যাচাই করে সৎভাবে জানাব।')}`;
+  return layout({ lang: 'bn', root, path: 'bn/europe.html', body, title: `বাংলাদেশ থেকে ইউরোপের ভিসা ২০২৬: ${bnDigits(euCount)}টি দেশ | ${site.name}`, description: `ইউরোপের কোন দেশে এখন বাংলাদেশিরা কাজ ও পড়াশোনার ভিসা পাচ্ছেন, আবেদন ঢাকায় না নয়াদিল্লিতে। ${bnDigits(euCount)}টি দেশের তালিকা ও প্রতারণা এড়ানোর উপায়।`, schema: [faqSchema(europeFaqsBn)] });
+}
+
 // ---------- write ----------
 function out(rel, html) {
   const f = join(OUT, rel);
@@ -954,7 +1051,7 @@ function out(rel, html) {
   writeFileSync(f, html);
 }
 const pages = [
-  ['index.html', home], ['destinations.html', destinationsPage], ['work-abroad.html', workPage],
+  ['index.html', home], ['destinations.html', destinationsPage], ['europe.html', europePage], ['work-abroad.html', workPage],
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
   ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
   ['about.html', aboutPage], ['contact.html', contactPage],
@@ -1079,7 +1176,7 @@ function bnHome() {
 </section>`;
   return layout({ lang: 'bn', root, path: 'bn/index.html', body,
     title: `${site.name} | বিদেশে পড়াশোনা, ওয়ার্ক ভিসা ও অভিবাসন পরামর্শ`,
-    description: 'বাংলাদেশি শিক্ষার্থী, কর্মী ও পেশাজীবীদের জন্য বিদেশে পড়াশোনা, ওয়ার্ক ভিসা, দক্ষ অভিবাসন ও দ্বিতীয় রেসিডেন্সির পরামর্শ। ২০টি দেশ, পাঁচ ধরনের ভিসা। প্রথম পরামর্শ বিনামূল্যে।',
+    description: `বাংলাদেশি শিক্ষার্থী, কর্মী ও পেশাজীবীদের জন্য বিদেশে পড়াশোনা, ওয়ার্ক ভিসা, দক্ষ অভিবাসন ও দ্বিতীয় রেসিডেন্সির পরামর্শ। ${bnDigits(countries.length)}টি দেশ, পাঁচ ধরনের ভিসা। প্রথম পরামর্শ বিনামূল্যে।`,
     schema: [faqSchema(BN.faqsBn)] });
 }
 
@@ -1088,7 +1185,7 @@ function bnWork() {
   const body = `
 ${bnPhead({ root, crumb: BN.ui.work, label: 'বিদেশে কর্মসংস্থান', h1: 'বিদেশে চাকরি, <em>নিরাপদে।</em>', lede: '২০২৫ সালে ১০ লাখের বেশি বাংলাদেশি বিদেশে চাকরি নিয়ে গেছেন। আমরা সঠিক দেশ বাছাই, অফার আসল কিনা যাচাই এবং যাত্রার প্রস্তুতিতে সাহায্য করি — শুধু BMET-লাইসেন্সপ্রাপ্ত রিক্রুটিং এজেন্সির সঙ্গে কাজ করে।' })}
 <section class="sec band sec--flush">
-  <div class="wrap">${head('01', 'বাজারের চিত্র', 'বাংলাদেশি কর্মীদের <em>প্রধান গন্তব্য।</em>')}${bnMarketTable(root, workMarkets)}</div>
+  <div class="wrap">${head('01', 'বাজারের চিত্র', 'বাংলাদেশি কর্মীদের <em>প্রধান গন্তব্য।</em>')}${bnMarketTable(root, workMarkets)}<div class="callout"><strong>ইউরোপে যেতে চান?</strong><a class="tlink" href="europe.html">ইউরোপের ${bnDigits(euCount)}টি দেশে বাংলাদেশিদের কাজের পথ এখন কেমন</a>, দেখে নিন।</div></div>
 </section>
 <section class="sec">
   <div class="wrap">
@@ -1205,6 +1302,7 @@ ${bnCta(root, `${name} যাওয়ার <em>পরিকল্পনা ক
 
 out('bn/index.html', bnHome());
 out('bn/work-abroad.html', bnWork());
+out('bn/europe.html', bnEurope());
 out('bn/contact.html', bnContact());
 bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
 
@@ -1251,6 +1349,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 
 ## Services
 - [Work abroad from Bangladesh](${site.url}/work-abroad.html): largest destinations for Bangladeshi workers (2025 BMET data), routes, departure process, fraud warnings
+- [Europe visas from Bangladesh](${site.url}/europe.html): all ${euCount} European countries, current work-route status for Bangladeshis, and which embassy (Dhaka or New Delhi) takes each application
 - [Skilled migration](${site.url}/skilled-migration.html): Canada Express Entry, Australia 189/190/491, New Zealand, UK, Germany, Ireland
 - [Digital nomad visas](${site.url}/digital-nomad.html): remote-work visas open to Bangladeshi applicants
 - [Residency & second citizenship](${site.url}/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
@@ -1277,7 +1376,7 @@ out('404.html', layout({ title: `Page not found | ${site.name}`, description: 'T
 const clientData = {
   countries: countries.map((c) => ({
     slug: c.slug, name: c.name, region: c.region, cost: c.cost, ielts: c.ielts, pr: c.pr, english: c.english,
-    study: c.study !== false, primary: c.primary || 'study', postStudy: factsOf(c)[1][1],
+    study: c.study !== false, primary: c.primary || 'study', postStudy: studyOf(c).postStudy || '', noRank: !!c.noRank, noWork: !!(euInfo(c) && ['closed', 'restricted'].includes(euInfo(c).work)),
     visas: Object.fromEntries(Object.entries(c.visas).map(([k, v]) => [k, { name: v.name, time: v.time }])),
   })),
 };

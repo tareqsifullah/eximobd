@@ -146,6 +146,9 @@
     function pref(k) { var el = $('[data-pref="' + k + '"]', box); return el && el.checked; }
     var strongJobs = ['uk', 'usa', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'singapore', 'japan', 'saudi-arabia', 'qatar', 'italy'];
 
+    // Countries with an established route for Bangladeshi students; keeps small markets from winning on price alone
+    var strongStudy = ['uk', 'usa', 'canada', 'australia', 'germany', 'ireland', 'new-zealand', 'malaysia', 'japan', 'south-korea', 'china', 'italy', 'france', 'finland', 'sweden', 'netherlands', 'hungary', 'turkiye'];
+
     function score(c) {
       var s = 0, max = 0, pros = [], cons = [], band = Number(ielts.value);
       max += 30;
@@ -160,10 +163,13 @@
       else cons.push('IELTS ' + c.ielts.toFixed(1) + '+ typical');
       if (state.goal === 'study') {
         max += 15; s += c.english ? 8 : 3;
-        if (/Graduate|PGWP|OPT|Post Study|Stamp 1G|job-seeker/i.test(c.postStudy)) { s += 7; pros.push(c.postStudy.replace(/\s*\(.*\)/, '')); }
+        max += 15; if (strongStudy.indexOf(c.slug) > -1) { s += 10; pros.push('established student route'); }
+        if (/Graduate Route|PGWP|OPT|485|Post Study|18-month|1[0-9]? ?months|12 months|2 years|Stamp 1G|Orientation/i.test(c.postStudy)) s += 5;
+        if (/Graduate|PGWP|OPT|Post Study|Stamp 1G|job-seeker|find work|Orientation year/i.test(c.postStudy)) { s += 7; pros.push(c.postStudy.replace(/\s*\(.*\)/, '')); }
       }
       if (state.goal === 'work') { max += 15; if (strongJobs.indexOf(c.slug) > -1) { s += 15; pros.push('strong demand for workers'); } else s += 5; }
-      if (state.goal === 'settle') { max += 25; if (c.pr) s += 25; else cons.push('no clear residence route'); }
+      if (state.goal === 'settle') { max += 25; if (c.pr) s += 25; else cons.push('no clear residence route');
+        max += 15; if (['canada', 'australia', 'new-zealand', 'germany', 'uk', 'ireland'].indexOf(c.slug) > -1) { s += 15; pros.push('established skilled-migration route'); } }
       if (pref('pr')) { max += 20; if (c.pr) { s += 20; pros.push('residence pathway'); } else if (state.goal !== 'settle') cons.push('limited residence path'); }
       if (pref('english')) { max += 10; if (c.english) { s += 10; pros.push('English-speaking'); } else cons.push('local language needed'); }
       if (pref('near')) { max += 15; if (c.region === 'Asia' || c.region === 'Middle East') { s += 15; pros.push('close to home'); } }
@@ -173,7 +179,7 @@
     function render() {
       var b = Number(ielts.value);
       $('[data-ielts-val]', box).textContent = b === 0 ? 'None' : b.toFixed(1);
-      var pool = D.countries.filter(function (c) { return state.goal !== 'study' || c.study; });
+      var pool = D.countries.filter(function (c) { return !c.noRank && (state.goal !== 'study' || c.study) && !(c.noWork && (state.goal === 'work' || state.goal === 'settle')); });
       var list = pool.map(score).sort(function (a, b2) { return b2.pct - a.pct || a.c.cost - b2.c.cost; }).slice(0, 6);
       var key = state.goal === 'settle' ? 'work' : state.goal;
       out.innerHTML = list.map(function (r, i) {
@@ -191,6 +197,18 @@
       }).join('');
     }
     render();
+  });
+
+  // Table filter (Europe overview)
+  $$('[data-tagfilter]').forEach(function (g) {
+    var rows = $$('[data-tags]', document.getElementById(g.getAttribute('data-tagfilter')));
+    $$('button', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', g).forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+        var t = b.getAttribute('data-t');
+        rows.forEach(function (r) { r.hidden = r.getAttribute('data-tags').split(' ').indexOf(t) < 0; });
+      });
+    });
   });
 
   // Tabs
