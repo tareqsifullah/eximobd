@@ -21,6 +21,9 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Family & dependant visas from Bangladesh](https://www.eximobd.com/visas/family.html): Spouse, partner, children and parent visas — and dependants of students and workers.
 - [Medical treatment visas from Bangladesh](https://www.eximobd.com/visas/medical.html): Treatment visas for patients and attendants, with hospital coordination.
 
+## Quiz
+- [Study Abroad Quiz for Bangladeshi Students: China & Italy](https://www.eximobd.com/quiz.html): Three quick questions each on scholarships and study in China and Italy. Tap your answers, see your score and check the sources.
+
 ## Practical guides
 - [Is Your European Work Permit Real? How to Check It](https://www.eximobd.com/guides/check-european-work-permit.html): Most European countries have no public website where you type in a permit number. The reliable check is to confirm with the office that issued it, and to confirm the employer through a contact you found yourself. If an agent refuses to give you the permit number and the employer’s registration number, stop.
 - [BMET Clearance for Europe: Documents, Fee and Steps](https://www.eximobd.com/guides/bmet-clearance-europe.html): Everyone leaving Bangladesh for a job needs BMET emigration clearance on a smart card. It comes after the work permit and visa. The card itself is reported to be free; the Wage Earners’ Welfare Board fee is reported as Tk 5,500 since 1 October 2026. Students and tourists do not need it.
@@ -103,6 +106,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/work-abroad.html](https://www.eximobd.com/bn/work-abroad.html)
 - [bn/contact.html](https://www.eximobd.com/bn/contact.html)
 - [bn/guides.html](https://www.eximobd.com/bn/guides.html)
+- [bn/quiz.html](https://www.eximobd.com/bn/quiz.html)
 - [bn/guides/check-european-work-permit.html](https://www.eximobd.com/bn/guides/check-european-work-permit.html)
 - [bn/guides/bmet-clearance-europe.html](https://www.eximobd.com/bn/guides/bmet-clearance-europe.html)
 - [bn/guides/india-double-entry-visa-new-delhi.html](https://www.eximobd.com/bn/guides/india-double-entry-visa-new-delhi.html)

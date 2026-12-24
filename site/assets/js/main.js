@@ -298,4 +298,89 @@
       form.hidden = true; done.classList.add('is-shown');
     });
   });
+
+  // Quiz: one question at a time, score, then WhatsApp / share
+  var qzBox = $('[data-quizzes]');
+  if (qzBox) {
+    var T = JSON.parse(qzBox.getAttribute('data-t')), quizzes = $$('[data-quiz]', qzBox);
+    var fill = function (s, score, n, name) { return s.replace('{s}', digits(score)).replace('{n}', digits(n)).replace('{q}', name); };
+    var starts = {};
+    var showQuiz = function (key) {
+      if (!quizzes.some(function (z) { return z.id === key; })) return false;
+      quizzes.forEach(function (z) { z.hidden = z.id !== key; });
+      $$('.qz-pick [data-go]').forEach(function (b) { var on = b.getAttribute('data-go') === key; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+      return true;
+    };
+    quizzes.forEach(function (z) {
+      var qs = $$('[data-q]', z), end = $('[data-end]', z), dots = $$('.qz-dots i', z), name = z.getAttribute('data-name'), score = 0, begun = false;
+      var note = $('[data-until]', z);
+      if (note && Date.now() > Date.parse(note.getAttribute('data-until') + 'T23:59:59+06:00')) note.hidden = true;
+      function step(i, focus) {
+        qs.forEach(function (q, k) { q.hidden = k !== i; });
+        end.hidden = i < qs.length;
+        if (i === qs.length) {
+          $('[data-score]', z).textContent = digits(score + ' / ' + qs.length);
+          $('[data-msg]', z).textContent = T.msg[score];
+          var wa = $('[data-wa]', z);
+          wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(fill(T.wa, score, qs.length, name));
+          track('quiz_complete', { quiz: z.id, score: score });
+        }
+        if (focus) {
+          $('h3', i < qs.length ? qs[i] : end).focus({ preventScroll: true });
+          if (z.getBoundingClientRect().top < 0) z.scrollIntoView({ block: 'start' });
+        }
+      }
+      function reset(focus) {
+        score = 0; begun = false;
+        dots.forEach(function (d) { d.className = ''; });
+        qs.forEach(function (q) {
+          q.classList.remove('is-done'); $('[data-next]', q).hidden = true;
+          $('[data-verdict]', q).textContent = T.answer;
+          $$('[data-o]', q).forEach(function (b) { b.disabled = false; b.className = ''; });
+        });
+        step(0, focus);
+      }
+      qs.forEach(function (q, i) {
+        var right = +q.getAttribute('data-c'), next = $('[data-next]', q);
+        $$('[data-o]', q).forEach(function (b, j) {
+          b.addEventListener('click', function () {
+            if (!begun) { begun = true; track('quiz_start', { quiz: z.id }); }
+            var ok = j === right;
+            if (ok) score++;
+            $$('[data-o]', q).forEach(function (x, k) { x.disabled = true; x.className = k === right ? 'is-right' : x === b ? 'is-wrong' : 'is-off'; });
+            dots[i].className = ok ? 'is-right' : 'is-wrong';
+            $('[data-verdict]', q).textContent = ok ? T.right : T.wrong;
+            q.classList.add('is-done');
+            next.hidden = false; next.focus({ preventScroll: true });
+            var low = next.getBoundingClientRect().bottom - (window.innerHeight - 90);
+            if (low > 0) window.scrollBy({ top: low, behavior: 'smooth' });
+          });
+        });
+        next.addEventListener('click', function () { step(i + 1, true); });
+      });
+      $('[data-again]', z).addEventListener('click', function () { reset(true); });
+      $('[data-share]', z).addEventListener('click', function () {
+        var btn = this, was = btn.textContent, url = z.getAttribute('data-url'), text = fill(T.share, score, qs.length, name);
+        track('quiz_share', { quiz: z.id });
+        if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
+        if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { btn.textContent = T.copied; setTimeout(function () { btn.textContent = was; }, 2000); }).catch(function () { window.prompt(was, url); });
+        else window.prompt(was, url);
+      });
+      starts[z.id] = reset;
+      reset(false);
+    });
+    $$('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-go'), inCard = !!b.closest('[data-quiz]');
+        showQuiz(k); history.replaceState(null, '', '#' + k);
+        if (inCard) starts[k](true);
+      });
+    });
+    var fromHash = function () { return showQuiz(location.hash.slice(1)); };
+    if (fromHash()) {
+      var toCard = function () { document.getElementById(location.hash.slice(1)).scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      if (document.readyState === 'complete') toCard(); else window.addEventListener('load', toCard);
+    } else showQuiz(quizzes[0].id);
+    window.addEventListener('hashchange', fromHash);
+  }
 })();

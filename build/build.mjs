@@ -12,6 +12,7 @@ import {
 } from './europe.mjs';
 import { europeBn } from './europe-bn.mjs';
 import { articles, artSources, ART_DATE } from './articles.mjs';
+import { quizzes, quizText, QUIZ_REVIEWED } from './quiz.mjs';
 
 Object.assign(BN.countriesBn, europeBn);
 for (const c of europeCountries) {
@@ -97,13 +98,13 @@ const orgSchema = {
   ],
 };
 const crumbNames = {
-  'europe.html': 'Europe', 'guides.html': 'Guides',
+  'europe.html': 'Europe', 'guides.html': 'Guides', 'quiz.html': 'Quiz',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
   'digital-nomad.html': 'Digital nomad visas', 'residency-citizenship.html': 'Residency & second citizenship', 'languages.html': 'Language courses',
   'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact',
 };
 const BN_PAIRS = Object.fromEntries([
-  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'],
+  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'], ['quiz.html', 'bn/quiz.html'],
   ...articles.map((a) => [`guides/${a.slug}.html`, `bn/guides/${a.slug}.html`]),
   ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
 ]);
@@ -119,7 +120,7 @@ function breadcrumbSchema(path) {
   }
   if (path.startsWith('bn/')) {
     const slug = path.match(/^bn\/countries\/(.+)\.html$/)?.[1];
-    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : BN.ui.contact;
+    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : path === 'bn/quiz.html' ? quizText.bn.crumb : BN.ui.contact;
     const items = [[BN.ui.home, 'bn/index.html'], [name, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(p) })) };
   }
@@ -158,6 +159,7 @@ const bnChrome = {
     <a class="d-link" href="${root}bn/work-abroad.html">${BN.ui.work}</a>
     <details><summary>${BN.ui.destinations}</summary><div class="d-sub">${cLinks}<a href="${root}bn/europe.html">ইউরোপের সব দেশ</a><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></details>
     <a class="d-link" href="${root}bn/guides.html">জরুরি গাইড</a>
+    <a class="d-link" href="${root}bn/quiz.html">${quizText.bn.crumb}</a>
     <a class="d-link" href="${root}bn/contact.html">${BN.ui.contact}</a>
     <a class="d-link" href="${root}${enAlt || 'index.html'}" lang="en">English</a>
     <a class="btn btn--block" href="${root}bn/contact.html#book">${BN.ui.book} ${A}</a>
@@ -173,7 +175,7 @@ const bnChrome = {
       </div>
       <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.whatsapp}</a></li>
@@ -259,6 +261,7 @@ ${bn ? bnChrome.header({ root, path, enAlt }) : `<header class="header">
     <details><summary>Migration</summary><div class="d-sub">${migrationLinks.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div></details>
     <details><summary>Study</summary><div class="d-sub">${studyLinks.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div></details>
     <a class="d-link" href="${root}guides.html">Guides</a>
+    <a class="d-link" href="${root}quiz.html">Quiz</a>
     <a class="d-link" href="${root}about.html">About</a>
     <a class="d-link" href="${root}contact.html">Contact</a>
     <a class="d-link" href="${root}${bnAlt || 'bn/index.html'}" lang="bn">বাংলা</a>
@@ -276,7 +279,7 @@ ${bn ? bnChrome.footer({ root }) : `<footer class="footer">
         <p>Independent advice on studying, working and settling abroad — for students, workers and professionals from Bangladesh.</p>
       </div>
       <div><p class="f-h">Visas</p><ul>${visaTypes.map((v) => `<li><a href="${root}visas/${v.key}.html">${v.label}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">Services</p><ul><li><a href="${root}work-abroad.html">Work abroad</a></li><li><a href="${root}guides.html">Guides</a></li>${migrationLinks.concat(studyLinks).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
+      <div><p class="f-h">Services</p><ul><li><a href="${root}work-abroad.html">Work abroad</a></li><li><a href="${root}guides.html">Guides</a></li><li><a href="${root}quiz.html">Quiz</a></li>${migrationLinks.concat(studyLinks).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
       <div><p class="f-h">Destinations</p><ul>${['uk', 'canada', 'australia', 'germany', 'saudi-arabia', 'japan', 'malaysia'].map((s) => countries.find((c) => c.slug === s)).map((c) => `<li><a href="${root}countries/${c.slug}.html">${c.name}</a></li>`).join('')}<li><a href="${root}destinations.html">All destinations</a></li></ul></div>
       <div><p class="f-h">Contact</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
@@ -617,6 +620,7 @@ ${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, 
 ${panels}
 ${c.slug === 'china' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our China office</span><h2>On the ground in <em>Dalian.</em></h2></div><div><p class="lede">Eximo has an office in Dalian, Liaoning Province. Students and patients in China can reach us locally; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 ${c.slug === 'italy' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our official office</span><h2>Based in <em>Genova.</em></h2></div><div><p class="lede">Eximo’s official office is in Sestri Ponente, Genova. Clients in Italy can meet us in person; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
+${quizzes.some((z) => z.key === c.slug) ? quizPromo(root, false, c.slug) : ''}
 ${c.region === 'Europe' ? artStrip(root, false, c.slug) : ''}
 <section class="sec sec--sm" style="margin-top:56px">
   <div class="wrap"><span class="label">More in ${regions.find(([r]) => r === c.region)[1]}</span><div class="others">${byRegion(c.region).filter((o) => o.slug !== c.slug).map((o) => `<a href="${o.slug}.html">${o.name}</a>`).join('')}${c.region === 'Europe' ? `<a href="${root}europe.html">Europe overview ${A}</a>` : ''}<a href="${root}destinations.html">All ${countries.length} destinations ${A}</a></div></div>
@@ -931,6 +935,7 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Scholarships</span>'], lab
     </div>
   </div>
 </section>
+${quizPromo(root, false)}
 ${cta(root, 'Which scholarships <em>fit you?</em>', 'Share your transcripts and scores. We will send you a shortlist of awards and deadlines.')}`;
   return layout({ title: `Scholarships for Bangladeshi Students to Study Abroad | ${site.name}`, description: 'Funded scholarships for Bangladeshi students: Chevening, DAAD, MEXT, GKS, Chinese Government (CSC), Australia Awards, Fulbright and Italy DSU, with matching and essay review.', root, active: 'study', body, path: 'scholarships.html' });
 }
@@ -1133,11 +1138,57 @@ function guidesPage(bn) {
   const body = `
 ${top}
 <section class="sec sec--flush"><div class="wrap">${Object.entries(artTopics).map(([k, t]) => `<div class="art-group"><h2 class="h4">${t[bn ? 1 : 0]}</h2>${artCards(root, bn, articles.filter((y) => y.topic === k))}</div>`).join('')}</div></section>
+${quizPromo(root, bn)}
 ${(bn ? bnCta : cta)(root)}`;
   return layout({ lang: bn ? 'bn' : 'en', root, active: 'guides', path: bn ? 'bn/guides.html' : 'guides.html', body,
     title: bn ? `ভিসা ও বিদেশে কাজের জরুরি গাইড, বাংলাদেশিদের জন্য | ${site.name}` : `Visa & Work Abroad Guides for Bangladeshis | ${site.name}`,
     description: bn ? 'ওয়ার্ক পারমিট যাচাই, BMET ছাড়পত্র, ভিসা রিজেক্ট, ব্যাংক স্টেটমেন্ট, স্কলারশিপ, স্টাডি গ্যাপ, দক্ষতা ও সিভি নিয়ে সহজ গাইড।' : 'Plain guides for Bangladeshis on work permits, BMET clearance, visa refusals, bank statements, scholarships, study gaps, skills and CVs.',
     schema: [{ '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a[bn ? 'bn' : 'en'].short, url: pageUrl(artHref(a, bn)) })) }] });
+}
+
+// ---------- quiz ----------
+const quizPromo = (root, bn, key = '') => { const T = quizText[bn ? 'bn' : 'en']; return `<section class="sec sec--sm"><div class="wrap"><a class="qz-promo" href="${root}${bn ? 'bn/' : ''}quiz.html${key ? `#${key}` : ''}"><span class="qz-promo-n" aria-hidden="true">?</span><span><strong>${T.promoT}</strong><span>${T.promoP}</span></span><span class="btn">${T.promoB} ${A}</span></a></div></section>`; };
+function quizPage(bn) {
+  const root = bn ? '../' : '';
+  const L = bn ? 'bn' : 'en';
+  const T = quizText[L];
+  const path = bn ? 'bn/quiz.html' : 'quiz.html';
+  const top = (bn ? bnPhead : phead)({ root, ...(bn ? { crumb: T.crumb } : { crumbs: [`<span>${T.crumb}</span>`] }), label: T.label, h1: T.h1, lede: T.lede, review: false });
+  const card = (z, i) => {
+    const d = z[L], n = d.q.length, other = quizzes[(i + 1) % quizzes.length];
+    return `<div class="qz" id="${z.key}" data-quiz="${z.key}" data-name="${esc(d.name)}" data-url="${pageUrl(path)}#${z.key}">
+      <h2 class="h4 qz-name">${d.name}</h2>
+      <div class="qz-dots" aria-hidden="true">${d.q.map(() => '<i></i>').join('')}</div>
+      ${d.q.map((q, k) => `<div class="qz-q" data-q data-c="${q.c}">
+        <p class="qz-n">${T.of(k + 1, n)}</p>
+        <h3 tabindex="-1">${q.t}</h3>
+        <div class="qz-opts">${q.o.map((o, j) => `<button type="button" data-o="${j}"><b aria-hidden="true">${T.letters[j]}</b><span>${o}</span></button>`).join('')}</div>
+        <div class="qz-a" aria-live="polite"><p><strong data-verdict>${T.answer}</strong> ${q.a}</p><p>${q.s}</p></div>
+        <button type="button" class="btn qz-next" data-next hidden>${k === n - 1 ? T.see : T.next} ${A}</button>
+      </div>`).join('\n      ')}
+      <div class="qz-end" data-end hidden>
+        <p class="qz-n">${T.score}</p>
+        <h3 class="qz-score" tabindex="-1" data-score></h3>
+        <p class="lede" data-msg></p>
+        ${d.note ? `<div class="qz-note" data-until="${d.note.until}"><strong>${d.note.big}</strong><span>${d.note.text}</span></div>` : ''}
+        <div class="qz-acts"><a class="btn" data-wa href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${T.wa} ${A}</a><button type="button" class="btn btn--line" data-share>${T.share}</button></div>
+        <p class="qz-more"><button type="button" class="tlink" data-again>${T.again}</button><button type="button" class="tlink" data-go="${other.key}">${T.other} ${other[L].tab}</button></p>
+      </div>
+      <div class="qz-foot"><div class="others">${d.links.map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</div>
+      <p class="small">${T.upd}: ${QUIZ_REVIEWED[L]}. ${T.src}: ${z.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(', ')}</p></div>
+    </div>`;
+  };
+  const body = `
+${top}
+<section class="sec sec--flush qz-sec"><div class="wrap">
+  <div class="goals qz-pick" role="group" aria-label="${T.pick}">${quizzes.map((z, i) => `<button type="button" data-go="${z.key}" aria-pressed="${!i}"${i ? '' : ' class="is-on"'}>${z[L].tab}</button>`).join('')}</div>
+  <div data-quizzes data-t="${esc(JSON.stringify({ right: T.right, wrong: T.wrong, answer: T.answer, copied: T.copied, msg: T.msg, wa: T.waMsg, share: T.shareMsg }))}">
+    ${quizzes.map(card).join('\n    ')}
+  </div>
+</div></section>
+${(bn ? bnCta : cta)(root)}`;
+  return layout({ lang: L, root, path, body, title: `${T.title} | ${site.name}`, description: T.desc,
+    schema: [{ '@type': 'Quiz', name: T.title, description: T.desc, inLanguage: L, url: pageUrl(path), provider: { '@id': `${site.url}/#org` } }] });
 }
 
 // ---------- write ----------
@@ -1150,7 +1201,7 @@ const pages = [
   ['index.html', home], ['destinations.html', destinationsPage], ['europe.html', europePage], ['work-abroad.html', workPage],
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
   ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
-  ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)],
+  ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)], ['quiz.html', () => quizPage(false)],
 ];
 pages.forEach(([p, fn]) => out(p, fn()));
 countries.forEach((c) => out(`countries/${c.slug}.html`, countryPage(c)));
@@ -1386,6 +1437,7 @@ ${bnPhead({ root, crumb: name, label: `${BN.regionsBn[c.region]} · বাংল
   ${order.map((k) => `<button class="tab" role="tab" id="tab-${k}" aria-controls="${k}" aria-selected="${k === primary}" data-tab="${k}">${ic(k)}<span>${BN.visaLabels[k]}</span></button>`).join('')}
 </div></div></div>
 ${panels}
+${quizzes.some((z) => z.key === slug) ? quizPromo(root, true, slug) : ''}
 ${c.region === 'Europe' ? artStrip(root, true, slug) : ''}
 <section class="sec sec--sm" style="margin-top:56px">
   <div class="wrap"><span class="label">অন্যান্য দেশের গাইড</span><div class="others">${bnGuides.filter((s) => s !== slug).map((s) => `<a href="${s}.html">${BN.countryNames[s]}</a>`).join('')}<a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></div></div>
@@ -1402,6 +1454,7 @@ out('bn/work-abroad.html', bnWork());
 out('bn/europe.html', bnEurope());
 out('bn/contact.html', bnContact());
 out('bn/guides.html', guidesPage(true));
+out('bn/quiz.html', quizPage(true));
 articles.forEach((a) => { out(artHref(a, false), articlePage(a, false)); out(artHref(a, true), articlePage(a, true)); });
 bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
 
@@ -1458,6 +1511,9 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 
 ## Visa types
 ${visaTypes.map((v) => `- [${v.title} from Bangladesh](${site.url}/visas/${v.key}.html): ${v.short}`).join('\n')}
+
+## Quiz
+- [${quizText.en.title}](${site.url}/quiz.html): ${quizText.en.desc}
 
 ## Practical guides
 ${articles.map((a) => `- [${a.en.title}](${pageUrl(artHref(a, false))}): ${a.en.answer}`).join('\n')}
