@@ -1029,7 +1029,7 @@ ${bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন�
 const hubData = Object.fromEntries(hubCountries.map(([cc]) => {
   if (cc !== 'lt') return [cc, JSON.parse(readFileSync(new URL(`./programmes/${cc}.json`, import.meta.url), 'utf8'))];
   const rows = LT.rows.map((p) => ({ l: p.l, t: p.t, u: p.u, a: p.a, f: p.f || null, s: p.s, dl: p.dl, y: +p.d || 0, z: p.z, zt: p.zt, zd: p.zd, n: [p.i ? 'Bachelor’s and Master’s in one degree.' : '', p.o.startsWith('OMPT') ? `Maths test: ${p.o} minimum.` : p.o, p.n].filter(Boolean).join(' ') }));
-  return [cc, { cc, checked: LT.checked, unis: LT.unis.map((u) => ({ n: u.n, c: u.c, app: u.app, rule: u.rule })), rows }];
+  return [cc, { cc, checked: LT.checked, start: { B: 'Usually September', M: 'Usually September', P: 'Often flexible: agree it with the supervisor' }, unis: LT.unis.map((u) => ({ n: u.n, c: u.c, app: u.app, rule: u.rule })), rows }];
 }));
 const hubTotal = hubCountries.reduce((n, [cc]) => n + hubData[cc].rows.length, 0), hubRound = Math.floor(hubTotal / 100) * 100;
 const hubLtAwards = (bn) => (bn ? LTB.awards : ltAwards).map(([b, h, p, d, u]) => ['lt', /PhD/.test(h) ? 'P' : /Bachelor’s (and|ও) Master’s|Kaunas/.test(h) ? 'BM' : /Master’s/.test(h) ? 'M' : 'B', b, h, p, d, u, 'lithuania-programmes.html#scholarships']);
@@ -1755,10 +1755,11 @@ const clientData = {
 out('assets/js/lithuania.json', JSON.stringify(LT));
 const hubText = {};
 for (const [cc, d] of Object.entries(hubData)) {
-  out(`assets/js/pf/${cc}.json`, JSON.stringify({ areas: LT.areas, unis: d.unis, rows: d.rows }));
+  out(`assets/js/pf/${cc}.json`, JSON.stringify({ areas: LT.areas, start: d.start, unis: d.unis, rows: d.rows }));
   const add = (v) => { if (v) { const t = hubTr(v, cc === 'lt'); if (t !== v) hubText[v] = t; } };
   d.unis.forEach((u) => { [u.app, u.rule, ...Object.values(u.dl || {}), ...Object.values(u.z || {}).flatMap((z) => z.slice(1))].forEach(add); });
-  d.rows.forEach((p) => { [p.dl, p.ft, p.zt, p.zd].forEach(add); if (cc !== 'lt') add(p.n); });
+  Object.values(d.start || {}).forEach(add);
+  d.rows.forEach((p) => { [p.dl, p.st, p.ft, p.zt, p.zd].forEach(add); if (cc !== 'lt') add(p.n); });
 }
 LT.rows.forEach((p) => { const k = hubData.lt.rows[LT.rows.indexOf(p)].n; if (k) hubText[k] = [p.i ? 'Bachelor’s ও Master’s মিলে এক ডিগ্রি।' : '', p.o.startsWith('OMPT') ? `গণিত পরীক্ষা: ${bnDigits(p.o)}, ন্যূনতম।` : p.o ? 'OMPT লাগতে পারে, যাচাই করুন।' : '', p.n ? ltTr(p.n) : ''].filter(Boolean).join(' '); });
 out('assets/js/pf/bn.json', JSON.stringify(hubText));

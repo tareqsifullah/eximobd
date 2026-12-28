@@ -2,6 +2,7 @@
 """The Schengen countries added in December 2026. Same row format as make.py. `is` is a Python keyword, so Iceland is registered at the end."""
 import collections
 from common import *
+from dates import TODAY, SEASON, month
 from world import eur, num
 MON = 'January February March April May June July August September October November December'.split()
 def day(s):
@@ -68,7 +69,8 @@ def nl(C):
         l = T.get(x['type']); n = x['institution']['name']
         if not l or not any(g['name'] == 'English' for g in x['languages'] or []): continue
         S = {s['name'] for s in x['scholarships'] or []}; fee = sorted(((t['year'], t['amount'], t['period']) for t in x['tuitions'] or [] if t['tuition_fee_type'] in ('institutional', 'international') and t['amount'] and t['program_form'] == 'fulltime'), key=lambda t: str(t[0])); f = fee[-1] if fee else None
-        ms = [m for m in x['start_months'] or [] if (m['start_date'] or '') >= '2027-06']; m = min(ms, key=lambda m: m['start_date']) if ms else {}
+        ms = sorted((m for m in x['start_months'] or [] if (m['start_date'] or '') > TODAY), key=lambda m: m['start_date']); ok = [m for m in ms if (m.get('application_deadline_non_eu') or '9') >= TODAY]
+        m = next((m for m in ok if m['start_date'] >= SEASON), None) or next(iter(ok or ms), {})
         city = (x['locations'] or [{}])[0].get('name') or ''; v = float(f[1]) if f else 0
         if n not in c.ix: c.uni(n, n, city, '€100 at many universities', '', CHECK, ASK('Some awards are open to non-EU students. Ask the university which ones fit Bangladesh.'))
         y = re.match(r'([\d.]+) year', x['duration'] or ''); y = float(y[1]) if y else 0
@@ -76,7 +78,7 @@ def nl(C):
         good = [s for s in S if re.search(r'^NL Scholarship|Holland Scholarship$|LExS|Amsterdam Merit|VU Fellowship|High Potential|University of Twente Scholarship|Eric Bleumink|Radboud Scholarship|Utrecht Excellence|Justus|Amandus|Wittenborg|Tilburg|Holland-High|Excellence', s) and not re.search('Australia|China|Indones', s)]
         z = {}
         if good: z = dict(z='yes', zt=' and '.join(sorted(good)[:2]) + (': €5,000 in the first year.' if len(good) == 1 and good[0] == 'NL Scholarship' else '. Check the amount and rules.'), zd='Each university sets its own date')
-        c.add(n, l, x['name'], round(yr) if yr > 500 else None, 'https://www.studyinnl.org/dutch-education/studies/' + x['slug'], ft=(f'€{v:,.0f}' + (' for the whole programme' if f[2] == 'course' else ' a year') + f' (non-EU, {f[0]}/{(int(f[0]) + 1) % 100:02d})') if f and v > 500 else 'The non-EU fee is not listed. Ask the university.', dl=day(m.get('application_deadline_non_eu')), **z)
+        c.add(n, l, x['name'], round(yr) if yr > 500 else None, 'https://www.studyinnl.org/dutch-education/studies/' + x['slug'], ft=(f'€{v:,.0f}' + (' for the whole programme' if f[2] == 'course' else ' a year') + f' (non-EU, {f[0]}/{(int(f[0]) + 1) % 100:02d})') if f and v > 500 else 'The non-EU fee is not listed. Ask the university.', dl=day(m.get('application_deadline_non_eu')), st=month(m.get('start_date')), **z)
     return c.done()
 
 def lv(C):
@@ -90,7 +92,7 @@ def lv(C):
         f = 'Not listed' if not a else f'€{v:,} a year' if len(a) == 1 else f'€{a[0]:,} to €{v:,} a year. Expect the higher rate as a non-EU student.'
         if n not in c.ix: c.uni(n, n, (x['location'] or {}).get('title') or '', '', '', CHECK, Z)
         url = x['programme_link'] if (x['programme_link'] or '').startswith('http') else 'https://www.studyinlatvia.lv/study-programmes'
-        c.add(n, l, x['title'], v, url, ft=f, n=x['study_type']['title'] + ' study.' if x['study_type'] and x['study_type']['title'] != 'Full-time' else '')
+        c.add(n, l, x['title'], v, url, ft=f, st={'as': 'September or February', 'a': 'September', 's': 'February'}.get(('a' if 'autumn' in (x.get('admition_intake') or []) else '') + ('s' if 'winter' in (x.get('admition_intake') or []) else ''), ''), n=x['study_type']['title'] + ' study.' if x['study_type'] and x['study_type']['title'] != 'Full-time' else '')
     return c.done()
 
 def ch(C):
@@ -121,22 +123,24 @@ def no(C):
         c.add(n, l, t, eur(v, 'NOK') if v else None, w[1] if w else 'https://www.studyinnorway.no' + h[1], ft=f'NOK {v:,} a year (2027/28)' if v else 'Set by programme. Public universities charge about NOK 60,000 to 390,000 a year.')
     return c.done()
 
+def term(n):
+    m = re.search(r'(?i)\b(autumn|august|spring|january) (20\d\d)', n or ''); return f'{m[1].title()} {m[2]}' if m and m[2] >= SEASON[:4] else ''
 def fi(C):
     c = C('fi'); LV = {'kandi': 'B', 'kandi-ja-maisteri': 'B', 'maisteri': 'M', 'tohtori': 'P', 'amk-alempi': 'B', 'amk-ylempi': 'M'}
     for q in json.loads(cache('fi_raw.json')):
         k = q['k']; l = LV.get(k['t'])
-        for r in sorted(q['R'], key=lambda r: (not r['m'], '2027' not in (r['n'] or '')))[:1] if l else []:
+        for r in sorted(q['R'], key=lambda r: (not r['m'], SEASON[:4] not in (r['n'] or '')))[:1] if l else []:
             U = (k['u'] or {}).get('nimi') or {}; n = U.get('en') or U.get('fi') or 'Several universities'
             pays = [m for m in r['m'] or [] if m.get('maksunMaara')]; m = next((m for m in pays if m['maksullisuustyyppi'] == 'lukuvuosimaksu'), None); f = round(m['maksunMaara']) if m else 0 if l == 'P' else None
-            hs = sorted((h[2] or '', h[1] or '') for h in r['h'] if (h[2] or '') > '2026-12-28' and not re.search('(?i)avoim|open univ|open path|siirto|transfer', h[0])); past = r['h'] and not hs; e = hs[0] if hs else None
-            if past and l != 'P' and all((h[2] or '9') <= '2026-12-28' for h in r['h']): dl = 'The last round has closed'
+            hs = sorted((h[2] or '', h[1] or '') for h in r['h'] if (h[2] or '') >= TODAY and not re.search('(?i)avoim|open univ|open path|siirto|transfer', h[0])); past = r['h'] and not hs; e = hs[0] if hs else None
+            if past and l != 'P' and all((h[2] or '9') < TODAY for h in r['h']): dl = 'The last round has closed'
             else: dl = day(e[0]) if e else ''
             if n not in c.ix: c.uni(n, n, (r['city'] or [''])[0], '€100 for Bachelor’s and Master’s', '', {'B': '7 to 21 January 2027 (joint application)', 'M': 'Check the programme page', 'P': 'Check with the doctoral school'}, {'B': ['ask', 'Ask the university about tuition scholarships.', ''], 'M': ['ask', 'Ask the university about tuition scholarships.', ''], 'P': ['some', 'PhD study is free. Many PhD researchers are paid by the university or a foundation.', '']})
             a = r.get('ap') or {}; z = dict(z='yes', zt=f"Tuition scholarship of up to {a['max']:g}{'%' if a.get('yksikko') == 'prosentti' else ' euros'}.", zd='With your application') if a.get('max') and l != 'P' else {}
             t = re.sub(r'\s*\(?\d?,?\d? ?\+[^)]*\)?$', '', re.sub(r'(?i),? \(?(autumn|spring|fall)( semester)? \d{4}\)?|,? \(?\d ?\w*? ?(yrs|years|yr)\)?|, \d{2,3} (ECTS|cr)\b.*$', '', k['n'].get('en') or r['n'] or '')).strip(' ,(')
             if re.search(r'(?i)tutkinto|maisteri|kandidaatti|koulutusohjelma', t): continue
             f = None if f and f < 100 else f
-            c.add(n, l, t, f, 'https://opintopolku.fi/konfo/en/koulutus/' + k['oid'], ft='No tuition fee for doctoral study' if f == 0 and l == 'P' else f'€{f:,} a year' if f else 'Not listed. Ask the university.', dl=dl, **z)
+            c.add(n, l, t, f, 'https://opintopolku.fi/konfo/en/koulutus/' + k['oid'], ft='No tuition fee for doctoral study' if f == 0 and l == 'P' else f'€{f:,} a year' if f else 'Not listed. Ask the university.', dl=dl, st=term(r['n']), **z)
     return c.done()
 
 def si(C):

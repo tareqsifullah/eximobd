@@ -188,7 +188,7 @@ if __name__ == '__main__':
     def run(cc):
         try: globals()[cc]()
         except Exception as e: NO.append(f'{cc}: {type(e).__name__} {str(e)[:120]}. The last good copy is still used.')
-    with cf.ThreadPoolExecutor(3) as e: list(e.map(run, ccs))
+    with cf.ThreadPoolExecutor(6) as e: list(e.map(run, ccs))  # different sites, so this is not heavier for any one of them
     for cc in ccs:
         try: R.append(make.write(cc))
         except Exception as e: NO.append(f'{cc}: could not rebuild, {type(e).__name__} {str(e)[:120]}')

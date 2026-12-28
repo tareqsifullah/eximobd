@@ -118,6 +118,9 @@ const T = {
   "2028 intake dates not announced": "২০২৮ intake-এর তারিখ ঘোষণা হয়নি",
   "Research Training Program and university research awards can cover PhD fees and a living stipend. Each university runs its own rounds.": "Research Training Program ও বিশ্ববিদ্যালয়ের research award-এ PhD-র ফি ও থাকার stipend মিলতে পারে। প্রতিটি বিশ্ববিদ্যালয়ের round আলাদা।",
   "Rounds differ by university": "বিশ্ববিদ্যালয়ভেদে round আলাদা",
+  "Several intakes a year": "বছরে কয়েকটি intake",
+  "Any month": "যেকোনো মাসে",
+  "Often flexible: agree it with the supervisor": "প্রায়ই নমনীয়: supervisor-এর সঙ্গে ঠিক করতে হয়",
   "International fee: see the course page.": "বিদেশি শিক্ষার্থীর ফি course page-এ দেখুন।",
   "No student visa course code (CRICOS) on the page. Ask if it is open to you.": "Page-এ student visa-র course code (CRICOS) নেই। আপনি আবেদন করতে পারবেন কি না জিজ্ঞেস করুন।",
   "The page opens with local fees. Switch it to “international student”.": "পেজে শুরুতে স্থানীয়দের ফি দেখায়। “international student” বেছে নিন।",
@@ -281,11 +284,13 @@ const RULES = [
   [/^RM ?([\d,]+) for ([\d.]+) (years|semesters)$/, (m) => `${m[2]} ${m[3] === 'years' ? 'বছরে' : 'সেমিস্টারে'} RM ${m[1]}`],
   [/^RM ?([\d,]+) \(fixed for the whole programme if you start in (\d+)\)$/, (m) => `RM ${m[1]} (${m[2]}-এ শুরু করলে পুরো প্রোগ্রামে একই)`],
   [/^RM ?([\d,]+) a year \((\d+) rate\)$/, (m) => `বছরে RM ${m[1]} (${m[2]}-এর হার)`],
+  [/^Usually (.+)$/, (m) => `সাধারণত ${startBn(m[1])}`],
+  [/^((?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Autumn|Spring)(?: \d{4})?(?:, | or |$))+)$/, (m) => startBn(m[1])],
   [/^Also needs HSK Level (\d)\.?$/, (m) => `HSK Level ${m[1]}-ও লাগে।`],
 ];
 function byRule(s) {
   for (const [re, f] of RULES) { const m = s.match(re); if (m) return bnNum(f(m)); }
-  if (!/^Starts in /.test(s)) return '';
+  if (!/^(Starts in |JLPT \d|\d+ students? from Bangladesh|Taught fully|Some teaching)/.test(s)) return '';
   const out = [];
   let r = s.replace(/^Starts in ([^.]+)\.\s*/, (_, t) => { out.push(`শুরু: ${months(t)}।`); return ''; })
     .replace(/^JLPT (\d+): ([\d,]+) passes from ([\d,]+) sittings \(([^)]*)\)\.\s*/, (_, y, p, n, l) => { out.push(`JLPT ${bnNum(y)}: ${bnNum(n)} জন পরীক্ষা দিয়ে ${bnNum(p)} জন পাস (${l})।`); return ''; })
@@ -293,6 +298,11 @@ function byRule(s) {
     .replace(/^Taught fully in English\.\s*/, () => { out.push('পুরোটাই English-এ।'); return ''; })
     .replace(/^Some teaching in Japanese\.\s*/, () => { out.push('কিছু পড়ানো Japanese-এ।'); return ''; });
   return r ? '' : out.join(' ');
+}
+// "September", "February or July 2027", "October, some in March"
+function startBn(s) {
+  return s.replace(/, some in (.+)$/, ', কিছু $1-এ').replace(/ or /g, ' বা ').replace(/Autumn/g, 'শরৎ (autumn)').replace(/Spring/g, 'বসন্ত (spring)')
+    .replace(/January|February|March|April|May|June|July|August|September|October|November|December/g, (x) => MON[x]);
 }
 export const missing = new Set();
 export function tr(s, lt = false) {

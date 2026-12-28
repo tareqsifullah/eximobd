@@ -86,7 +86,7 @@ def jp(C):
         if fac and fac != t and len(t) < 60: t = f'{t} ({fac})'
         nat = r['Type'] == 'National'; m = ' and '.join(dict.fromkeys(x for x in (r['Begins in(1)'], r['Begins in(2)']) if x))
         for l in ('MP' if 'and Doctoral' in d else 'B' if 'Bachelor' in d else 'M' if 'Master' in d else 'P' if 'Doctor' in d else ''):
-            c.add(k, l, t, eur(535800, 'JPY') if nat else None, r['Web site(faculty/department)'].strip() or 'https://www.studyinjapan.go.jp/en/search-for-schools/school_search.php', ft='¥535,800 a year is the standard fee at national universities, plus ¥282,000 once on entry. A few charge more.' if nat else f"{r['Type']} university. Ask for the fee.", n=(f'Starts in {m}. ' if m else '') + ('Some teaching in Japanese.' if 'Supp' in r['Medium of Instruction'] else 'Taught fully in English.'))
+            c.add(k, l, t, eur(535800, 'JPY') if nat else None, r['Web site(faculty/department)'].strip() or 'https://www.studyinjapan.go.jp/en/search-for-schools/school_search.php', ft='¥535,800 a year is the standard fee at national universities, plus ¥282,000 once on entry. A few charge more.' if nat else f"{r['Type']} university. Ask for the fee.", st=m.replace(' and ', ' or '), n=('Some teaching in Japanese.' if 'Supp' in r['Medium of Instruction'] else 'Taught fully in English.'))
     for h, s in D.items():
         n = L[h]; T = rows(s); t = text(s); n = n.title().replace("'S", "'s") if n.isupper() else n
         n = re.sub(r'\b(And|Of|The|For|In)\b', lambda m: m[1].lower(), n); n = n[:1].upper() + n[1:]
@@ -103,5 +103,5 @@ def jp(C):
         for (y, tot), (mo, r) in G.items():
             w = [['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(x) - 1] for x in sorted(mo, key=int) if 1 <= int(x) <= 12]
             y2 = int(y) if y == int(y) else y; lab = f'{y2} year' + ('' if y2 == 1 else 's') if y >= 1 else f'{round(y * 12)} months'
-            c.add(k, 'L', f'Japanese language course, {lab}', eur(tot / y, 'JPY'), '', ft=f'¥{tot:,} in total for {lab}, with entry fees', y=y2, n=(f"Starts in {', '.join(w)}. " if w else '') + note)
+            c.add(k, 'L', f'Japanese language course, {lab}', eur(tot / y, 'JPY'), '', ft=f'¥{tot:,} in total for {lab}, with entry fees', y=y2, n=note, st=', '.join(w[:-1]) + ' or ' + w[-1] if len(w) > 1 else ''.join(w))
     c.done(); return c

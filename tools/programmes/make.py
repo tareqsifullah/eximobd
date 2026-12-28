@@ -5,6 +5,7 @@ Row: l level (B/M/P), t title, u university index, a subject area, f yearly tuit
 University: n name, c city, app application fee, rule, dl {B,M,P}, z {B,M,P}: [yes|some|ask|no, text, date]."""
 import sys, datetime, collections
 from common import *
+from dates import TODAY, SEASON, month, usual
 ASK = ['ask', '', '']
 MON = 'January February March April May June July August September October November December'.split()
 class C:
@@ -44,18 +45,18 @@ def se():
     name = lambda x, l='eng': (lambda q: (q.get(l) or q.get('swe') or '').strip())({z['lang']: z['value'] for z in (x or {}).get('strings', [])})
     for e in sorted(d['educationEvents'], key=lambda e: e['identifier']):
         i = N.get(e.get('education')); x = e['extensions'][0]
-        if not i or e.get('isCancelled') or e['execution']['start'] < '2027-07' or not (x.get('applicationDetails') or {}).get('visibleToInternationalApplicants'): continue
+        if not i or e.get('isCancelled') or e['execution']['start'] < SEASON or not (x.get('applicationDetails') or {}).get('visibleToInternationalApplicants'): continue
         k = e['providers'][0].split('.')[-1]; o = ORG.get(k) or (k.upper(), '', {}); cr = (i.get('credits') or {}).get('credits') or 0
         if cr < 60: continue
         if k not in c.ix: c.uni(k, o[0], o[1], 'SEK 900 for the whole application', dl={k2: '15 January 2027' for k2 in 'BM'}, z={'M': ['ask', 'The SI Scholarship covers many Swedish Master’s programmes. Check that this one is on its list.', '24 February 2027'], **(o[2] if len(o) > 2 else {})})
         tot = (x.get('tuitionFee') or {}).get('total'); yr = tot / (cr / 60) if tot else None; us = {z['lang']: z['value'] for z in (e.get('url') or {}).get('urls', [])}; last = (e.get('application') or {}).get('last') or ''
-        dl = '' if last in ('', '2027-01-15') else f'{int(last[8:])} {MON[int(last[5:7])-1]} {last[:4]}' if last > '2027-01-15' else 'Closed'
+        dl = '' if last in ('', '2027-01-15') and TODAY <= '2027-01-15' else f'{int(last[8:])} {MON[int(last[5:7])-1]} {last[:4]}' if last >= TODAY else 'Closed'
         t = name(i['title'])
         if 'only for Swedish/EU' in t or dl == 'Closed': continue
         t = re.sub(r"(?i)\s*[-–,]?\s*(first and main admission round|\(international admissions round\)|\((the )?master[´’']?s? ?(programme)?\)|\((two|one)[- ]years?\)|\(INT\)|\((MSc|BSc)\))", '', t); t = re.sub(r"(?i)\s*[-–,]?\s*(two-year )?(international )?(master|bachelor)[´’']?s?[´’']? program(me)?$", '', t).strip(' ,-–') or t
         if not last: dl = 'Check the course page'
         n = 'Part-time' if ((e.get('paceOfStudy') or {}).get('percentage') or 100) < 100 else 'Distance course' if e.get('distance') else 'Second round: a residence permit may not arrive in time.' if last >= '2027-03-15' else ''
-        c.add(k, 'B' if i.get('educationLevels', [{}])[0].get('code') == 'grund' else 'M', t, round(yr / SEK / 10) * 10 if yr else None, us.get('eng') or us.get('swe') or '', ft=f'SEK {round(yr):,}' if yr else '', dl=dl, y=cr / 60 if cr % 60 else int(cr // 60), n=n)
+        c.add(k, 'B' if i.get('educationLevels', [{}])[0].get('code') == 'grund' else 'M', t, round(yr / SEK / 10) * 10 if yr else None, us.get('eng') or us.get('swe') or '', ft=f'SEK {round(yr):,}' if yr else '', dl=dl, st=month(e['execution']['start']), y=cr / 60 if cr % 60 else int(cr // 60), n=n)
     return c.done()
 
 def dk():
@@ -97,12 +98,13 @@ def dk():
         elif k in ('ku', 'kadk', 'kol', 'aaa') and v: f = v * 2
         elif k == 'via' and 7000 < v < 9000: f = v * 2
         x = {}
+        ds = sorted((y['start'], y.get('deadline') or '') for y in (i.get('programme_dates') or {}).get('data') or [] if (y.get('start') or '') >= SEASON and re.search('(?i)non.?EU|autumn|summer|fall', y.get('title') or '')); STX = month(ds[0][0]) if ds else ''
         if 'not available in English' in n: continue
         if k == 'ku' and f: f = min(f, 17000) if f > 9999 else None; x['ft'] = 'About. Copenhagen charges €10,000 to €17,000 a year.' if f else ''
         if k == 'sdu' and l == 'B' and re.fullmatch(r'(Artificial Intelligence|Computer Science)( \(BSc\))?', n): x = dict(z='yes', zt='Danish Government Scholarship at the Vejle campus: full tuition. You are considered with your application.', zd='Check with SDU')
         if k == 'sdu' and l == 'M' and SCH.search(n): x = dict(z='yes', zt='Danish Government Scholarship at the Sønderborg campus: full tuition. You are considered with your application.', zd=F1)
         if 'executive' in n.lower(): f = None
-        c.add(k, l, re.sub(r' \((MSc|BSc|BEng|MA)\)$', '', n), f, i['programme_url'], n={'32': 'Top-up degree: 1.5 years after a diploma', '7445': 'Academy Profession degree: about 2 years'}.get(dg, ''), y=1 if one else 0, **x)
+        c.add(k, l, re.sub(r' \((MSc|BSc|BEng|MA)\)$', '', n), f, i['programme_url'], n={'32': 'Top-up degree: 1.5 years after a diploma', '7445': 'Academy Profession degree: about 2 years'}.get(dg, ''), y=1 if one else 0, st=STX, **x)
     return c.done()
 
 def ie():
@@ -246,11 +248,11 @@ def other(cc):
     raise SystemExit('no builder for ' + cc)
 def write(cc):
     c = globals()[cc]() if cc in globals() else other(cc); f = os.path.join(OUT, cc + '.json'); old = json.load(open(f)) if os.path.exists(f) else None
-    key = lambda d: {(d['unis'][r['u']]['n'], r['l'], r['t']): (r['f'], r.get('dl', '')) for r in d['rows']}
+    key = lambda d: {(d['unis'][r['u']]['n'], r['l'], r['t']): (r['f'], r.get('dl', ''), r.get('st', '')) for r in d['rows']}
     a, b = (key(old) if old else {}), key(dict(unis=c.unis, rows=c.rows)); gone, new, ch = sorted(set(a) - set(b)), sorted(set(b) - set(a)), sorted(k for k in a if k in b and a[k] != b[k])
     out = dict(cc=cc, old=len(a), now=len(b), gone=gone, new=new, changed=[(k, a[k], b[k]) for k in ch], stopped=bool(old) and (len(b) < len(a) * 0.9 or len(gone) + len(new) > max(40, len(a) * 0.15)) and '--force' not in sys.argv)
     if out['stopped']: print(f'STOPPED {cc}: {len(a)} -> {len(b)}, {len(gone)} gone, {len(new)} new. Kept the old list.'); return out
-    t = datetime.date.today(); json.dump(dict(cc=cc, checked=f'{t.day} {MON[t.month-1]} {t.year}', unis=c.unis, rows=c.rows), open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+    t = datetime.date.today(); json.dump(dict(cc=cc, checked=f'{t.day} {MON[t.month-1]} {t.year}', start=usual(cc), unis=c.unis, rows=c.rows), open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     k = collections.Counter(r['l'] for r in c.rows); print(cc, len(c.rows), dict(k), 'unis', len(c.unis), 'no fee', sum(r['f'] is None for r in c.rows), 'no link', sum(not r['s'].startswith('http') for r in c.rows)); return out
 if __name__ == '__main__':
     for cc in [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si']: write(cc)

@@ -42,6 +42,12 @@
 - Iceland: University of Iceland fees for 2027-28 come from the fee finder on its fee page.
 - Latvia: the portal often gives two fees; we show the range and use the higher one.
 
+## Deadlines and start dates
+- `sh tools/programmes/weekly.sh` does everything: sources, dates, build, Excel. It does not publish.
+- `dates.py` holds "today" and the next intake (`SEASON`), so nothing needs a new year typed in. It also holds each country's usual start (`MAIN`), shown as "Usually ..." when a source gives no start. Sources with their own start: Netherlands, Sweden, Japan, Latvia, most of Australia, Canterbury, part of Denmark and Finland.
+- Run on its own, `dates.py` writes `dates-report.md`: deadlines that passed, deadlines within 30 days, and dates that are new on official scholarship pages (it remembers them in `dates-seen.json`). Hand-written dates are changed by a person or the Monday task after reading the page, never by the script.
+- The page itself marks a passed deadline as closed, so an old date is never shown as open.
+
 ## Add a country
 1. Add a function to `make.py` and to `update.py`, and the two-letter code to both lists of countries.
 2. Add the country to `hubCountries` and its awards to `hubAwards` in `build/programme-hub.mjs`.

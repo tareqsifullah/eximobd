@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Canada, Australia and New Zealand, read from the universities' own programme pages. Same row format as make.py."""
 from common import *
+from dates import SEASON, MON
 from world import eur
 CHECK = {k: 'Check with the university' for k in 'BMP'}
 def lev(t): return 'P' if re.search(r'(?i)doctor of (phil|bus|ed|psy|cl|pub|nurs|health|mus|eng)|\bph\.?d\b|doctorate', t) else 'M' if re.search(r'(?i)^(executive |international |global )?master|\bM(Sc|A|Eng|Ed|BA|ASc|Phil|N|SW|PH|FA|CS|DS|Mus|HRM|PP|PAcc|CompSc|TM|Des)\b|juris doctor|doctor of (med|dent|vet|phys|opt)', t) else 'B' if re.search(r'(?i)bachelor|\bB(Sc|A|Eng|Com|Ed|BA|FA|ASc|Mus|CompSc|DEM|SW|HA|N|SCN|HS|Des|Human|PHE)\b', t) else None
@@ -62,6 +63,19 @@ def ca(C):
 
 RTP = ['yes', 'Research Training Program and university research awards can cover PhD fees and a living stipend. Each university runs its own rounds.', 'Rounds differ by university']
 AAS = ['ask', 'Australia Awards covers full tuition, flights and living costs for Master’s study in agreed fields. The last round closed on 30 April 2026.', '2028 intake dates not announced']
+def starts(k, s):
+    """The start printed on a course page, in our own words."""
+    g = lambda rx: (re.search(rx, s) or [0, ''])[1]
+    if k == 'uq':
+        L = [f'{next((M for M in MON if M[:3] == m[:3]), m)} {y}' for m, y in re.findall(r'\(\d+ (\w+), (20\d\d)\)', g(r'\|Start Semester\|([^|]+)'))]; return ' or '.join(dict.fromkeys(L[:2]))
+    if k == 'adelaide':
+        L = [m for m in 'January February March April May June July August September October November'.split() if m in g(r'The month you will commence your studies\.[^|]*\|([A-Z][a-z]+(?:, [A-Z][a-z]+)*)')]; return ' or '.join(L[:3])
+    if k == 'unsw': return {'1, 2 & 3': 'February, May or September', '1': 'February', '1 & 3': 'February or September', '1 & 2': 'February or May', '2 & 3': 'May or September', '3': 'September', '2': 'May'}.get(g(r'Commencing Terms \|Term ([\d,& ]+?) ?\|'), '')
+    if k in ('uts', 'uow'):
+        A, B = ('Autumn Session' in s, 'Spring Session' in s) if k == 'uow' else ('|Autumn Session 20' in s, '|Spring Session 20' in s); return 'February or July' if A and B else 'February' if A else 'July' if B else ''
+    if k == 'canterbury':
+        t = g(r'Start In\|([^|]+)'); L = [m for m in ('February', 'July', 'November') if m in t]; return 'Any month' if 'any month' in t else ' or '.join(L[:2]) if len(L) < 3 else 'February, July or November'
+    return ''
 def au(C):
     c = C('au'); NO = re.compile(r'(?i)\(online\)|online$|graduate certificate|diploma|domestic|flexible double|undeclared')
     Z = lambda b, m=None: {'B': b, 'M': m or AAS, 'P': RTP}; ASKB = ['ask', 'Ask the university about its international merit scholarships.', '']
@@ -82,7 +96,7 @@ def au(C):
             if k == 'unsw' and not re.search(r'CRICOS code ?\|?\s*\d{5,}', s): continue  # no course code for student visas: online or local only
             m = re.search(rx, s) if rx else None; v = int(m[1].replace(',', '')) if m else 0
             if not v and k == 'unsw': continue  # the "First Year FULL Fee" is for locals; no "First Year Fee" means it is not offered to international students
-            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', t), eur(v, 'AUD') if v > 9000 else None, h, ft=aud(v) + ' (international)' if v > 9000 else 'International fee: see the course page.', n='No student visa course code (CRICOS) on the page. Ask if it is open to you.' if k == 'uq' and not re.search(r'CRICOS Code\|\d', s) else note)
+            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', t), eur(v, 'AUD') if v > 9000 else None, h, ft=aud(v) + ' (international)' if v > 9000 else 'International fee: see the course page.', n='No student visa course code (CRICOS) on the page. Ask if it is open to you.' if k == 'uq' and not re.search(r'CRICOS Code\|\d', s) else note, st=starts(k, s))
     return c.done()
 
 def nz(C):
@@ -100,5 +114,5 @@ def nz(C):
             v = int(m[1].replace(',', '')) if m else 0
             if v and k == 'canterbury': v = round(v * 120 / max(int(m[2]), 120))  # 120 points is one year; longer degrees print the whole fee
             name = q if len(a) == 1 or 'Without spec' in a[0] else f'{a[0]} ({q})'
-            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', name) if len(a) == 1 or 'Without' in a[0] else name, eur(v, 'NZD') if v > 5000 else None, h, ft=f'NZD {v:,} a year (2027 estimate)' if v > 5000 else 'See the programme page.')
+            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', name) if len(a) == 1 or 'Without' in a[0] else name, eur(v, 'NZD') if v > 5000 else None, h, ft=f'NZD {v:,} a year (2027 estimate)' if v > 5000 else 'See the programme page.', st=starts(k, s))
     return c.done()

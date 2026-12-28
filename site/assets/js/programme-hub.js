@@ -11,13 +11,13 @@
   var X = BN ? {
     yes: 'স্কলারশিপ আছে', some: 'ছোট স্কলারশিপ', ask: 'স্কলারশিপ জিজ্ঞেস করুন', no: 'স্কলারশিপ পাওয়া যায়নি', year: 'বছরে', free: 'টিউশন নেই', funded: 'Funded আসন', askfee: 'ফি জিজ্ঞেস করুন',
     by: 'শেষ তারিখ: ', closed: 'এই intake বন্ধ', check: 'শেষ তারিখ দেখে নিন', fee: 'টিউশন', app: 'আবেদন ফি', len: 'মেয়াদ', years: ' বছর', sch: 'স্কলারশিপ', dl: 'শেষ তারিখ: ', rule: 'যে নিয়ম জানা দরকার', note: 'নোট', wa: 'আমি যোগ্য কি না দেখুন', page: 'অফিসিয়াল পেজ', save: 'তালিকায় রাখুন', saved: 'রাখা হয়েছে', checked: 'যাচাই',
-    allc: 'সব দেশ দেখুন', less: 'কম দেখুন', none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
+    start: 'শুরু', starts: 'শুরু: ', ld: 'শেষ তারিখ', allc: 'সব দেশ দেখুন', less: 'কম দেখুন', none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
     more: function (n) { return 'আরও দেখুন (বাকি ' + n + 'টি)'; }, count: function (n) { return n + 'টি প্রোগ্রাম'; }, aw: function (n) { return n + 'টি স্কলারশিপ'; }, bar: function (n) { return n + 'টি প্রোগ্রাম রাখা হয়েছে'; },
     msg: function (t) { return 'আসসালামু আলাইকুম Eximo, আমি এই প্রোগ্রামে আগ্রহী: ' + t + '। আমি যোগ্য কি না দেখবেন?'; }, msgs: 'আসসালামু আলাইকুম Eximo, এই প্রোগ্রামগুলোর কোনটিতে আমি যোগ্য?\n'
   } : {
     yes: 'Scholarship available', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', free: 'No tuition', funded: 'Funded places', askfee: 'Ask for fee',
     by: 'Apply by: ', closed: 'Closed for this intake', check: 'Check the deadline', fee: 'Tuition', app: 'Application fee', len: 'Length', years: ' years', sch: 'Scholarship', dl: 'Deadline: ', rule: 'Rule to know', note: 'Note', wa: 'Check if I qualify', page: 'Official page', save: 'Save', saved: 'Saved', checked: 'Checked',
-    allc: 'Show all countries', less: 'Show fewer', none: 'No programme matches. Try fewer words, a higher fee limit or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
+    start: 'Starts', starts: 'Starts: ', ld: 'Deadline', allc: 'Show all countries', less: 'Show fewer', none: 'No programme matches. Try fewer words, a higher fee limit or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
     more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n, one) { return n + (one ? ' programme' : ' programmes'); }, aw: function (n, one) { return n + (one ? ' scholarship' : ' scholarships'); }, bar: function (n, one) { return n + (one ? ' programme saved' : ' programmes saved'); },
     msg: function (t) { return 'Hi Eximo, I am interested in ' + t + '. Can you check if I qualify?'; }, msgs: 'Hi Eximo, which of these programmes do I qualify for?\n'
   };
@@ -43,7 +43,7 @@
   function prep(cc, d) {
     d.rows.forEach(function (p, i) {
       var u = d.unis[p.u], z = p.z ? [p.z, p.zt, p.zd] : (u.z && u.z[p.l]) || ['ask', '', ''];
-      p.id = [cc, p.l, u.n, p.t].join('|'); p.cc = cc; p.uni = u; p.sz = z; p.dd = p.dl || (u.dl && u.dl[p.l]) || ''; p.t0 = day(p.dd);
+      p.id = [cc, p.l, u.n, p.t].join('|'); p.cc = cc; p.uni = u; p.sz = z; p.dd = p.dl || (u.dl && u.dl[p.l]) || ''; p.t0 = day(p.dd); p.st = p.st || (d.start && d.start[p.l]) || '';
       p.h = norm([p.t, u.n, u.c, C[cc][3], d.areas[p.a]].join(' '));
     });
     DATA[cc] = d;
@@ -59,8 +59,8 @@
     var u = p.uni, z = p.sz, past = p.t0 && p.t0 < TODAY, s = saved[p.id];
     var fee = p.f ? '<b>€' + num(p.f.toLocaleString('en-US')) + '</b><small>' + X.year + '</small>' : '<b class="pf-q' + (p.f === 0 ? ' pf-free' : '') + '">' + (p.f === 0 && p.ft ? X.free : p.l === 'P' && z[0] === 'yes' ? X.funded : (/^Private/.test(p.ft || '') ? '' : C[p.cc][2]) || X.askfee) + '</b>';
     return '<details class="pf-card"><summary><span class="pf-main"><strong lang="en">' + esc(p.t) + '</strong><span>' + esc(u.n) + (u.c && u.n.indexOf(u.c) < 0 ? ' · ' + esc(u.c) : '') + '</span></span><span class="pf-fee">' + fee + '</span>' +
-      '<span class="pf-tags"><i class="cty">' + C[p.cc][0] + '</i><i' + (past ? ' class="mid"' : '') + '>' + (past ? X.closed : p.dd ? (p.t0 ? X.by : '') + tx(p.dd) : X.check) + '</i><i class="' + BADGE[z[0]] + '">' + X[z[0]] + '</i></span></summary>' +
-      '<div class="pf-body"><dl>' + row(X.fee, tx(p.ft)) + row(X.app, tx(p.o || u.app)) + row(X.len, p.y ? num(p.y) + (p.y === 1 && !BN ? ' year' : X.years) : '') +
+      '<span class="pf-tags"><i class="cty">' + C[p.cc][0] + '</i><i' + (past ? ' class="mid"' : '') + '>' + (past ? X.closed : p.dd ? (p.t0 ? X.by : '') + tx(p.dd) : X.check) + '</i>' + (p.st ? '<i class="st">' + X.starts + tx(p.st) + '</i>' : '') + '<i class="' + BADGE[z[0]] + '">' + X[z[0]] + '</i></span></summary>' +
+      '<div class="pf-body"><dl>' + row(X.fee, tx(p.ft)) + row(X.start, tx(p.st)) + row(X.ld, p.t0 ? tx(p.dd) + (past ? ' · ' + X.closed : '') : tx(p.dd)) + row(X.app, tx(p.o || u.app)) + row(X.len, p.y ? num(p.y) + (p.y === 1 && !BN ? ' year' : X.years) : '') +
       row(X.sch, tx(z[1]) + (z[2] ? ' <em>' + X.dl + tx(z[2]) + '</em>' : '')) + row(X.rule, p.l === 'P' ? '' : tx(u.rule)) + row(X.note, tx(p.n)) + '</dl>' +
       '<div class="pf-acts"><a class="btn" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(X.msg(line(p))) + '">' + X.wa + '</a><button type="button" class="btn btn--line" data-save="' + esc(p.id) + '" aria-pressed="' + !!s + '">' + (s ? X.saved : X.save) + '</button>' + (p.s || u.s ? '<a class="tlink" target="_blank" rel="noopener" href="' + esc(p.s || u.s) + '">' + X.page + '</a>' : '') + '</div></div></details>';
   }
