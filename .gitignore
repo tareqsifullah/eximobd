@@ -4,3 +4,6 @@ node_modules/
 tools/lithuania/.venv/
 tools/lithuania/clean.json
 __pycache__/
+tools/programmes/cache/
+build/programmes/scholarships.tmp
+tools/programmes/__pycache__/

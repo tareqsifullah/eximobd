@@ -821,3 +821,29 @@ tr[hidden] { display: none !important; }
   .pf-body .btn { width: 100%; justify-content: center; }
   .pf-aw { grid-template-columns: 1fr; } .pf-uni ul { columns: 1; }
 }
+/* Programme and scholarship search across countries */
+.hub-view { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--rule-strong); border-radius: 14px; }
+.hub-view button { min-height: 48px; padding: 8px 26px; border: 0; border-radius: 10px; background: transparent; font-size: 1rem; font-weight: 500; color: var(--navy); cursor: pointer; }
+.hub-view button.is-on { background: var(--navy); color: #fff; }
+.hub-view small { margin-left: 4px; font-size: .8rem; opacity: .75; }
+.hub-h { margin: 0 0 8px; font-size: .86rem; font-weight: 500; }
+.hub-h span { margin-left: 8px; font-weight: 400; color: var(--muted); }
+.hub form[hidden], .pf-aw article[hidden], .hub-notes p[hidden], .hub-bar[hidden] { display: none; }
+.hub.is-awards [data-l] small, .hub.is-awards [data-c] small { display: none; }
+.hub-notes p { margin: 0 0 8px; padding: 12px 16px; font-size: .9rem; background: var(--paper-2); border-radius: 10px; }
+.pf-tags .cty { color: #fff; background: var(--navy); }
+.pf-fee b.pf-free { font-size: 1.15rem; color: #14593a; }
+.hub-tag { margin-bottom: 10px; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.pf-aw article .tlink { margin-top: 12px; align-self: flex-start; }
+.hub-bar { position: sticky; bottom: 0; z-index: 30; padding: 10px 0; background: var(--card); border-top: 1px solid var(--rule-strong); box-shadow: 0 -8px 24px rgba(16, 26, 60, .08); }
+.hub-bar .wrap { display: flex; align-items: center; gap: 12px 18px; }
+.hub-bar b { flex: 1; font-weight: 500; }
+.hub-bar button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+@media (max-width: 640px) {
+  .hub-view { display: grid; } .hub-view button { padding: 8px 6px; }
+  .pf .chips.hub-c { display: flex; flex-wrap: wrap; margin: 0 0 18px; padding: 0; } .pf .chips.hub-c button { min-height: 42px; padding: 8px 14px; font-size: .88rem; }
+  .hub .pf-acts { gap: 12px; } .hub-bar .wrap { gap: 10px; } .hub-bar b { font-size: .9rem; } .hub-bar .btn { padding: 12px 14px; font-size: .88rem; white-space: nowrap; }
+}
+.hub-cty > summary > span { flex: 0 1 auto; text-align: right; }
+@media (max-width: 640px) { .hub-cty > summary { flex-wrap: wrap; gap: 2px 16px; } .hub-cty > summary > span { flex-basis: 100%; text-align: left; } }
+body:has(.hub-bar:not([hidden])) .mbar { display: none; }

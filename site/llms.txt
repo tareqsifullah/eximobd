@@ -12,6 +12,8 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Residency & second citizenship](https://www.eximobd.com/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
 - [Language courses](https://www.eximobd.com/languages.html): IELTS, German, Japanese, Korean, Italian
 - [Scholarships](https://www.eximobd.com/scholarships.html): funded study abroad for Bangladeshi students
+- [Programme and scholarship search](https://www.eximobd.com/programmes.html): 5623 English-taught programmes in Denmark, Estonia, Germany, Ireland, Italy, Lithuania, Romania, Sweden with tuition, deadlines and scholarships for Bangladeshi students
+- [Programme search in Bangla](https://www.eximobd.com/bn/programmes.html)
 - [Lithuania programme finder](https://www.eximobd.com/lithuania-programmes.html): 546 programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
 - [Lithuania programme finder in Bangla](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [All destinations compared](https://www.eximobd.com/destinations.html)
@@ -109,6 +111,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/contact.html](https://www.eximobd.com/bn/contact.html)
 - [bn/guides.html](https://www.eximobd.com/bn/guides.html)
 - [bn/quiz.html](https://www.eximobd.com/bn/quiz.html)
+- [bn/programmes.html](https://www.eximobd.com/bn/programmes.html)
 - [bn/lithuania-programmes.html](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [bn/guides/check-european-work-permit.html](https://www.eximobd.com/bn/guides/check-european-work-permit.html)
 - [bn/guides/bmet-clearance-europe.html](https://www.eximobd.com/bn/guides/bmet-clearance-europe.html)
