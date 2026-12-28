@@ -2,7 +2,7 @@
 
 Countries here: Denmark, Estonia, Germany, Ireland, Italy, Romania, Sweden. Lithuania has its own tool (`tools/lithuania`) and is added by the build.
 
-    python3 tools/programmes/update.py          # 2 to 4 minutes: read all sources, rebuild, write last-report.md
+    python3 tools/programmes/update.py          # about 6 minutes, the Swedish register is slow: read all sources, rebuild, write last-report.md
     python3 tools/programmes/update.py se dk    # only some countries
     python3 tools/programmes/make.py se         # seconds: rebuild from the cached pages after editing make.py
     node build/build.mjs                        # make the site

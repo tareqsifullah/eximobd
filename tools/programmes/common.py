@@ -21,6 +21,9 @@ def save(k, s):
     """Never replace a good copy with an error page or something much smaller."""
     f = os.path.join(CACHE, k); old = os.path.getsize(f) if os.path.exists(f) else 0
     if s.startswith('ERR') or len(s.encode()) < old * 0.6: return False
+    if old and not k.endswith('.json'):
+        n = len(re.findall('(?i)<tr', cache(k)))
+        if len(re.findall('(?i)<tr', s)) < n * 0.7: return False  # the page answered, but its table is gone
     open(f, 'w', encoding='utf-8').write(s); return True
 AREAS = ['Arts & design', 'Business & economics', 'Computing & AI', 'Engineering & building', 'Health & sport', 'Languages, education & media', 'Law, politics & society', 'Science & environment']
 RX = [(2, r'comput|software|\bAI\b|artificial intell|machine learn|data sci|data anal|cyber|informati(cs|on sys|on tech)|\bIT\b|digital tech|human.computer|game (design|dev|prog)|robotics and intell|data eng|blockchain|interaction design|algorithm|big data'),

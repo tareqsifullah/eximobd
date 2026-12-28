@@ -9,7 +9,7 @@ NO = []
 def pages(m):
     D = many(list(m.values()), 8)
     for k, x in m.items():
-        if not save(k, D[x]): NO.append(f'{k}: {x} ({D[x][:60]!r})' if D[x].startswith('ERR') else f'{k}: {x} came back much smaller')
+        if not save(k, D[x]): NO.append(f'{k}: {x} ({D[x][:60]!r})' if D[x].startswith('ERR') else f'{k}: {x} came back without its table, or much smaller')
 def js(x, t=90):
     s = get(x, t, 3)
     try: return json.loads(s)
@@ -56,8 +56,8 @@ def dk():
     with cf.ThreadPoolExecutor(14) as e: open(os.path.join(CACHE, 'dkcheck.json'), 'w').write(json.dumps(dict(e.map(g, J))))
     pages({'dk_au': 'https://masters.au.dk/tuitionfees/current-tuition-fee-rates', 'dk_ruc': 'https://ruc.dk/en/tuition-fee-rates', 'dk_aau': 'https://www.en.aau.dk/education/apply/master/non-eu-applicants', 'dk_dtu': 'https://www.dtu.dk/english/education/graduate/msc-programmes'})
 def ie():
-    F = 'https://www.ucc.ie/en/financeoffice/fees/schedules/'; U = 'https://www.ucd.ie/students/fees/noneucoursefees/'
-    pages({'ie_ucc_ug': F + 'internationalundergraduatefees202728/', 'ie_ucc_pg': F + 'postgraduateeuandinternationalfees202728/', 'ie_t2': 'https://www.tcd.ie/courses/undergraduate/fees/', 'ie_tcdpg': 'https://www.tcd.ie/courses/postgraduate/fees/', 'ie_dcuug': 'https://www.dcu.ie/fees/undergraduate-fees-2025-2026', 'ie_dcupg': 'https://www.dcu.ie/fees/postgraduate-fees-2025-26', 'ie_gal': 'https://www.universityofgalway.ie/courses/fees-and-funding/fees.html', 'ie_ucdGT': U + 'non-eugraduatetaughtfees202728/', 'ie_ucdUG': U + 'internationalnon-euundergraduatefees202728/', 'ie_tus': 'https://tus.ie/international-students/international-admissions/fees-and-scholarships/'})
+    F = 'https://www.ucc.ie/en/financeoffice/fees/schedules/'; U = 'https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?p_tag=FEESLEVEL&RESD=NONEU&ACYR=2027&DGLEV='
+    pages({'ie_ucc_ug': F + 'internationalundergraduatefees202728/', 'ie_ucc_pg': F + 'postgraduateeuandinternationalfees202728/', 'ie_t2': 'https://www.tcd.ie/courses/undergraduate/fees/', 'ie_tcdpg': 'https://www.tcd.ie/courses/postgraduate/fees/', 'ie_dcuug': 'https://www.dcu.ie/fees/undergraduate-fees-2025-2026', 'ie_dcupg': 'https://www.dcu.ie/fees/postgraduate-fees-2025-26', 'ie_gal': 'https://www.universityofgalway.ie/courses/fees-and-funding/fees.html', 'ie_ucdGT': U + 'GT', 'ie_ucdUG': U + 'UG', 'ie_tus': 'https://tus.ie/international-students/international-admissions/fees-and-scholarships/'})
     f = os.path.join(HERE, 'ul.json'); O = json.load(open(f)); D = many([o['s'] for o in O], 10); bad = 0
     for o in O:
         m = re.search(r'(?i)non.?eu[^€]{0,160}€ ?([\d,]+)', text(D[o['s']]))
