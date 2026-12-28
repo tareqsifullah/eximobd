@@ -119,6 +119,7 @@ const T = {
   "Research Training Program and university research awards can cover PhD fees and a living stipend. Each university runs its own rounds.": "Research Training Program ও বিশ্ববিদ্যালয়ের research award-এ PhD-র ফি ও থাকার stipend মিলতে পারে। প্রতিটি বিশ্ববিদ্যালয়ের round আলাদা।",
   "Rounds differ by university": "বিশ্ববিদ্যালয়ভেদে round আলাদা",
   "International fee: see the course page.": "বিদেশি শিক্ষার্থীর ফি course page-এ দেখুন।",
+  "No student visa course code (CRICOS) on the page. Ask if it is open to you.": "Page-এ student visa-র course code (CRICOS) নেই। আপনি আবেদন করতে পারবেন কি না জিজ্ঞেস করুন।",
   "The page opens with local fees. Switch it to “international student”.": "পেজে শুরুতে স্থানীয়দের ফি দেখায়। “international student” বেছে নিন।",
   "UNSW International Scholarships: one form covers several awards. The Term 1 2027 round has closed.": "UNSW International Scholarships: এক ফর্মে কয়েকটি স্কলারশিপ। Term 1 2027-এর round শেষ।",
   "With the Master’s application": "Master’s আবেদনের সঙ্গে",

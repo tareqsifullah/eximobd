@@ -253,4 +253,4 @@ def write(cc):
     t = datetime.date.today(); json.dump(dict(cc=cc, checked=f'{t.day} {MON[t.month-1]} {t.year}', unis=c.unis, rows=c.rows), open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     k = collections.Counter(r['l'] for r in c.rows); print(cc, len(c.rows), dict(k), 'unis', len(c.unis), 'no fee', sum(r['f'] is None for r in c.rows), 'no link', sum(not r['s'].startswith('http') for r in c.rows)); return out
 if __name__ == '__main__':
-    for cc in [a for a in sys.argv[1:] if len(a) == 2] or ['de', 'dk', 'ee', 'ie', 'it', 'ro', 'se']: write(cc)
+    for cc in [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si']: write(cc)

@@ -71,16 +71,18 @@ def au(C):
         l = lev(x['ProgramName']); f = d['fees'].get(x['AcademicPlanCode']); m = re.search(r'\$([\d,]+)', f[0]) if isinstance(f, list) and 'international' in f[0] else None
         if not l or not m or x['ModeOfDelivery'] == 'Online' or x['CareerText'] == 'Non-award': continue
         v = int(m[1].replace(',', '')); c.add('anu', l, re.sub(r'^(Bachelor|Master|Doctor) of (?!Laws|Business Adm|Phil)', '', x['ProgramName'].strip()), eur(v, 'AUD'), f"https://programsandcourses.anu.edu.au/2027/program/{x['AcademicPlanCode']}", ft=aud(v) + ' (2027 indicative)', y=x['Duration'])
-    P = (('adelaide', 'Adelaide University', 'Adelaide', r'Indicative annual fees.{0,260}?\$([\d,]+)', ''), ('uq', 'University of Queensland', 'Brisbane', r'\|Fees\|A\$([\d,]+)', ''), ('unsw', 'UNSW Sydney', 'Sydney', r'Indicative first year full fee ?\|\$([\d,]+)', ''), ('uts', 'University of Technology Sydney', 'Sydney', None, 'The page opens with local fees. Switch it to “international student”.'), ('uow', 'University of Wollongong', 'Wollongong', None, 'The page opens with local fees. Switch it to “international student”.'))
+    P = (('adelaide', 'Adelaide University', 'Adelaide', r'Indicative annual fees.{0,260}?\$([\d,]+)', ''), ('uq', 'University of Queensland', 'Brisbane', r'\|Fees\|A\$([\d,]+)', ''), ('unsw', 'UNSW Sydney', 'Sydney', r'Indicative First Year Fee ?\|\$([\d,]+)', ''), ('uts', 'University of Technology Sydney', 'Sydney', None, 'The page opens with local fees. Switch it to “international student”.'), ('uow', 'University of Wollongong', 'Wollongong', None, 'The page opens with local fees. Switch it to “international student”.'))
     for k, n, city, rx, note in P:
         if not os.path.exists(os.path.join(CACHE, f'au_{k}.json')): continue
         c.uni(k, n, city, '', '', CHECK, Z({'unsw': ['yes', 'UNSW International Scholarships: one form covers several awards. The Term 1 2027 round has closed.', '30 October 2026 (closed)']}.get(k, ASKB)))
         for h, (t, s) in json.loads(cache(f'au_{k}.json')).items():
             l = lev(t) or lev(h.rstrip('/').split('/')[-1].replace('-', ' '))
             if not t or not l or NO.search(t) or s[:3] == 'ERR': continue
+            if re.search(r'(?i)not available to international students wishing to study in Australia on a student visa|not eligible to enrol on a student visa', s) or 'apprenticeship' in h: continue
+            if k == 'unsw' and not re.search(r'CRICOS code ?\|?\s*\d{5,}', s): continue  # no course code for student visas: online or local only
             m = re.search(rx, s) if rx else None; v = int(m[1].replace(',', '')) if m else 0
-            if rx and not v and k == 'unsw': continue
-            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', t), eur(v, 'AUD') if v > 9000 else None, h, ft=aud(v) + ' (international)' if v > 9000 else 'International fee: see the course page.', n=note)
+            if not v and k == 'unsw': continue  # the "First Year FULL Fee" is for locals; no "First Year Fee" means it is not offered to international students
+            c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', t), eur(v, 'AUD') if v > 9000 else None, h, ft=aud(v) + ' (international)' if v > 9000 else 'International fee: see the course page.', n='No student visa course code (CRICOS) on the page. Ask if it is open to you.' if k == 'uq' and not re.search(r'CRICOS Code\|\d', s) else note)
     return c.done()
 
 def nz(C):
@@ -91,9 +93,12 @@ def nz(C):
         for h, (t, s) in json.loads(cache(f'nz_{k}.json')).items():
             a = [x.strip() for x in t.split(' – ')]; q = a[-1]; l = lev(q)
             if not l or re.search('(?i)specialisations|diploma', t): continue
-            i = s.find('International students'); w = s[i:i + 420] if i >= 0 else ''; m = re.search(r'2027[^$|]{0,60}\$([\d,]+)', w) or (re.search(r'International students: \$([\d,]+)', s) if k == 'massey' else None)
+            if 'Not open to new enrol' in s: continue
+            i = s.find('|Fees |'); w = s[i:i + 3000] if i >= 0 else ''; j = re.search(r'\|International( students)?\|', w); m = re.search(r'2027[^$|]{0,60}\$([\d,]+)(?: per | \()(\d+) points', w[j.end():j.end() + 700]) if j else None
             if k == 'massey' and 'International students: Not applicable' in s: continue
             if k == 'massey': m = re.search(r'International students: \$([\d,]+)', s)
-            v = int(m[1].replace(',', '')) if m else 0; name = q if len(a) == 1 or 'Without spec' in a[0] else f'{a[0]} ({q})'
+            v = int(m[1].replace(',', '')) if m else 0
+            if v and k == 'canterbury': v = round(v * 120 / max(int(m[2]), 120))  # 120 points is one year; longer degrees print the whole fee
+            name = q if len(a) == 1 or 'Without spec' in a[0] else f'{a[0]} ({q})'
             c.add(k, l, re.sub(r'^(Bachelor|Master) of (?!Laws|Business Adm|Phil)', '', name) if len(a) == 1 or 'Without' in a[0] else name, eur(v, 'NZD') if v > 5000 else None, h, ft=f'NZD {v:,} a year (2027 estimate)' if v > 5000 else 'See the programme page.')
     return c.done()

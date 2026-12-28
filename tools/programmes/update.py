@@ -74,8 +74,117 @@ def ee():
     B = 'https://studyinestonia.ee/study/programmes/'; pages({'ee_b': B + 'bachelors-programmes', 'ee_m': B + 'masters-programmes', 'ee_tlu': 'https://www.tlu.ee/en/tuition-fees'})
 def ro(): pages({'ro_home': 'https://www.studyinromania.gov.ro/'})
 
+# --- Countries added in December 2026 ---
+import urllib.request, http.cookiejar
+def hu():
+    o = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())); o.addheaders = [('User-Agent', 'Mozilla/5.0')]; B = 'https://apply.stipendiumhungaricum.hu'
+    o.open(B + '/courses/find', timeout=30).read()
+    def post(x, kv):
+        b = '----x7'; d = ''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in kv) + f'--{b}--\r\n'
+        return json.load(o.open(urllib.request.Request(B + x, d.encode(), {'Content-Type': 'multipart/form-data; boundary=' + b, 'X-Requested-With': 'XMLHttpRequest'}), timeout=30))
+    C = post('/courses/find/results', [('q', '')])['chunks']
+    with cf.ThreadPoolExecutor(3) as e: dump('hu_raw.json', [c for j in e.map(lambda c: post('/courses/find/chunk', [('chunk', c)]), C) for c in j.get('courses', [])])
+def at():
+    a = lambda n: get(f'https://www.studienwahl.at/studies/?language=english&page={n}&per-page=50', 60, 3); f = a(1)
+    n = int(re.search(r'resulted in\s*(?:<[^>]+>\s*)*(\d+)', f)[1]); per = len(set(re.findall(r'href="(/studies/[^"]+/\d+-[^"]+)"', f))) or 50
+    with cf.ThreadPoolExecutor(4) as e: L = [f] + list(e.map(a, range(2, -(-n // per) + 1)))
+    if any(x.startswith('ERR') for x in L): return NO.append('at: some result pages could not be read, old copy kept')
+    dump('at_raw.json', L)
+def cz():
+    s = get('https://studyin.gov.cz/study-programmes?language=en&pageSize=20&page=1', 60, 3)
+    v = re.search(r'name="studyLanguages"[^>]*value="([^"]+)"(?:(?!name="studyLanguages").)*?data-option-label>\s*English\s*<', s, re.S) or re.search(r'value="([^"]+)"[^>]*name="studyLanguages"(?:(?!studyLanguages).)*?data-option-label>\s*English', s, re.S)
+    a = lambda n: get(f'https://studyin.gov.cz/study-programmes?language=en&studyLanguages={v[1]}&pageSize=100&page={n}&orderBy=title_sort%3Aasc', 60, 3); f = a(1); last = max(map(int, re.findall(r'[;&]page=(\d+)', f)) or [1])
+    with cf.ThreadPoolExecutor(4) as e: L = [f] + list(e.map(a, range(2, last + 1)))
+    if any(x.startswith('ERR') for x in L): return NO.append('cz: some result pages could not be read, old copy kept')
+    dump('cz_raw.json', [x[max(0, x.find('name="programTitle"') - 3000):] for x in L])
+def fr(): dump('fr_raw.json', js('https://tie-api.campusfrance.org/sgetprograms/1'))
+def nl():
+    L = []
+    for o in range(0, 5000, 50):
+        P = js(f'https://www.studyinnl.org/api/programs?limit=50&offset={o}').get('data', {}).get('programs', [])
+        if not P: break
+        L += P
+    for x in L:
+        for k in ('description', 'language_requirements', 'accreditations', 'instruction_modes'): x.pop(k, None)
+    dump('nl_raw.json', L)
+def lv(): dump('lv_raw.json', js('https://cms.studyinlatvia.lv/api/v1/universities/study-programmes'))
+def ch():
+    L = []
+    for l in (0, 1, 2):
+        b = f'https://api.studyprogrammes.ch/list_studyprogrammes?language=en&study_languages=21&degree_level={l}&page='; d = js(b + '1'); X = d['data']
+        with cf.ThreadPoolExecutor(3) as e: X += [x for r in e.map(lambda i: js(b + str(i)), range(2, d['metadata']['page_count'] + 1)) for x in r['data']]
+        L += [(l, x) for x in X]
+    for _, x in L: x.pop('description', None)
+    dump('ch_raw.json', L)
+def no():
+    L = []
+    for i in range(0, 200):
+        s = get(f'https://studyinnorway.no/study-opportunities?page={i}', 40, 3)
+        if s.startswith('ERR'): return NO.append(f'no: page {i} could not be read, old copy kept')
+        if '<span>Programme</span>' not in s: break
+        L.append(s)
+    dump('no_raw.json', L); pages({'no_uib': 'https://www.uib.no/en/studies/admission-and-application/tuition-fee-for-international-students'})
+def fi():
+    B = 'https://opintopolku.fi/konfo-backend/'; en = lambda d: (d or {}).get('en') or (d or {}).get('fi') or ''; H = []
+    for t in ('kandi', 'kandi-ja-maisteri', 'maisteri', 'tohtori', 'amk-alempi', 'amk-ylempi'):
+        n = 1
+        while True:
+            d = js(B + f'search/koulutukset?lng=en&size=100&sort=name&order=asc&opetuskieli=oppilaitoksenopetuskieli_4&koulutustyyppi={t}&page={n}')
+            H += [dict(t=t, oid=h['oid'], n=h['nimi'], u=h['toteutustenTarjoajat'], k=h['koulutukset'][:1], o=h.get('opintojenLaajuusNumero')) for h in d['hits']]
+            if n * 100 >= d['total']: break
+            n += 1
+    def one(k):
+        R = []
+        for t in js(B + 'koulutus/' + k['oid']).get('toteutukset') or []:
+            q = js(B + 'toteutus/' + t['oid']); o = (q.get('metadata') or {}).get('opetus') or {}; hs = []
+            if not any('kieli_4' in z.get('koodiUri', '') for z in o.get('opetuskieli') or []): continue
+            for h in q.get('hakutiedot') or []:
+                for c in h.get('hakukohteet') or []: hs += [[en(h.get('nimi')), a.get('alkaa'), a.get('paattyy')] for a in c.get('hakuajat') or h.get('hakuajat') or []]
+                hs += [[en(h.get('nimi')), a.get('alkaa'), a.get('paattyy')] for a in h.get('hakuajat') or []]
+            R.append(dict(oid=t['oid'], n=en(q.get('nimi')), city=[en((z.get('paikkakunta') or {}).get('nimi')) for z in t.get('tarjoajat') or []][:2], m=o.get('maksut'), ap=o.get('apuraha') and {a: o['apuraha'].get(a) for a in ('min', 'max', 'yksikko')}, y=o.get('suunniteltuKestoVuodet'), lang=[z['nimi'].get('en') for z in o.get('opetuskieli') or []], h=hs[:6]))
+        return dict(k=k, R=R)
+    with cf.ThreadPoolExecutor(6) as e: dump('fi_raw.json', list(e.map(one, H)))
+def si(): pages({'si_list': 'https://studyinslovenia.si/study/programmes-in-english/'})
+def hr(): pages({'hr_list': 'https://www.studyincroatia.hr/study-in-croatia/study-programmes-in-english/'})
+def be(): pages({'be_ua': 'https://www.uantwerpen.be/en/study/programmes/'})
+def es(): pages({'es_upc': 'https://www.upc.edu/en/masters'})
+def pt(): pages({'pt_iseg': 'https://www.iseg.ulisboa.pt/secretaria/en/?p=4827'})
+def pl(): pages({'pl_agh': 'https://www.international.agh.edu.pl/en/studies/fees', 'pl_amu': 'https://amu.edu.pl/en/admissions/master-degree-programs'})
+globals()['is'] = lambda: pages({'is_hi': 'https://english.hi.is/study/apply/university-fees-including-tuition-fees'})
+def ca():
+    pages({'ca_ubc': 'https://you.ubc.ca/programs/', 'ca_york': 'https://futurestudents.yorku.ca/programs', 'ca_uoft': 'https://www.sgs.utoronto.ca/programs/', 'ca_conc_ug': 'https://www.concordia.ca/academics/undergraduate.html', 'ca_conc_pg': 'https://www.concordia.ca/academics/graduate.html', 'ca_regina': 'https://www.uregina.ca/academics/programs/index.html', 'ca_waterloo': 'https://uwaterloo.ca/future-students/programs', 'ca_unbc': 'https://www.unbc.ca/programs', 'ca_mun': 'https://www.mun.ca/undergrad/programs/', 'ca_lakehead': 'https://www.lakeheadu.ca/programs/undergraduate-programs', 'ca_sfu_pg': 'https://www.sfu.ca/gradstudies/apply/programs.html'})
+def fixed(): pass
+for k in ('li', 'lu', 'mt', 'bg', 'gr'): globals()[k] = fixed  # short lists kept by hand in schengen.py: check them against the official page
+
+def courses(k, workers=4, wait=0):
+    """Every course page of one university (Australia, New Zealand). The addresses are the ones in the last good copy. Read again when it is over four weeks old."""
+    f = os.path.join(CACHE, k + '.json')
+    if not os.path.exists(f): return NO.append(f'{k}: no list of course pages in cache')
+    if time.time() - os.path.getmtime(f) < 28 * 86400: return
+    old = json.load(open(f)); bad = []
+    def g(x):
+        s = get(x, 40, 2); time.sleep(wait)
+        if s.startswith('ERR'):
+            bad.append(x); return x, old[x] if '404' not in s and '410' not in s else ['', 'ERR gone']
+        h = re.search(r'(?s)<h1[^>]*>(.*?)</h1>', s); return x, [clean(h[1]) if h else '', text(s)[:60000]]
+    with cf.ThreadPoolExecutor(workers) as e: D = dict(e.map(g, old))
+    if len(bad) > len(old) * 0.2: return NO.append(f'{k}: {len(bad)} of {len(old)} course pages failed, old copy kept')
+    json.dump(D, open(f, 'w'), ensure_ascii=False)
+def au():
+    f = os.path.join(CACHE, 'au_anu.json')
+    if time.time() - os.path.getmtime(f) > 28 * 86400:
+        I = js('https://programsandcourses.anu.edu.au/data/ProgramSearch/GetPrograms?SelectedYear=2027&PageIndex=0&MaxPageSize=500&PageSize=500')['Items']; F = {}
+        with cf.ThreadPoolExecutor(5) as e:
+            for x, s in zip(I, e.map(lambda x: get(f"https://programsandcourses.anu.edu.au/2027/program/{x['AcademicPlanCode']}", 40, 2), I)):
+                t = re.sub(r'(\| ?)+', '|', re.sub(r'\s+', ' ', re.sub('<[^>]+>', '|', s))); F[x['AcademicPlanCode']] = [m[0] for m in re.finditer(r'.{60}(?:international|INT).{0,200}\$[\d,.]+', t)][:3] or t[:80]
+        dump('au_anu.json', dict(items=I, fees=F))
+    with cf.ThreadPoolExecutor(4) as e: list(e.map(courses, ['au_uq', 'au_adelaide', 'au_uts', 'au_uow']))
+def nz():
+    with cf.ThreadPoolExecutor(2) as e: list(e.map(courses, ['nz_canterbury', 'nz_massey']))
+
 if __name__ == '__main__':
-    t = time.time(); R = []; ccs = [a for a in sys.argv[1:] if len(a) == 2] or ['de', 'dk', 'ee', 'ie', 'it', 'ro', 'se']
+    if 'unsw' in sys.argv: courses('au_unsw', 1, 10); print(NO or 'UNSW read'); sys.exit()  # about 45 minutes: its robots.txt asks for 10 seconds between pages
+    t = time.time(); R = []; ccs = [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si']
     def run(cc):
         try: globals()[cc]()
         except Exception as e: NO.append(f'{cc}: {type(e).__name__} {str(e)[:120]}. The last good copy is still used.')
