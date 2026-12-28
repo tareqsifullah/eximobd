@@ -52,17 +52,15 @@
 - 2027-01-25 | 9 programmes [fi] | shown as "25 January 2027"
 
 ## New dates on official pages since the last run: open the page and compare (3)
-- 2027-10-31 | https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm | [cn] Chinese Government Scholarship at Xiamen University (we show: 20 February 2027); [cn] Fujian Provincial Scholarship, Xiamen University (we show: 30 April 2027) | page says: tion fee: http://application.xmu.edu.cn IV. Application Documents 1. A scanned copy of the first page of the passport (regular passport, valid at least through October 31, 2027) 2. Birth Certificate 3. Parents’ Identity Documents 4. Senior High School Diploma 
-- 2027-01-10 | https://bd.china-embassy.gov.cn/eng/sgxx/202611/t20261116_12059839.htm | [cn] Chinese Government Scholarship, Embassy route (we show: 10 January 2027) | page says: pply for the Chinese Government Scholarship (CGS) 2027/2028 (Type A) are welcome to submit their applications via the website www.campuschina.org on or before 10 January, 2027. Appendix: Suggest to a friend: Print Related News:
-- 2026-12-31 | https://biasiswa.mohe.gov.my/INTER/ | [my] Malaysia International Scholarship (we show: 2027 call not announced) | page says: y visit the website to check their application status and confirm whether they have been offered the scholarship.The Checking period is from 08 October 2026 to 31 December 2026. Click Here to MIS Online Application System COMMONWEALTH SCHOLARSHIP AND FELLOWSHI
+- 2027-01-16 | https://www.campusfrance.org/en | [fr] France, country page | page says: rnational students who completed part of their education in France. All news Image The blog of e-ambassadors Discover Agenda Registrations closed January 14 to 16 January 2027 Salon EDUCATIO Expo Budapest - 14 au 16 janvier 2027 (dernières places disponibles s
+- 2027-02-08 | https://www.campusfrance.org/en | [fr] France, country page | page says: Salon EDUCATIO Expo Budapest - 14 au 16 janvier 2027 (dernières places disponibles sur le Pavillon France) Salons étudiants Registrations closed February 05 to 08 February 2027 Salons des études en France en Grèce (5-7 février) et Bulgarie (8 février) - 2027 S
+- 2027-06-13 | https://www.campusfrance.org/en | [fr] France, country page | page says: February 05 to 08 February 2027 Salons des études en France en Grèce (5-7 février) et Bulgarie (8 février) - 2027 Salons étudiants Registration open June 11 to 13 June 2027 Salon EHEF Japon 2027 Salons étudiants All events Discover the story of students, paren
 
-## Pages that could not be read: check by hand (9)
+## Pages that could not be read: check by hand (7)
 - https://scholarships.unimelb.edu.au/ | [au] Melbourne International Excellence (we show: Automatic)
 - https://studyingreece.edu.gr/ | [gr] Greece, country page
 - https://www.campuschina.org/ | [cn] China, country page
 - https://www.chevening.org/ | [uk] Chevening Scholarship (we show: Next round expected August 2027)
 - https://www.daad.de/en/ | [de] DAAD scholarships (we show: Check each call)
-- https://www.educanada.ca/ | [ca] Canada, country page
-- https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng | [ca] Graduate funding and assistantships (we show: With your application)
 - https://www.education.gov.au/research-block-grants/research-training-program | [au] Research Training Program (we show: Differs by university)
 - https://www.studywithnewzealand.govt.nz/ | [nz] New Zealand, country page

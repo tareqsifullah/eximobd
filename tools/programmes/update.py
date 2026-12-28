@@ -83,7 +83,7 @@ def hu():
         b = '----x7'; d = ''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in kv) + f'--{b}--\r\n'
         return json.load(o.open(urllib.request.Request(B + x, d.encode(), {'Content-Type': 'multipart/form-data; boundary=' + b, 'X-Requested-With': 'XMLHttpRequest'}), timeout=30))
     C = post('/courses/find/results', [('q', '')])['chunks']
-    with cf.ThreadPoolExecutor(3) as e: dump('hu_raw.json', [c for j in e.map(lambda c: post('/courses/find/chunk', [('chunk', c)]), C) for c in j.get('courses', [])])
+    with cf.ThreadPoolExecutor(3) as e: dump('hu_raw.json', sorted((c for j in e.map(lambda c: post('/courses/find/chunk', [('chunk', c)]), C) for c in j.get('courses', [])), key=lambda c: c['id']))
 def at():
     a = lambda n: get(f'https://www.studienwahl.at/studies/?language=english&page={n}&per-page=50', 60, 3); f = a(1)
     n = int(re.search(r'resulted in\s*(?:<[^>]+>\s*)*(\d+)', f)[1]); per = len(set(re.findall(r'href="(/studies/[^"]+/\d+-[^"]+)"', f))) or 50
