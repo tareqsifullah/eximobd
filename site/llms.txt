@@ -13,6 +13,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Language courses](https://www.eximobd.com/languages.html): IELTS, German, Japanese, Korean, Italian
 - [Scholarships](https://www.eximobd.com/scholarships.html): funded study abroad for Bangladeshi students
 - [Lithuania programme finder](https://www.eximobd.com/lithuania-programmes.html): 546 programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
+- [Lithuania programme finder in Bangla](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [All destinations compared](https://www.eximobd.com/destinations.html)
 
 ## Visa types
@@ -108,6 +109,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/contact.html](https://www.eximobd.com/bn/contact.html)
 - [bn/guides.html](https://www.eximobd.com/bn/guides.html)
 - [bn/quiz.html](https://www.eximobd.com/bn/quiz.html)
+- [bn/lithuania-programmes.html](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [bn/guides/check-european-work-permit.html](https://www.eximobd.com/bn/guides/check-european-work-permit.html)
 - [bn/guides/bmet-clearance-europe.html](https://www.eximobd.com/bn/guides/bmet-clearance-europe.html)
 - [bn/guides/india-double-entry-visa-new-delhi.html](https://www.eximobd.com/bn/guides/india-double-entry-visa-new-delhi.html)
