@@ -132,11 +132,15 @@
     b.hidden = !open && c.scrollHeight <= c.clientHeight + 4;
     b.textContent = open ? X.less : X.allc;
   }
+  function fit() { // a country with nothing at this level: show the level it has most of
+    var n = LEVELS.map(function (_, i) { return on.reduce(function (t, c) { return t + (C[c][6][i] || 0); }, 0); });
+    if (on.length && !n[LEVELS.indexOf(level)]) level = LEVELS[n.indexOf(Math.max.apply(null, n))];
+  }
   function go() { if (level === 'L' && scope().indexOf('jp') < 0) level = 'M'; paint(); run(); link(); }
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.hasAttribute('data-c')) { var c = b.getAttribute('data-c'); if (!c) on = []; else if (on.indexOf(c) > -1) on = on.filter(function (x) { return x !== c; }); else on = on.concat(c); if (on.length === CODES.length) on = []; go(); }
+    if (b.hasAttribute('data-c')) { var c = b.getAttribute('data-c'); if (!c) on = []; else if (on.indexOf(c) > -1) on = on.filter(function (x) { return x !== c; }); else on = on.concat(c); if (on.length === CODES.length) on = []; fit(); go(); }
     else if (b.hasAttribute('data-r')) { region = b.getAttribute('data-r'); on = []; go(); }
     else if (b.hasAttribute('data-all')) { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); fold(); }
     else if (b.hasAttribute('data-l')) { level = b.getAttribute('data-l'); go(); }

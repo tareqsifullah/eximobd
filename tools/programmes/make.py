@@ -237,9 +237,9 @@ def ee():
     return c.done()
 
 def other(cc):
-    """Countries kept in their own files: world.py (sk uk us jp), asia.py (cn kr my), schengen.py."""
+    """Countries kept in their own files: world.py (sk uk us jp), asia.py (cn kr my), schengen.py, anglo.py (ca au nz)."""
     import importlib
-    for m in ('world', 'asia', 'schengen'):
+    for m in ('world', 'asia', 'schengen', 'anglo'):
         try: f = getattr(importlib.import_module(m), cc, None)
         except ImportError: f = None
         if f: return f(C)
