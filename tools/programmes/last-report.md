@@ -1,20 +1,14 @@
 # Programme search: weekly report, 28 December 2026
 
-## at: 587 -> 587
+## cz: 1233 -> 1233
 - no change
-## es: 50 -> 50
+## nl: 1596 -> 1596
 - no change
-## pt: 24 -> 24
+## ch: 753 -> 753
 - no change
-## pl: 78 -> 78
+## no: 339 -> 339
 - no change
-## ca: 1247 -> 1247
-- no change
-## au: 1405 -> 1405
-- no change
-## nz: 323 -> 323
-- no change
-## li: 9 -> 9
+## fi: 801 -> 801
 - no change
 
 ## Sources that could not be read
