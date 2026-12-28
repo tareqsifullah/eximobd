@@ -1,0 +1,78 @@
+B|Accounting and Audit|A 55|3660
+B|Bioinformatics||4500
+B|Business Data Analytics||4500
+B|Business and Finance|A 55|4350
+B|Chemistry of Nanomaterials|G 60|4500
+B|Dentistry||15000
+B|Economics and Finance|A 55|3660
+B|Economics and Investment|A 55|3600
+B|Economics and Management|A 55|4500
+B|English and Another Foreign Language (German/French/Spanish/Russian)|C 55|4587
+B|English Philology|C 55|4587
+B|Global Marketing|A 55|3660
+B|Information Systems and Cybersecurity|A 55|5200
+B|Innovative Communication and Entrepreneurship|E 55|3700
+B|International Business|A 55|4350
+B|Language and AI Management|C 55|4500
+B|Light Engineering (Lasers)||5000
+B|Lithuanian Studies|C 55|4587
+B|Management|A 55|3660
+B|Marketing Technologies|A 55|5200
+B|Medicine||14100
+B|Multilingualism and Digital Technologies|B 55|4587
+B|Nursing||6000
+B|Politics of Global Challenges|C 55|3250
+B|Quantitative Economics|A 55|3660
+B|Scandinavian Studies (Danish/Norwegian/Swedish/Finnish)|C 55|4587
+B|Software Engineering|A 55|4800
+B|Sustainability and Future Societies|E 55|3250
+M|Art Management|A 55|5500
+M|Baltic Linguistics||5965
+M|Biochemistry||6500
+M|Bioinformatics|D 55|6500
+M|Biophysics|D 55|6500
+M|Business Process Management|A 55|5460
+M|Career Education|C 55|6100
+M|Chemical Physics|D 60|6500
+M|Computer Modelling||6000
+M|Data Science||6000
+M|DeepTech Entrepreneurship|A 55|6550
+M|Digital Marketing|A 55|6550
+M|Eastern European and Russian Studies||4690
+M|Electronics and Telecommunication Technologies|D 60|6500
+M|English Studies (Linguistics)|C 55|5965
+M|English Studies (Literature, Linguistics, Culture)|C 55|5965
+M|English Studies (Media Discourse)|C 55|5965
+M|Finance and Banking|A 55|5460
+M|Financial and Actuarial Mathematics||6000
+M|Genetics|D 55|6500
+M|Geology|D 60|6000
+M|Global Business and Economics|A 55|5460
+M|Human Resources Management|A 55|5460
+M|Informatics||6000
+M|International Business Management|A 55|5500
+M|International Communication|E 55|4690
+M|International Cybersecurity and Cyberintelligence (The Arqus Joint Programme)||4400
+M|International Project Management|A 55|6550
+M|Languages and Cultures of the Nordic and Baltic Sea Region||5965
+M|Laser Physics and Optical Technologies||6500
+M|Laser Technology||6500
+M|Marketing and Integrated Communication|A 55|5460
+M|Mathematics||6000
+M|Molecular Biology|D 55|6500
+M|Molecular Biotechnology|D 55|6500
+M|Nanochemistry and Entrepreneurship|G 60|6000
+M|Natural Systems Management|D 55|6400
+M|Neurobiology|D 55|6500
+M|Pharmaceutical Chemistry|G 60|6000
+M|Photonics and Nanotechnology||6500
+M|Public Management|C 55|5500
+M|Social Work|C 55|5500
+M|Software Engineering||6000
+M|Strategic Economics|A 55|5460
+M|Sustainable Corporate Finance and Investments|A 55|6550
+M|Sustainable Financial Economics|A 55|5500
+M|Systems Biology|D 60|5641
+M|European Studies (The Joint Arqus Programme)||4690
+M|Theoretical Physics and Astrophysics||6500
+M|Transnational Law in Action||4690

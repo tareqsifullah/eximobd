@@ -1,0 +1,5249 @@
+[
+{
+"slug": "%d0%b2%d0%b8%d0%b7%d1%83%d0%b0%d0%bb%d1%8c%d0%bd%d0%b0%d1%8f-%d0%bf%d0%bb%d0%b0%d1%81%d1%82%d0%b8%d0%ba%d0%b0",
+"title": "Визуальная пластика",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3700€",
+"ds": "2"
+},
+{
+"slug": "%d0%b2%d0%b8%d0%b7%d1%83%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%b4%d0%b8%d0%b7%d0%b0%d0%b9%d0%bd",
+"title": "Визуальный дизайн",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3200€",
+"ds": "4"
+},
+{
+"slug": "%d0%b5%d0%b2%d1%80%d0%be%d0%bf%d0%b5%d0%b9%d1%81%d0%ba%d0%be%d0%b5-%d0%bd%d0%b0%d1%81%d0%bb%d0%b5%d0%b4%d0%b8%d0%b5",
+"title": "Европейское наследие",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3000€",
+"ds": "4"
+},
+{
+"slug": "%d0%bc%d0%b5%d0%b4%d0%b8%d0%b0-%d0%b8-%d0%ba%d0%be%d0%bc%d0%bc%d1%83%d0%bd%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f",
+"title": "Медиа и коммуникация",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3100€",
+"ds": "4"
+},
+{
+"slug": "%d0%bc%d0%b5%d0%b6%d0%b4%d1%83%d0%bd%d0%b0%d1%80%d0%be%d0%b4%d0%bd%d0%be%d0%b5-%d0%bf%d1%80%d0%b0%d0%b2%d0%be-%d0%b8-%d0%bf%d1%80%d0%b0%d0%b2%d0%be-%d0%b5%d0%b2%d1%80%d0%be%d0%bf%d0%b5%d0%b9%d1%81",
+"title": "Международное право и право Европейского союза",
+"degree": "Integrated studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3200€",
+"ds": "5"
+},
+{
+"slug": "%d0%bc%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d1%8f-%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d0%ba%d0%b0-%d0%b8-%d1%8d%d0%ba%d0%be%d0%bd%d0%be%d0%bc%d0%b8%d0%ba%d0%b0",
+"title": "Мировая политика и экономика",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3100€",
+"ds": "4"
+},
+{
+"slug": "%d0%bf%d1%83%d0%b1%d0%bb%d0%b8%d1%87%d0%bd%d0%b0%d1%8f-%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d0%ba%d0%b0",
+"title": "Публичная политика",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3500€",
+"ds": "1.5"
+},
+{
+"slug": "%d1%80%d0%b0%d0%b7%d0%b2%d0%b8%d1%82%d0%b8%d0%b5-%d0%ba%d1%83%d0%bb%d1%8c%d1%82%d1%83%d1%80%d0%bd%d0%be%d0%b3%d0%be-%d0%bd%d0%b0%d1%81%d0%bb%d0%b5%d0%b4%d0%b8%d1%8f",
+"title": "Развитие культурного наследия",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3500€",
+"ds": "1.5"
+},
+{
+"slug": "%d1%82%d0%b5%d0%b0%d1%82%d1%80%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%b5-%d0%b8%d1%81%d0%ba%d1%83%d1%81%d1%81%d1%82%d0%b2%d0%be-%d0%b8-%d0%b0%d0%ba%d1%82%d1%91%d1%80%d1%81%d0%ba%d0%b0%d1%8f-%d0%b8%d0%b3",
+"title": "Театральное искусство и актёрская игра",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3600€",
+"ds": "4"
+},
+{
+"slug": "%d1%84%d0%b8%d0%bb%d0%be%d1%81%d0%be%d1%84%d0%b8%d1%8f",
+"title": "Философия",
+"degree": "Doctoral studies",
+"inst": "European Humanities University",
+"deadline": "28 Aug",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "academic-english-preparatory-programme",
+"title": "Academic English Preparatory Programme",
+"degree": "Preparatory courses",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "",
+"non": "1700€",
+"ds": "0.5"
+},
+{
+"slug": "accounting-and-audit",
+"title": "Accounting and Audit",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3360€",
+"ds": "4"
+},
+{
+"slug": "accounting-and-finance",
+"title": "Accounting and Finance",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "accounting-and-finance-%d1%83%d1%87%d0%b5%d1%82-%d0%b8-%d1%84%d0%b8%d0%bd%d0%b0%d0%bd%d1%81%d1%8b-in-russian-english",
+"title": "Accounting and Finance / Учет и Финансы (in Russian/English)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "accounting-and-finance-2",
+"title": "Accounting and Finance",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "aerospace-engineering",
+"title": "Aerospace Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "aesthetic-cosmetology",
+"title": "Aesthetic Cosmetology",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "440€",
+"ds": "3"
+},
+{
+"slug": "agronomy",
+"title": "Agronomy",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "aircraft-systems-engineering",
+"title": "AIRCRAFT SYSTEMS ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "animal-and-human-interaction",
+"title": "Animal and Human Interaction",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "5538€",
+"ds": "1.5"
+},
+{
+"slug": "animal-science",
+"title": "Animal Science",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "5538€",
+"ds": "2"
+},
+{
+"slug": "animation-vilnius",
+"title": "Animation (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "applied-artificial-intelligence",
+"title": "Applied Artificial Intelligence",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "applied-biotechnology",
+"title": "Applied Biotechnology",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "applied-english-linguistics-2",
+"title": "Applied English Linguistics",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "1.5"
+},
+{
+"slug": "applied-informatics",
+"title": "Applied Informatics",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "applied-informatics-and-programming",
+"title": "Applied Informatics and Programming",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuania Business College",
+"deadline": "1 Jan",
+"non": "3500€",
+"ds": "3"
+},
+{
+"slug": "applied-public-health",
+"title": "Applied Public Health",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "5538€",
+"ds": "2"
+},
+{
+"slug": "architecture-3",
+"title": "Architecture",
+"degree": "Integrated studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6250€",
+"ds": "5"
+},
+{
+"slug": "arcitecture-kaunas",
+"title": "Architecture (Kaunas)",
+"degree": "Integrated studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "5676€",
+"ds": "5"
+},
+{
+"slug": "art-management",
+"title": "Art Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 May",
+"non": "5500€",
+"ds": "1.5"
+},
+{
+"slug": "artificial-intelligence",
+"title": "Artificial Intelligence",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "artificial-intelligence-systems",
+"title": "Artificial Intelligence Systems",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "artificial-intelligence-systems-2",
+"title": "Artificial Intelligence Systems",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "artworks-restoration-and-conservation-telsiai",
+"title": "Artworks Restoration and Conservation (Telšiai)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5675€",
+"ds": "4"
+},
+{
+"slug": "automatics-and-electrical-engineering",
+"title": "Automatics and Electrical Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "3400€",
+"ds": "3"
+},
+{
+"slug": "automotive-electronics",
+"title": "Automotive Electronics",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "3400€",
+"ds": "3"
+},
+{
+"slug": "automotive-engineering",
+"title": "Automotive Engineering and Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "automotive-engineering-2",
+"title": "Automotive Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "automotive-engineering-3",
+"title": "AUTOMOTIVE ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "aviation-management",
+"title": "Aviation Management",
+"degree": "Master‘s studies",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "8000€",
+"ds": "1.5"
+},
+{
+"slug": "aviation-management-2",
+"title": "Aviation Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "5800€",
+"ds": "3.5"
+},
+{
+"slug": "aviation-management-online",
+"title": "Aviation Management Online",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "5800€",
+"ds": "3.5"
+},
+{
+"slug": "aviation-mechanics-engineering",
+"title": "Aviation Mechanics Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "baltic-linguistics",
+"title": "Baltic Linguistics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "banking",
+"title": "Banking",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "beauty-therapy",
+"title": "Beauty Therapy",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "biochemical-analysis",
+"title": "Biochemical Analysis",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "biochemistry",
+"title": "Biochemistry",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "bioengineering",
+"title": "Bioengineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "bioinformatics",
+"title": "Bioinformatics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4500€",
+"ds": "4"
+},
+{
+"slug": "bioinformatics-2",
+"title": "Bioinformatics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "biology-and-genetics",
+"title": "Biology and Genetics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "biomedical-diagnostics",
+"title": "Biomedical Diagnostics",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "biomedical-engineering-2",
+"title": "Biomedical Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "biophysics",
+"title": "Biophysics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "biotechnology",
+"title": "Biotechnology",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "biotechnology-and-pharmaceutical-analysis",
+"title": "Biotechnology and Pharmaceutical Analysis",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "bsc-applied-chemistry",
+"title": "Applied Chemistry",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-artificial-intelligence",
+"title": "Artificial Intelligence",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-automation-and-control",
+"title": "Automation and Control",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-aviation-engineering",
+"title": "Aviation Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-biomedical-materials-industries",
+"title": "Biomedical Materials Industries",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-business-digitalization-management",
+"title": "Business Digitalization Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3249€",
+"ds": "4"
+},
+{
+"slug": "bsc-chemical-technology-and-engineering",
+"title": "Chemical Technology and Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-communication-studies-and-information-management-technologies",
+"title": "Communication Studies and Information Management Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "bsc-economics",
+"title": "Economics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3249€",
+"ds": "4"
+},
+{
+"slug": "bsc-electrical-engineering",
+"title": "Electrical Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-electronics-and-electrical-engineering",
+"title": "Electronics and Electrical Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "3"
+},
+{
+"slug": "bsc-engineering-physics",
+"title": "Engineering Physics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-fashion-engineering",
+"title": "Fashion Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-food-science-and-technology",
+"title": "Food Science and Technology",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-industrial-biotechnology",
+"title": "Industrial Biotechnology",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-industrial-engineering",
+"title": "Industrial Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-informatics-3",
+"title": "Informatics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-materials-physics-and-nanotechnologies",
+"title": "Materials Physics and Nanotechnologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4199€",
+"ds": "4"
+},
+{
+"slug": "bsc-mechanical-engineering",
+"title": "Mechanical Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-mechatronics",
+"title": "Mechatronics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-new-media-language",
+"title": "New Media Language",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "4"
+},
+{
+"slug": "bsc-physiotherapy",
+"title": "BSc Physiotherapy",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "4576€",
+"ds": "4"
+},
+{
+"slug": "bsc-public-policy-and-administration",
+"title": "Public Policy and Administration",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "4"
+},
+{
+"slug": "bsc-renewable-energy-engineering",
+"title": "Renewable Energy Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4199€",
+"ds": "4"
+},
+{
+"slug": "bsc-robotics",
+"title": "Robotics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "bsc-sports-and-tourism-management",
+"title": "BSc Sports and Tourism Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "3630€",
+"ds": "3"
+},
+{
+"slug": "bsc-sports-coaching",
+"title": "BSc Sports Coaching",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "bsc-transport-electronics",
+"title": "Transport Electronics",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "business-administration",
+"title": "Business Administration",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "business-analytics",
+"title": "Business Analytics",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "2500€",
+"ds": "3"
+},
+{
+"slug": "business-and-finance",
+"title": "Business and Finance",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4350€",
+"ds": "3.5"
+},
+{
+"slug": "business-creation-and-management",
+"title": "Business Creation and Management",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "business-data-analytics",
+"title": "Business Data Analytics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4500€",
+"ds": "4"
+},
+{
+"slug": "business-development-and-entrepreneurship",
+"title": "Business Development and Entrepreneurship",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "business-economics",
+"title": "Business Economics",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "business-economics-and-sustainable-development",
+"title": "Business Economics and Sustainable Development",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "business-leadership",
+"title": "Business Leadership",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "1.5"
+},
+{
+"slug": "business-logistics",
+"title": "Business Logistics",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "1.5"
+},
+{
+"slug": "business-management",
+"title": "Business Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "3900€",
+"ds": "3.5"
+},
+{
+"slug": "business-management-2",
+"title": "International Business",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "1.5"
+},
+{
+"slug": "business-management-3",
+"title": "Business Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "3950€",
+"ds": "4"
+},
+{
+"slug": "business-management-4",
+"title": "BUSINESS MANAGEMENT",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "business-management-and-innovations",
+"title": "Business Management and Innovations",
+"degree": "Bachelor's studies (college)",
+"inst": "Utenos kolegija / Higher Education Institution",
+"deadline": "30 Oct",
+"non": "2760€",
+"ds": "3"
+},
+{
+"slug": "business-management-and-marketing",
+"title": "Business Management and Marketing",
+"degree": "Bachelor's studies (university)",
+"inst": "ISM University of Management and Economics",
+"deadline": "31 Jul",
+"non": "4165€",
+"ds": "3.5"
+},
+{
+"slug": "business-management-and-marketing-2",
+"title": "Business Management and Marketing",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "business-management-and-startup-building",
+"title": "Business Management and Startup Building",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "business-process-automatisation",
+"title": "Business Process Automatisation",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "business-process-management",
+"title": "Business Process Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "1.5"
+},
+{
+"slug": "career-education",
+"title": "Career Education",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6100€",
+"ds": "1.5"
+},
+{
+"slug": "ceramics-vilnius-2",
+"title": "Ceramics (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "chemical-engineering-environment-and-energy",
+"title": "CHEMICAL ENGINEERING (Environment and Energy)",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "3.5"
+},
+{
+"slug": "chemical-physics",
+"title": "Chemical Physics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "chemistry-of-nanomaterials",
+"title": "Chemistry of Nanomaterials",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4500€",
+"ds": "4"
+},
+{
+"slug": "chemistry-phd",
+"title": "Chemistry (PhD)",
+"degree": "Doctoral studies",
+"inst": "Center for Physical Sciences and Technology (FTMC)",
+"deadline": "18 Jun",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "child-welfare-and-social-security-only-in-the-lithuanian-language",
+"title": "Child Welfare and Social Security (Only in the Lithuanian language)",
+"degree": "Bachelor's studies (college)",
+"inst": "Kolpingo kolegija / Kolping Higher Education Institution",
+"deadline": "30 Apr",
+"non": "3000€",
+"ds": "3"
+},
+{
+"slug": "choreomundus-erasmus-mundus-master-in-dance-and-movement-as-practical-knowledge-and-heritage",
+"title": "Choreomundus – Erasmus Mundus Master in Dance and Movement as Practical Knowledge and Heritage",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "15 Jan",
+"non": "9000€",
+"ds": "2"
+},
+{
+"slug": "cinema-industry-management",
+"title": "Cinema Industry Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4000€",
+"ds": "3.5"
+},
+{
+"slug": "civil-engineering-3",
+"title": "Civil Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "civil-engineering-4",
+"title": "Civil Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "1 Jan",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "clinical-health-psychology",
+"title": "Clinical Health Psychology",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "5538€",
+"ds": "2"
+},
+{
+"slug": "communication-and-digital-marketing",
+"title": "Communication and Digital Marketing",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "communication-and-information-sciences-phd",
+"title": "Communication and Information Sciences (PhD)",
+"degree": "Doctoral studies",
+"inst": "Vilnius University",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "communication-of-creative-society",
+"title": "Communication of Creative Society",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "2"
+},
+{
+"slug": "composition-in-vilnius",
+"title": "Composition (in Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "8960€",
+"ds": "2"
+},
+{
+"slug": "computer-engineering",
+"title": "Computer Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "computer-engineering-2",
+"title": "Computer Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "computer-games-and-animation",
+"title": "Computer Games and Animation",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "4400€",
+"ds": "3"
+},
+{
+"slug": "computer-modelling",
+"title": "Computer Modelling",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "1.5"
+},
+{
+"slug": "computer-science",
+"title": "Computer Science",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "",
+"non": "1800€",
+"ds": "3.5"
+},
+{
+"slug": "construction",
+"title": "Construction",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "construction-and-real-estate-management",
+"title": "Construction and Real Estate Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "contemporary-communication-and-media",
+"title": "Contemporary Communication and Media",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4000€",
+"ds": "3.5"
+},
+{
+"slug": "cosmetology",
+"title": "Cosmetology",
+"degree": "Bachelor's studies (college)",
+"inst": "Utenos kolegija / Higher Education Institution",
+"deadline": "30 Oct",
+"non": "3330€",
+"ds": "3"
+},
+{
+"slug": "creative-industries",
+"title": "Creative Industries",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "3950€",
+"ds": "4"
+},
+{
+"slug": "creativity-and-business-innovations",
+"title": "Creativity and Business Innovations",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "culinary-arts",
+"title": "Culinary Arts",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "cultural-heritage-development",
+"title": "Cultural Heritage Development",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3500€",
+"ds": "1.5"
+},
+{
+"slug": "customs-process-management-online",
+"title": "Customs Process Management (Online)",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "1"
+},
+{
+"slug": "cybersecurity",
+"title": "Cybersecurity",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "cybersecurity-management",
+"title": "Cybersecurity Management",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "cybersecurity-management-and-data-sovereignty",
+"title": "Cybersecurity Management and Data Sovereignty",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "cybersecurity-technologies",
+"title": "Cybersecurity Technologies",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "4500€",
+"ds": "3"
+},
+{
+"slug": "dance-in-vilnius",
+"title": "Dance (in Vilnius)",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "4664€",
+"ds": "4"
+},
+{
+"slug": "dance-subcultures-in-klaipeda",
+"title": "Dance and Education (in Klaipėda)",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "4664€",
+"ds": "4"
+},
+{
+"slug": "data-analytics",
+"title": "Data Analytics",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "data-science",
+"title": "Data Science",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "1.5"
+},
+{
+"slug": "data-science-and-statistics",
+"title": "Data Science and Statistics",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "deeptech-entrepreneurship",
+"title": "DeepTech Entrepreneurship",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6550€",
+"ds": "1.5"
+},
+{
+"slug": "dental-hygiene",
+"title": "Dental Hygiene",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "4108€",
+"ds": "4"
+},
+{
+"slug": "dental-hygiene-3",
+"title": "Dental Hygiene",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "3600€",
+"ds": "3"
+},
+{
+"slug": "dentistry",
+"title": "Dentistry",
+"degree": "Integrated studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "15000€",
+"ds": "5"
+},
+{
+"slug": "design-2",
+"title": "Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "",
+"non": "4800€",
+"ds": "3"
+},
+{
+"slug": "design-product-design-telsiai",
+"title": "Product Design (Telšiai)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "design-vilnius",
+"title": "Product Design (Vilnius)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "design-vilnius-2",
+"title": "Product Design (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "development-and-maintenance-of-information-systems",
+"title": "Development and Maintenance of Information Systems",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "digital-business",
+"title": "International E-Business and Commerce",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "digital-communication",
+"title": "Digital Communication",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "digital-design",
+"title": "Digital Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5700€",
+"ds": "3"
+},
+{
+"slug": "digital-forestry",
+"title": "Digital Forestry",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "digital-marketing",
+"title": "Digital Marketing",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6550€",
+"ds": "1.5"
+},
+{
+"slug": "digital-media-design",
+"title": "Digital Media Design",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4200€",
+"ds": "4"
+},
+{
+"slug": "digital-twin-technology",
+"title": "Digital Twin Technology",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "diplomacy-and-international-relations",
+"title": "Diplomacy and International Relations",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "eastern-european-and-russian-studies",
+"title": "Eastern European and Russian Studies",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "ecology-and-climate-change",
+"title": "Ecology and Climate Change",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "economics-5",
+"title": "ECONOMICS",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3.5"
+},
+{
+"slug": "economics-6",
+"title": "Economics",
+"degree": "Doctoral studies",
+"inst": "Lithuanian Centre For Social Sciences",
+"deadline": "22 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "economics-and-data-analytics",
+"title": "Economics and Data Analytics",
+"degree": "Bachelor's studies (university)",
+"inst": "ISM University of Management and Economics",
+"deadline": "31 Jul",
+"non": "3570€",
+"ds": "3.5"
+},
+{
+"slug": "economics-and-finance",
+"title": "Economics and Finance",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3660€",
+"ds": "4"
+},
+{
+"slug": "economics-and-finance-2",
+"title": "Economics and Finance",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "3"
+},
+{
+"slug": "economics-and-investment",
+"title": "Economics and Investment",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3600€",
+"ds": "3.5"
+},
+{
+"slug": "economics-and-management",
+"title": "Economics and Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4500€",
+"ds": "3.5"
+},
+{
+"slug": "economics-and-politics",
+"title": "Economics and Politics",
+"degree": "Bachelor's studies (university)",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "3190€",
+"ds": "3.5"
+},
+{
+"slug": "educational-management",
+"title": "Educational Management",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "electrical-energetics-systems-engineering",
+"title": "Electrical Power Renewable Energy Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "electrical-energy",
+"title": "ELECTRICAL ENERGY",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "electrical-engineering-2",
+"title": "ELECTRICAL ENGINEERING",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "electronics-and-telecommunication-technologies",
+"title": "Electronics and Telecommunication Technologies",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "electronics-engineering-3",
+"title": "ELECTRONICS ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "emergency-medical-aid",
+"title": "Emergency Medical Aid",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "engineering-of-artificial-intelligence",
+"title": "Engineering of Artificial Intelligence",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "english-and-another-foreign-language-german-french-and-business-communication",
+"title": "ENGLISH AND ANOTHER FOREIGN LANGUAGE (German/French) AND BUSINESS COMMUNICATION",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "english-and-another-foreign-language-german-french-spanish-russian",
+"title": "English and Another Foreign Language (German/French/Spanish/Russian)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4587€",
+"ds": "4"
+},
+{
+"slug": "english-for-public-relations",
+"title": "English for Public Relations",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3200€",
+"ds": "3"
+},
+{
+"slug": "english-for-specific-purposes-and-interculturality",
+"title": "English for Specific Purposes and Interculturality",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4984€",
+"ds": "2"
+},
+{
+"slug": "english-for-specific-purposes-and-korean-studies",
+"title": "English for Specific Purposes and Korean studies",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4200€",
+"ds": "3.5"
+},
+{
+"slug": "english-for-specific-purposes-and-the-second-foreign-language",
+"title": "English for Specific Purposes and the Second Foreign Language",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4200€",
+"ds": "3.5"
+},
+{
+"slug": "english-foundation",
+"title": "English Foundation",
+"degree": "Preparatory courses",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3200€",
+"ds": "1"
+},
+{
+"slug": "english-language-and-literature",
+"title": "English Language and Literature",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "english-philology",
+"title": "English Philology",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4487€",
+"ds": "4"
+},
+{
+"slug": "english-philology-2",
+"title": "English Philology",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "english-philology-3",
+"title": "ENGLISH PHILOLOGY",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "english-studies-linguistics",
+"title": "English Studies (Linguistics)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "english-studies-literature-linguistics-culture",
+"title": "English Studies (Literature, Linguistics, Culture)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "english-studies-media-discourse",
+"title": "English Studies (Media Discourse)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "entertainment-producing",
+"title": "Entertainment Producing",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "3950€",
+"ds": "4"
+},
+{
+"slug": "entrepreneurship-and-innovation",
+"title": "Entrepreneurship and Innovation",
+"degree": "Non-degree studies",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "4165€",
+"ds": "3"
+},
+{
+"slug": "environmental-engineering-and-management",
+"title": "Environmental Engineering and Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "environmental-management",
+"title": "Environmental Management",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "environmental-science-and-protection",
+"title": "Environmental Science and Protection",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "environmental-technology",
+"title": "Environmental Technology",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "european-and-international-business-law-joint-study-programme",
+"title": "European and International Business Law (Joint study programme)",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "european-heritage",
+"title": "European Heritage",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3000€",
+"ds": "4"
+},
+{
+"slug": "european-studies",
+"title": "European Studies (The Joint Arqus Programme)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "15 Mar",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "european-union-law-and-governance-double-diploma-programme",
+"title": "European Union Law and Governance (Double diploma programme)",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "europhotonics",
+"title": "EuroPhotonics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "8 Feb",
+"non": "€",
+"ds": "2"
+},
+{
+"slug": "event-management",
+"title": "Event Management",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "exercise-nutrition-and-stress-management",
+"title": "Exercise, Nutrition and Stress Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "4411€",
+"ds": "4"
+},
+{
+"slug": "fashion-and-accessories-design",
+"title": "Fashion and Accessories Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5700€",
+"ds": "3"
+},
+{
+"slug": "fashion-design",
+"title": "Fashion Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "4800€",
+"ds": "3.5"
+},
+{
+"slug": "fashion-industry",
+"title": "Fashion Industry",
+"degree": "Bachelor's studies (university)",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4000€",
+"ds": "3.5"
+},
+{
+"slug": "fashion-innovation-technologies",
+"title": "Fashion Innovation Technologies",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5538€",
+"ds": "1.5"
+},
+{
+"slug": "fashion-management",
+"title": "Fashion Management",
+"degree": "Master‘s studies",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4600€",
+"ds": "1.5"
+},
+{
+"slug": "finance",
+"title": "Finance",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "finance-2",
+"title": "Finance",
+"degree": "Bachelor's studies (university)",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "3192€",
+"ds": "3.5"
+},
+{
+"slug": "finance-3",
+"title": "Finance",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "finance-and-banking",
+"title": "Finance and Banking",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "1.5"
+},
+{
+"slug": "finances-and-investment-management",
+"title": "Finances and Investment Management",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "financial-and-actuarial-mathematics",
+"title": "Financial and Actuarial Mathematics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "1.5"
+},
+{
+"slug": "financial-data-analytics-and-sustainable-finance-findata",
+"title": "Financial Data Analytics and Sustainable Finance (FINDATA)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "30 Apr",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "financial-economics",
+"title": "Financial Economics",
+"degree": "Master‘s studies",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "3225€",
+"ds": "2"
+},
+{
+"slug": "financial-engineering",
+"title": "Financial Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "3950€",
+"ds": "4"
+},
+{
+"slug": "financial-engineering-fintech",
+"title": "Financial Engineering (FinTech)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "1.5"
+},
+{
+"slug": "financial-management",
+"title": "Financial Management",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "financial-mathematics",
+"title": "Financial Mathematics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "15 Jul",
+"non": "€",
+"ds": "3.5"
+},
+{
+"slug": "food-science",
+"title": "Food Science",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "5538€",
+"ds": "2"
+},
+{
+"slug": "food-systems-and-innovations",
+"title": "Food Systems and Innovations",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "forestry",
+"title": "FORESTRY",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "future-business-and-artificial-intelligence",
+"title": "Future Business and Artificial Intelligence",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "future-media-and-journalism-2",
+"title": "Future Media and Journalism",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "1.5"
+},
+{
+"slug": "game-development",
+"title": "Game Development",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "game-development-and-digital-animation",
+"title": "Game Development and Digital Animation",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4200€",
+"ds": "4"
+},
+{
+"slug": "gender-studies",
+"title": "Gender Studies",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "€",
+"ds": "1.5"
+},
+{
+"slug": "general-practice-nursing",
+"title": "General Practice Nursing",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3800€",
+"ds": "3.5"
+},
+{
+"slug": "general-practice-nursing-2",
+"title": "General Practice Nursing",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "440€",
+"ds": "3.5"
+},
+{
+"slug": "general-practice-nursing-3",
+"title": "General Practice Nursing",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3.5"
+},
+{
+"slug": "general-practice-nursing-5",
+"title": "General Practice Nursing",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "3400€",
+"ds": "3.5"
+},
+{
+"slug": "general-practice-nursing-6",
+"title": "General Practice Nursing",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "3600€",
+"ds": "3.5"
+},
+{
+"slug": "genetics",
+"title": "Genetics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "geology",
+"title": "Geology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "global-business-and-economics",
+"title": "Global Business and Economics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "2"
+},
+{
+"slug": "global-business-and-modern-marketing",
+"title": "Global Business and Modern Marketing",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "global-business-and-public-engagement",
+"title": "Global Business and Public Engagement",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "global-economics",
+"title": "Global Economics",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "1.5"
+},
+{
+"slug": "global-engagement-and-internationalisation-of-higher-education-mpa",
+"title": "Global Engagement and Internationalisation of Higher Education (MPA)",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "17 Dec",
+"non": "€",
+"ds": "1"
+},
+{
+"slug": "global-leadership-and-strategy",
+"title": "Global Leadership and Strategy",
+"degree": "Master‘s studies",
+"inst": "ISM University of Management and Economics",
+"deadline": "31 Jul",
+"non": "4900€",
+"ds": "1.5"
+},
+{
+"slug": "global-marketing",
+"title": "Global Marketing",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "3.5"
+},
+{
+"slug": "graphic-art-vilnius-2",
+"title": "Graphic Art (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "graphic-design",
+"title": "Graphic Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5700€",
+"ds": "3"
+},
+{
+"slug": "graphic-design-klaipeda",
+"title": "Graphic Design (Klaipėda)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "green-energy-engineering",
+"title": "Green Energy Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "health-care-management",
+"title": "HEALTH CARE MANAGEMENT",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "health-psychology",
+"title": "Health Psychology",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "4108€",
+"ds": "4"
+},
+{
+"slug": "health-technology-and-innovation-business",
+"title": "Health Technology and Innovation Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "history-of-europe",
+"title": "HISTORY OF EUROPE",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "hospitality-management",
+"title": "Hospitality Management",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "20 May",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "hotel-and-restaurant-business",
+"title": "Hotel and Restaurant Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "human-resources-management",
+"title": "Human Resources Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "1.5"
+},
+{
+"slug": "hydraulic-engineering-application-will-be-available-on-february-2022",
+"title": "Hydraulic Engineering",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "hydrotechnical-engineering",
+"title": "HYDROTECHNICAL ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "image-design",
+"title": "Image Design",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "industrial-engineering-and-innovation-management",
+"title": "Industrial Engineering and Innovation Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "informatics",
+"title": "Informatics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "informatics-4",
+"title": "Informatics",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "3700€",
+"ds": "3"
+},
+{
+"slug": "informatics-5",
+"title": "INFORMATICS",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "informatics-systems",
+"title": "Informatics Systems",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "information-and-communication-technologies",
+"title": "Cybersecurity and Communication Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "information-and-cyber-security",
+"title": "Information and Cyber Security",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "440€",
+"ds": "3"
+},
+{
+"slug": "information-and-information-technologies-security",
+"title": "Information and Information Technologies Security",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "information-management",
+"title": "Information Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "2500€",
+"ds": "3"
+},
+{
+"slug": "information-systems-and-cyber-security-2",
+"title": "Information Systems and Cyber Security",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "1 Jan",
+"non": "3800€",
+"ds": "3.5"
+},
+{
+"slug": "information-systems-and-cybersecurity",
+"title": "Information Systems and Cybersecurity",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5200€",
+"ds": "3.5"
+},
+{
+"slug": "information-systems-engineering-2",
+"title": "Information Systems Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4050€",
+"ds": "4"
+},
+{
+"slug": "information-systems-software-engineering",
+"title": "Information Systems Software Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "information-systems-technology",
+"title": "Information Systems Technology",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "3400€",
+"ds": "3"
+},
+{
+"slug": "information-technologies",
+"title": "Information Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4050€",
+"ds": "4"
+},
+{
+"slug": "innovation-and-technology-management",
+"title": "Innovation and Technology Management",
+"degree": "Master‘s studies",
+"inst": "ISM University of Management and Economics",
+"deadline": "31 Jul",
+"non": "4900€",
+"ds": "1.5"
+},
+{
+"slug": "innovation-governance-law-communication",
+"title": "Innovation Governance, Law & Communication",
+"degree": "Doctoral studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6764€",
+"ds": "4"
+},
+{
+"slug": "innovative-communication-and-entrepreneurship",
+"title": "Innovative Communication and Entrepreneurship",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3700€",
+"ds": "3.5"
+},
+{
+"slug": "innovative-electrical-and-automation-systems",
+"title": "INNOVATIVE ELECTRICAL AND AUTOMATION SYSTEMS",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "innovative-processes-engineering",
+"title": "INNOVATIVE PROCESSES ENGINEERING",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "integrated-communication",
+"title": "Integrated Communication",
+"degree": "Master‘s studies",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4600€",
+"ds": "1.5"
+},
+{
+"slug": "intensive-english-language-preparatory-course-a1-b2",
+"title": "Intensive English language preparatory course (A1 – B2)",
+"degree": "Preparatory courses",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "700€",
+"ds": "0.5"
+},
+{
+"slug": "interior-design",
+"title": "Interior Design",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5700€",
+"ds": "3"
+},
+{
+"slug": "interior-design-klaipeda",
+"title": "Interior Design (Klaipėda)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "international-business",
+"title": "International Business",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4350€",
+"ds": "3.5"
+},
+{
+"slug": "international-business-2",
+"title": "International Business",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "international-business-3",
+"title": "International Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "international-business-4",
+"title": "International Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "international-business-6",
+"title": "International Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "1 Jan",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "international-business-7",
+"title": "International Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Šiaulių valstybinė kolegija / Higher Education Institution",
+"deadline": "",
+"non": "2500€",
+"ds": "3"
+},
+{
+"slug": "international-business-administration",
+"title": "International Business Administration",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "international-business-and-communication",
+"title": "International Business and Communication",
+"degree": "Bachelor's studies (university)",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "3190€",
+"ds": "3.5"
+},
+{
+"slug": "international-business-management",
+"title": "International Business Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5500€",
+"ds": "2"
+},
+{
+"slug": "international-communication",
+"title": "International Communication",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "international-cybersecurity-and-cyberintelligence",
+"title": "International Cybersecurity and Cyberintelligence (The Arqus Joint Programme)",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "15 Mar",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "international-hospitality-management",
+"title": "International Hospitality Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "international-law",
+"title": "International Law",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "international-law-and-law-of-the-european-union",
+"title": "International Law and Law of the European Union",
+"degree": "Integrated studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3200€",
+"ds": "5"
+},
+{
+"slug": "international-marketing-and-management",
+"title": "International Marketing and Management",
+"degree": "Master‘s studies",
+"inst": "ISM University of Management and Economics",
+"deadline": "20 Jul",
+"non": "3225€",
+"ds": "2"
+},
+{
+"slug": "international-master-in-performance-analysis-of-sport",
+"title": "International Master in Performance Analysis of Sport",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "3490€",
+"ds": "2"
+},
+{
+"slug": "international-msc-basketball-coaching-and-management",
+"title": "International MSc Basketball Coaching and Management",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "2950€",
+"ds": "2"
+},
+{
+"slug": "international-project-management",
+"title": "International Project Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6550€",
+"ds": "1.5"
+},
+{
+"slug": "international-relations-and-development",
+"title": "International Relations and Development",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "international-trade-and-customs-logistics-2",
+"title": "International Trade and Customs Logistics",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "joint-master-marine-biotechnology",
+"title": "Joint Master: MARINE BIOTECHNOLOGY",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "31 May",
+"non": "9000€",
+"ds": "2"
+},
+{
+"slug": "laboratory-medicine-biology",
+"title": "Laboratory Medicine Biology",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "6985€",
+"ds": "2"
+},
+{
+"slug": "land-use-planning-and-management",
+"title": "LAND USE PLANNING AND MANAGEMENT",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "landscape-design",
+"title": "LANDSCAPE DESIGN",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "language-and-ai-management",
+"title": "Language and AI Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4500€",
+"ds": "4"
+},
+{
+"slug": "languages-and-cultures-french-language-and-cultural-diplomacy",
+"title": "Languages and Cultures: French Language and Cultural Diplomacy",
+"degree": "Bachelor's studies (college)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "languages-and-cultures-german-language-and-communication",
+"title": "Languages and Cultures: German Language and Communication",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "languages-and-cultures-italian-studies-and-romance-languages",
+"title": "Languages and Cultures: Italian Studies and Romance Languages",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "languages-and-cultures-of-the-nordic-and-baltic-sea-region",
+"title": "Languages and Cultures of the Nordic and Baltic Sea Region",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "laser-physics-and-optical-technologies",
+"title": "Laser Physics and Optical Technologies",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "laser-technology",
+"title": "Laser Technology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "law",
+"title": "Law",
+"degree": "Bachelor's studies (college)",
+"inst": "Utenos kolegija / Higher Education Institution",
+"deadline": "30 Oct",
+"non": "2760€",
+"ds": "3"
+},
+{
+"slug": "law-and-global-security",
+"title": "Law and Global Security",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3250€",
+"ds": "3.5"
+},
+{
+"slug": "law-technology-and-business",
+"title": "Law, Technology and Business",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3518€",
+"ds": "1.5"
+},
+{
+"slug": "legaltech-llm",
+"title": "LegalTech (LL.M.)",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3518€",
+"ds": "1"
+},
+{
+"slug": "leisure-sports",
+"title": "LEISURE SPORTS",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "light-engineering-lasers",
+"title": "Light Engineering (Lasers)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5000€",
+"ds": "4"
+},
+{
+"slug": "lithuanian-studies",
+"title": "Lithuanian Studies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4587€",
+"ds": "4"
+},
+{
+"slug": "logistics",
+"title": "Logistics",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "logistics-and-commerce",
+"title": "Logistics and Commerce",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "3.5"
+},
+{
+"slug": "logistics-and-transport-management",
+"title": "Logistics and Transport Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "",
+"non": "3950€",
+"ds": "3.5"
+},
+{
+"slug": "logistics-management",
+"title": "Logistics Management",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "ma-iingol",
+"title": "MA – IINGOL (international institutions, NGOs, civil society, government, and related sectors)",
+"degree": "Master‘s studies",
+"inst": "LCC International University",
+"deadline": "",
+"non": "3000€",
+"ds": "2"
+},
+{
+"slug": "ma-tesol",
+"title": "MA – TESOL (Teaching English to Speakers of Other Languages)",
+"degree": "Master‘s studies",
+"inst": "LCC International University",
+"deadline": "15 May",
+"non": "3000€",
+"ds": "2"
+},
+{
+"slug": "management-2",
+"title": "Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "management-4",
+"title": "Management",
+"degree": "Doctoral studies",
+"inst": "Vilnius University",
+"deadline": "25 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "management-6",
+"title": "MANAGEMENT",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3.5"
+},
+{
+"slug": "management-of-artificial-intelligence-solutions",
+"title": "Management of Artificial Intelligence Solutions",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "management-of-organizations",
+"title": "Management of Organizations",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "management-of-tourism-services",
+"title": "Management of Tourism Services",
+"degree": "Bachelor's studies (college)",
+"inst": "Utenos kolegija / Higher Education Institution",
+"deadline": "30 Oct",
+"non": "2760€",
+"ds": "3"
+},
+{
+"slug": "marine-electrical-and-electronic-engineering",
+"title": "Marine Electrical and Electronic Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Lithuanian Maritime Academy",
+"deadline": "31 Jul",
+"non": "3900€",
+"ds": "3.5"
+},
+{
+"slug": "marine-engineering",
+"title": "Marine Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Lithuanian Maritime Academy",
+"deadline": "31 Jul",
+"non": "3900€",
+"ds": "4"
+},
+{
+"slug": "marine-navigation",
+"title": "Marine Navigation",
+"degree": "Bachelor's studies (college)",
+"inst": "Lithuanian Maritime Academy",
+"deadline": "31 Jul",
+"non": "3900€",
+"ds": "4"
+},
+{
+"slug": "marine-transport-engineering",
+"title": "MARINE TRANSPORT ENGINEERING",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "maritime-transport-logistics-technologies",
+"title": "Maritime Transport Logistics Technologies",
+"degree": "Bachelor's studies (college)",
+"inst": "Lithuanian Maritime Academy",
+"deadline": "31 Jul",
+"non": "3060€",
+"ds": "3"
+},
+{
+"slug": "marketing-and-advertising",
+"title": "Marketing and Advertising",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "marketing-and-integrated-communication",
+"title": "Marketing and Integrated Communication",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5460€",
+"ds": "1.5"
+},
+{
+"slug": "marketing-and-international-commerce",
+"title": "Marketing and International Commerce",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "marketing-technologies",
+"title": "Marketing Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5200€",
+"ds": "3.5"
+},
+{
+"slug": "materials-engineering-phd",
+"title": "Materials Engineering (PhD)",
+"degree": "Doctoral studies",
+"inst": "Center for Physical Sciences and Technology (FTMC)",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "mathematics-2",
+"title": "Mathematics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "mathematics-of-modern-technologies",
+"title": "Mathematics of Modern Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "mechanical-engineering-2",
+"title": "MECHANICAL ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "mechanical-engineering-3",
+"title": "Mechanical Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "mechanical-engineering-4",
+"title": "Mechanical Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "mechanical-engineering-7",
+"title": "MECHANICAL ENGINEERING",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "mechatronics-and-robotics",
+"title": "Mechatronics and Robotics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "mechatronics-systems",
+"title": "Mechatronics Systems",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "media-and-communication",
+"title": "Media and Communication",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3100€",
+"ds": "4"
+},
+{
+"slug": "media-technologies",
+"title": "Media Technologies",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "",
+"non": "4499€",
+"ds": "3"
+},
+{
+"slug": "mediation-llm",
+"title": "Mediation (LL.M.)",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3518€",
+"ds": "1"
+},
+{
+"slug": "medical-and-veterinary-genetics",
+"title": "Medical and Veterinary Genetics",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "4108€",
+"ds": "3.5"
+},
+{
+"slug": "medical-engineering",
+"title": "Medical Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "medicinal-chemistry-2",
+"title": "Medicinal Chemistry",
+"degree": "Master‘s studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Aug",
+"non": "5538€",
+"ds": "2"
+},
+{
+"slug": "medicine",
+"title": "Medicine",
+"degree": "Integrated studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "14100€",
+"ds": "6"
+},
+{
+"slug": "medicine-2",
+"title": "Medicine",
+"degree": "Integrated studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "1 Jul",
+"non": "12600€",
+"ds": "6"
+},
+{
+"slug": "metal-art-and-jewelry-telsiai",
+"title": "Metal Art and Jewelry (Telšiai)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "molecular-biology",
+"title": "Molecular Biology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jun",
+"non": "6500€",
+"ds": "1.5"
+},
+{
+"slug": "molecular-biology-and-biotechnology",
+"title": "Molecular Biology and Biotechnology",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "molecular-biotechnology",
+"title": "Molecular Biotechnology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "motor-transport-electronics",
+"title": "MOTOR TRANSPORT ELECTRONICS",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "msc-accounting-and-auditing",
+"title": "Accounting and Auditing",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "msc-adapted-physical-activity",
+"title": "MSc Adapted Physical Activity",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "3490€",
+"ds": "2"
+},
+{
+"slug": "msc-aeronautical-engineering",
+"title": "Aeronautical Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-applied-chemistry-2",
+"title": "Applied Chemistry",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5640€",
+"ds": "2"
+},
+{
+"slug": "msc-applied-mathematics",
+"title": "Applied Mathematics",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-architecture",
+"title": "Architecture",
+"degree": "Integrated studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5676€",
+"ds": "5"
+},
+{
+"slug": "msc-architecture-2",
+"title": "Architecture",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "7116€",
+"ds": "1"
+},
+{
+"slug": "msc-artificial-intelligence-in-computer-science",
+"title": "Artificial Intelligence in Computer Science",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-biomedical-engineering",
+"title": "Biomedical Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-chemical-engineering",
+"title": "Chemical Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-construction-management",
+"title": "Construction Management",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "1.5"
+},
+{
+"slug": "msc-control-technologies",
+"title": "Control Technologies",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-data-science-and-artificial-intelligence",
+"title": "Data Science and Artificial Intelligence",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "1.5"
+},
+{
+"slug": "msc-design-for-sustainable-future",
+"title": "Design for Sustainable Future",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "msc-electrical-power-engineering",
+"title": "Electrical Power Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5639€",
+"ds": "2"
+},
+{
+"slug": "msc-electronics-engineering",
+"title": "Electronics Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-energy-technologies-and-economics",
+"title": "Energy Technologies and Economics",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-environmental-engineering",
+"title": "Environmental Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-food-science-and-nutrition",
+"title": "Food Science and Nutrition",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5640€",
+"ds": "2"
+},
+{
+"slug": "msc-industrial-biotechnology",
+"title": "Industrial Biotechnology",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-industrial-engineering-and-management",
+"title": "Industrial Engineering and Management",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-innovation-management-and-entrepreneurship",
+"title": "Innovation Management and Entrepreneurship",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "msc-international-business",
+"title": "International Business",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "msc-materials-physics",
+"title": "Materials Physics",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-mechatronics",
+"title": "Mechatronics",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-medical-physics",
+"title": "Medical Physics",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-medicinal-chemistry",
+"title": "Medicinal Chemistry",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-physical-activity-and-public-health",
+"title": "MSc Public Health and Physical Activity",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "3490€",
+"ds": "2"
+},
+{
+"slug": "msc-physiotherapy",
+"title": "MSc Advanced Practice Physiotherapy",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "3490€",
+"ds": "2"
+},
+{
+"slug": "msc-public-policy-and-security",
+"title": "Public Policy and Security",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "msc-social-innovations-and-research",
+"title": "Social Innovations and Research",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "2"
+},
+{
+"slug": "msc-sports-physiology",
+"title": "MSc Sports Physiology",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "11 May",
+"non": "3490€",
+"ds": "2"
+},
+{
+"slug": "msc-structural-and-building-products-engineering",
+"title": "Structural and Building Products Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "1.5"
+},
+{
+"slug": "msc-sustainable-and-energy-efficient-buildings",
+"title": "Sustainable and Energy Efficient Buildings",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "1.5"
+},
+{
+"slug": "msc-sustainable-intelligent-habitats",
+"title": "Sustainable Intelligent Habitats",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-sustainable-management-and-production",
+"title": "Sustainable Management and Production",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-tourism-and-sports-management",
+"title": "MSc Tourism and Sports Management",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "4490€",
+"ds": "2"
+},
+{
+"slug": "msc-translation-and-post-editing-of-technical-texts",
+"title": "Translation and Post-editing of Technical Texts",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "msc-vehicle-engineering",
+"title": "Vehicle Engineering",
+"degree": "Master‘s studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "multilingualism-and-digital-technologies",
+"title": "Multilingualism and Digital Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4587€",
+"ds": "4"
+},
+{
+"slug": "multimedia-and-internet-technologies",
+"title": "Multimedia and Internet Technologies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "multimedia-design",
+"title": "Multimedia Design",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "4950€",
+"ds": "4"
+},
+{
+"slug": "multimedia-technology",
+"title": "Multimedia Technology",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "music-performance-in-vilnius-and-klaipeda",
+"title": "Music Performance (in Vilnius and Klaipėda)",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "7608€",
+"ds": "4"
+},
+{
+"slug": "music-performance-in-vilnius-and-klaipeda-2",
+"title": "Music Performance (in Vilnius and Klaipėda)",
+"degree": "Master‘s studies",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "8960€",
+"ds": "2"
+},
+{
+"slug": "music-production",
+"title": "Music Production",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "9600€",
+"ds": "3.5"
+},
+{
+"slug": "music-studies-in-vilnius",
+"title": "Music Studies (in Vilnius)",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian Academy of Music and Theatre",
+"deadline": "15 Jun",
+"non": "7608€",
+"ds": "4"
+},
+{
+"slug": "nanobiotechnology",
+"title": "Nanobiotechnology",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "nanochemistry-and-entrepreneurship",
+"title": "Nanochemistry and Entrepreneurship",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "natural-systems-management",
+"title": "Natural Systems Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6400€",
+"ds": "2"
+},
+{
+"slug": "neurobiology",
+"title": "Neurobiology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "nursing",
+"title": "Nursing",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "4"
+},
+{
+"slug": "nursing-2",
+"title": "Nursing",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "4300€",
+"ds": "4"
+},
+{
+"slug": "occupational-therapy",
+"title": "Occupational Therapy",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "4108€",
+"ds": "4"
+},
+{
+"slug": "odontology-dentistry",
+"title": "Odontology (Dentistry)",
+"degree": "Integrated studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "1 Jul",
+"non": "14100€",
+"ds": "5"
+},
+{
+"slug": "organizational-innovation-and-management",
+"title": "Organizational Innovation and Management",
+"degree": "Master‘s studies",
+"inst": "Kazimieras Simonavicius University (KSU)",
+"deadline": "1 May",
+"non": "4600€",
+"ds": "1.5"
+},
+{
+"slug": "organizational-management",
+"title": "Organization Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "organizational-resilience-and-innovation",
+"title": "Organizational resilience and innovation",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "orthopedic-technology",
+"title": "Orthopedic Technology",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "painting-kaunas",
+"title": "Painting (Kaunas)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "painting-vilnius",
+"title": "Painting (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "pastoral-care",
+"title": "Pastoral Care",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "3999€",
+"ds": "3"
+},
+{
+"slug": "performing-arts",
+"title": "Performing Arts",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "9600€",
+"ds": "4"
+},
+{
+"slug": "performing-arts-2",
+"title": "Performing Arts",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "10624€",
+"ds": "2"
+},
+{
+"slug": "pharmaceutical-chemistry",
+"title": "Pharmaceutical Chemistry",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "pharmacy",
+"title": "Pharmacy",
+"degree": "Integrated studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "1 Jul",
+"non": "5600€",
+"ds": "5"
+},
+{
+"slug": "phd-architecture",
+"title": "Architecture",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "19 Mar",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-biology",
+"title": "PhD Biology",
+"degree": "Doctoral studies",
+"inst": "Lithuanian Sports University",
+"deadline": "1 May",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-chemical-engineering",
+"title": "Chemical Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-chemistry",
+"title": "Chemistry",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-civil-engineering",
+"title": "Civil Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-economics-4",
+"title": "Economics",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-education",
+"title": "Education",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "31 Aug",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-electrical-and-electronic-engineering",
+"title": "Electrical and Electronic Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-energetics-and-power-engineering",
+"title": "Energetics and Power Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-environmental-engineering-2",
+"title": "Environmental Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-history-and-theory-of-arts",
+"title": "History and Theory of Arts",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-in-civil-engineering",
+"title": "PhD in Civil Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-in-communication-and-information",
+"title": "PhD in Communication and Information",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-communication-and-information-2",
+"title": "PhD in Communication and Information",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-communication-and-information-3",
+"title": "PhD in Communication and Information",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-communication-and-information-4",
+"title": "PhD in Communication and Information",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-communication-and-information-5",
+"title": "PhD in Communication and Information",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-economics",
+"title": "PhD in Economics",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-economics-2",
+"title": "PhD in Economics",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-economics-3",
+"title": "PhD in Economics",
+"degree": "Doctoral studies",
+"inst": "Mykolas Romeris University",
+"deadline": "30 Aug",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-in-education-science",
+"title": "PhD in Education Science",
+"degree": "Doctoral studies",
+"inst": "Mykolas Romeris University",
+"deadline": "31 Aug",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-in-environmental-engineering-2",
+"title": "PhD in Environmental Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-environmental-engineering-3",
+"title": "PhD in Environmental Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-history-and-theory-of-arts",
+"title": "PhD in History and Theory of Arts",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-law",
+"title": "PhD in Law",
+"degree": "Doctoral studies",
+"inst": "Mykolas Romeris University",
+"deadline": "30 Jun",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-in-management",
+"title": "PhD in Management",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-management-2",
+"title": "PhD in Management",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-management-3",
+"title": "PhD in Management",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-management-4",
+"title": "PhD in Management",
+"degree": "Doctoral studies",
+"inst": "Mykolas Romeris University",
+"deadline": "30 Aug",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-in-mechanical-engineering",
+"title": "PhD in Mechanical Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-mechanical-engineering-2",
+"title": "PhD in Mechanical Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-mechanical-engineering-3",
+"title": "PhD in Mechanical Engineering",
+"degree": "Doctoral studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "1 Jun",
+"non": "12449€",
+"ds": "4"
+},
+{
+"slug": "phd-in-psychology",
+"title": "PhD in Psychology",
+"degree": "Doctoral studies",
+"inst": "Mykolas Romeris University",
+"deadline": "28 Aug",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-informatics-2",
+"title": "Informatics",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-informatics-engineering",
+"title": "Informatics Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-management-5",
+"title": "Management",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-materials-engineering-2",
+"title": "Materials Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-mathematics",
+"title": "Mathematics",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-measurement-engineering",
+"title": "Measurement Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-mechanical-engineering-2",
+"title": "Mechanical Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-physics",
+"title": "Physics",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "18 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-political-sciences",
+"title": "Political Sciences",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Sep",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-social-sciences-education",
+"title": "PhD Social Sciences: Education",
+"degree": "Doctoral studies",
+"inst": "Lithuanian Sports University",
+"deadline": "",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "phd-sociology",
+"title": "Sociology",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "23 Aug",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "phd-studies-at-vmu",
+"title": "PHD studies at VMU",
+"degree": "Doctoral studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 Nov",
+"non": "12680€",
+"ds": "4"
+},
+{
+"slug": "phd-summer-school",
+"title": "PhD Summer School",
+"degree": "Summer schools",
+"inst": "Kaunas University of Technology",
+"deadline": "21 May",
+"non": "450€",
+"ds": "0"
+},
+{
+"slug": "phd-transport-engineering",
+"title": "Transport Engineering",
+"degree": "Doctoral studies",
+"inst": "Kaunas University of Technology",
+"deadline": "21 Jun",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "philosophy",
+"title": "Philosophy",
+"degree": "Doctoral studies",
+"inst": "European Humanities University",
+"deadline": "28 Aug",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "photography-2",
+"title": "Photography",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5700€",
+"ds": "3"
+},
+{
+"slug": "photography-and-media-arts-vilnius",
+"title": "Photography and Media Arts (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "photonics-and-nanotechnology",
+"title": "Photonics and Nanotechnology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "physical-activity-and-sport-pedagogy",
+"title": "PHYSICAL ACTIVITY AND SPORT PEDAGOGY",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "1.5"
+},
+{
+"slug": "physical-geography-and-oceanography",
+"title": "PHYSICAL GEOGRAPHY AND OCEANOGRAPHY",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "physics-phd",
+"title": "Physics (PhD)",
+"degree": "Doctoral studies",
+"inst": "Center for Physical Sciences and Technology (FTMC)",
+"deadline": "18 Jun",
+"non": "€",
+"ds": "4"
+},
+{
+"slug": "physiotherapy",
+"title": "Physiotherapy",
+"degree": "Bachelor's studies (college)",
+"inst": "Panevėžio kolegija / State Higher Education Institution",
+"deadline": "",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "physiotherapy-2",
+"title": "Physiotherapy",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "15 Jul",
+"non": "4108€",
+"ds": "4"
+},
+{
+"slug": "physiotherapy-4",
+"title": "PHYSIOTHERAPY",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "4"
+},
+{
+"slug": "physiotherapy-5",
+"title": "Physiotherapy",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "3600€",
+"ds": "3"
+},
+{
+"slug": "physiotherapy-6",
+"title": "Physiotherapy",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3600€",
+"ds": "3"
+},
+{
+"slug": "political-studies-international-politics-and-development-studies",
+"title": "Political studies: International Politics and Development Studies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "political-studies-world-politics-and-economy",
+"title": "Political Studies: World Politics and Economy",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "politics-of-global-challenges",
+"title": "Politics of Global Challenges",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3250€",
+"ds": "4"
+},
+{
+"slug": "popular-music",
+"title": "Popular Music",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "9500€",
+"ds": "3"
+},
+{
+"slug": "pre-medical-course",
+"title": "ONLINE Pre-Medical Course",
+"degree": "Preparatory courses",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "",
+"non": "2200€",
+"ds": "0"
+},
+{
+"slug": "preparatory-english-language-course-b2-2",
+"title": "Preparatory English Language Course (B2)",
+"degree": "Preparatory courses",
+"inst": "Lithuanian Sports University",
+"deadline": "1 Dec",
+"non": "€",
+"ds": "0"
+},
+{
+"slug": "production-engineering",
+"title": "PRODUCTION ENGINEERING",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "programming-2",
+"title": "Programming",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "programming-and-internet-technologies",
+"title": "Programming and Internet Technologies",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius Business College / Higher Education Institution",
+"deadline": "31 May",
+"non": "4500€",
+"ds": "3"
+},
+{
+"slug": "programming-and-multimedia",
+"title": "Programming and Multimedia",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "4400€",
+"ds": "3"
+},
+{
+"slug": "project-management",
+"title": "Project Management",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "project-management-2",
+"title": "Project management",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "psychology",
+"title": "Psychology",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4200€",
+"ds": "3.5"
+},
+{
+"slug": "psychology-2",
+"title": "Psychology",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "public-governance-and-civil-society",
+"title": "Public Governance and Civil Society",
+"degree": "Bachelor's studies (university)",
+"inst": "Kaunas University of Technology",
+"deadline": "1 Jun",
+"non": "3176€",
+"ds": "4"
+},
+{
+"slug": "public-health",
+"title": "Public Health",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4201€",
+"ds": "3"
+},
+{
+"slug": "public-health-education",
+"title": "Public Health Education",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "public-management",
+"title": "Public Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5500€",
+"ds": "1.5"
+},
+{
+"slug": "public-policy",
+"title": "Public Policy",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3500€",
+"ds": "1.5"
+},
+{
+"slug": "public-relations-management",
+"title": "Public Relations Management",
+"degree": "Master‘s studies",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "quantitative-economics",
+"title": "Quantitative Economics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "3"
+},
+{
+"slug": "real-estate-measurement-and-valuation-technologies",
+"title": "REAL ESTATE MEASUREMENT AND VALUATION TECHNOLOGIES",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "recreation-and-tourism",
+"title": "RECREATION AND TOURISM",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3"
+},
+{
+"slug": "regional-governance",
+"title": "REGIONAL GOVERNANCE",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "restoration-of-art-and-interior-heritage-vilnius",
+"title": "Restoration of Art and Interior Heritage (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "road-engineering",
+"title": "ROAD ENGINEERING",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "robotic-systems-programming",
+"title": "Robotic Systems Programming",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "rural-development-administration",
+"title": "Rural Development Administration",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "russian-studies-%d1%80%d1%83%d1%81%d0%b8%d1%81%d1%82%d0%b8%d0%ba%d0%b0",
+"title": "Russian Studies Русистика",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5965€",
+"ds": "2"
+},
+{
+"slug": "sales-and-logistics-management",
+"title": "Sales and Logistics Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuania Business College",
+"deadline": "1 Jan",
+"non": "3500€",
+"ds": "3"
+},
+{
+"slug": "sales-and-marketing",
+"title": "Sales and Marketing",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "scandinavian-studies-danish-norwegian-swedish-finnish",
+"title": "Scandinavian Studies (Danish/Norwegian/Swedish/Finnish)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4587€",
+"ds": "4"
+},
+{
+"slug": "scenography-vilnius",
+"title": "Scenography (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "sculpture-telsiai",
+"title": "Sculpture (Telšiai)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "sculpture-vilnius",
+"title": "Sculpture (Vilnius)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "sculpture-vilnius-2",
+"title": "Sculpture (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "shipping-and-port-engineering",
+"title": "SHIPPING AND PORT ENGINEERING",
+"degree": "Master‘s studies",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "site-specific-art-fresco-mosaic-vilnius",
+"title": "Site-specific Art/Fresco-mosaic (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "smart-management",
+"title": "Smart Management",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuania Business College",
+"deadline": "1 Jan",
+"non": "3500€",
+"ds": "3"
+},
+{
+"slug": "social-anthropology",
+"title": "Social Anthropology",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "social-work",
+"title": "Social Work",
+"degree": "Bachelor's studies (college)",
+"inst": "St. Ignatius of Loyola College",
+"deadline": "31 Aug",
+"non": "3998€",
+"ds": "3"
+},
+{
+"slug": "social-work-2",
+"title": "Social Work",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5500€",
+"ds": "1.5"
+},
+{
+"slug": "social-work-4",
+"title": "Social Work",
+"degree": "Bachelor's studies (college)",
+"inst": "Utenos kolegija / Higher Education Institution",
+"deadline": "30 Oct",
+"non": "2069€",
+"ds": "3"
+},
+{
+"slug": "social-work-and-crisis-intervention",
+"title": "Social Work and Crisis Intervention",
+"degree": "Bachelor's studies (university)",
+"inst": "Klaipeda University",
+"deadline": "1 Jun",
+"non": "3250€",
+"ds": "3.5"
+},
+{
+"slug": "social-work-and-human-rights",
+"title": "Social Work and Human Rights",
+"degree": "Bachelor's studies (university)",
+"inst": "Mykolas Romeris University",
+"deadline": "23 Jul",
+"non": "3250€",
+"ds": "3.5"
+},
+{
+"slug": "social-work-management-2025-intake",
+"title": "Social Work Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Kolpingo kolegija / Kolping Higher Education Institution",
+"deadline": "30 Apr",
+"non": "3000€",
+"ds": "3"
+},
+{
+"slug": "social-work-specialisation-social-work-in-the-context-of-global-crises",
+"title": "Social Work: specialisation Social Work in the Context of Global Crises",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "5000€",
+"ds": "2"
+},
+{
+"slug": "sociolinguistics-and-multilingualism",
+"title": "Sociolinguistics and Multilingualism",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "2500€",
+"ds": "2"
+},
+{
+"slug": "sociology-2",
+"title": "Sociology",
+"degree": "Doctoral studies",
+"inst": "Lithuanian Centre For Social Sciences",
+"deadline": "7 Aug",
+"non": "0€",
+"ds": "4"
+},
+{
+"slug": "sociology-and-anthropology-specialization-society-culture-and-communication",
+"title": "Sociology and Anthropology: specialization Society, Culture and Communication",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "software-engineering",
+"title": "Software Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "software-engineering-2",
+"title": "Software Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4800€",
+"ds": "3.5"
+},
+{
+"slug": "software-engineering-3",
+"title": "Software Engineering",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "3800€",
+"ds": "3.5"
+},
+{
+"slug": "software-systems",
+"title": "Software systems",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "3800€",
+"ds": "3.5"
+},
+{
+"slug": "software-systems-development",
+"title": "Software Systems Development",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "software-testing",
+"title": "Software Testing",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "spatial-design-vilnius",
+"title": "Spatial Design (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "sport-studies-in-kaunas",
+"title": "Sport Studies (in Kaunas)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "4"
+},
+{
+"slug": "sports-business-mba",
+"title": "Sports Business MBA",
+"degree": "MBA",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "8000€",
+"ds": "1.5"
+},
+{
+"slug": "strategic-economics",
+"title": "Strategic Economics",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5460€",
+"ds": "1.5"
+},
+{
+"slug": "strategic-management-of-information-systems",
+"title": "Strategic Management of Information Systems",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5460€",
+"ds": "1.5"
+},
+{
+"slug": "structural-engineering",
+"title": "Structural Engineering",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "6450€",
+"ds": "2"
+},
+{
+"slug": "sustainability-and-future-societies",
+"title": "Sustainability and Future Societies",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "3250€",
+"ds": "4"
+},
+{
+"slug": "sustainability-management",
+"title": "Sustainability Management",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "2"
+},
+{
+"slug": "sustainable-bio-business-management-2",
+"title": "Sustainable bio-business management",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "3400€",
+"ds": "4"
+},
+{
+"slug": "sustainable-construction",
+"title": "SUSTAINABLE CONSTRUCTION",
+"degree": "Bachelor's studies (college)",
+"inst": "Lietuvos inžinerijos kolegija / Higher Education Institution",
+"deadline": "30 Apr",
+"non": "4000€",
+"ds": "3"
+},
+{
+"slug": "sustainable-corporate-finance-and-investments",
+"title": "Sustainable Corporate Finance and Investments",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "€",
+"ds": "1.5"
+},
+{
+"slug": "sustainable-energy",
+"title": "Sustainable Energy",
+"degree": "Master‘s studies",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "6000€",
+"ds": "2"
+},
+{
+"slug": "sustainable-engineering-2",
+"title": "Sustainable Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "sustainable-engineering-water-engineering",
+"title": "Sustainable Engineering: Water Engineering",
+"degree": "Bachelor's studies (university)",
+"inst": "Vytautas Magnus University",
+"deadline": "1 May",
+"non": "4400€",
+"ds": "4"
+},
+{
+"slug": "sustainable-financial-economics",
+"title": "Sustainable Financial Economics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5500€",
+"ds": "1.5"
+},
+{
+"slug": "systems-biology",
+"title": "Systems Biology",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "5641€",
+"ds": "2"
+},
+{
+"slug": "textile-and-art-design-vilnius",
+"title": "Textile and Art Design (Vilnius)",
+"degree": "Bachelor's studies (university)",
+"inst": "Vilnius Academy of Arts",
+"deadline": "10 Jun",
+"non": "5676€",
+"ds": "4"
+},
+{
+"slug": "textile-and-art-design-vilnius-2",
+"title": "Textile and Art Design (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "theatre-art-and-acting",
+"title": "Theatre Art and Acting",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3600€",
+"ds": "4"
+},
+{
+"slug": "theology",
+"title": "Theology",
+"degree": "Bachelor's studies (university)",
+"inst": "LCC International University",
+"deadline": "15 Mar",
+"non": "4290€",
+"ds": "4"
+},
+{
+"slug": "theoretical-physics-and-astrophysics",
+"title": "Theoretical Physics and Astrophysics",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "6500€",
+"ds": "2"
+},
+{
+"slug": "tourism-and-entertainment-business-industry",
+"title": "Tourism and Entertainment Business Industry",
+"degree": "Bachelor's studies (university)",
+"inst": "Lithuania Business College",
+"deadline": "1 Jan",
+"non": "3500€",
+"ds": "3"
+},
+{
+"slug": "tourism-and-hotel-management",
+"title": "Tourism and Hotel Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Kauno kolegija Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "tourism-and-recreation",
+"title": "Tourism and Recreation",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "3800€",
+"ds": "3"
+},
+{
+"slug": "tourism-business",
+"title": "Tourism Business",
+"degree": "Bachelor's studies (college)",
+"inst": "Klaipėdos valstybinė kolegija / Higher Education Institution",
+"deadline": "1 May",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "tourism-management",
+"title": "Tourism Management",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "30 Jun",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "transnational-law-in-action",
+"title": "Transnational Law in Action",
+"degree": "Master‘s studies",
+"inst": "Vilnius University",
+"deadline": "1 Jul",
+"non": "4690€",
+"ds": "1.5"
+},
+{
+"slug": "transport-logistics",
+"title": "Transport Logistics",
+"degree": "Master‘s studies",
+"inst": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+"deadline": "15 Jun",
+"non": "5450€",
+"ds": "1.5"
+},
+{
+"slug": "transport-logistics-2",
+"title": "Transport Logistics",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilniaus kolegija / Higher Education Institution",
+"deadline": "1 Jan",
+"non": "2900€",
+"ds": "3"
+},
+{
+"slug": "transport-logistics-only-in-the-lithuanian-language",
+"title": "Transport Logistics (Only in the Lithuanian language)",
+"degree": "Bachelor's studies (college)",
+"inst": "Kolpingo kolegija / Kolping Higher Education Institution",
+"deadline": "30 Apr",
+"non": "3000€",
+"ds": "3"
+},
+{
+"slug": "user-interface-development",
+"title": "User Interface Development",
+"degree": "Bachelor's studies (college)",
+"inst": "Vilnius College of Design",
+"deadline": "",
+"non": "5500€",
+"ds": "3"
+},
+{
+"slug": "veterinary-medicine",
+"title": "Veterinary Medicine",
+"degree": "Integrated studies",
+"inst": "Lithuanian University of Health Sciences",
+"deadline": "1 Jul",
+"non": "9000€",
+"ds": "6"
+},
+{
+"slug": "video-production-and-media",
+"title": "Video Production and Media",
+"degree": "Bachelor's studies (college)",
+"inst": "SMK College of Applied Sciences",
+"deadline": "10 Aug",
+"non": "4500€",
+"ds": "3"
+},
+{
+"slug": "visual-communication-design-vilnius",
+"title": "Visual Communication Design (Vilnius)",
+"degree": "Master‘s studies",
+"inst": "Vilnius Academy of Arts",
+"deadline": "29 Jun",
+"non": "7116€",
+"ds": "2"
+},
+{
+"slug": "visual-design",
+"title": "Visual Design",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3200€",
+"ds": "4"
+},
+{
+"slug": "visual-plastic-art",
+"title": "Visual Plastic Art",
+"degree": "Master‘s studies",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3700€",
+"ds": "2"
+},
+{
+"slug": "world-politics-and-economics",
+"title": "World Politics and Economics",
+"degree": "Bachelor's studies (university)",
+"inst": "European Humanities University",
+"deadline": "10 Jul",
+"non": "3100€",
+"ds": "4"
+}
+]
