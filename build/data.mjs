@@ -10,7 +10,7 @@ export const site = {
   whatsapp: '8801577744190',
   facebook: 'https://www.facebook.com/eximobd',
   reviewed: 'November 2026', // shown in every page header; update when content is reviewed
-  ga4: '', // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXX'
+  ga4: 'G-1H3JGBP32L', // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXX'
   gscVerification: '', // Google Search Console HTML-tag verification code
   email: 'info@eximobd.com',
   // Partner (B2B) addresses shown on the contact pages: [address, English label, Bangla label, schema contactType]

@@ -32,7 +32,7 @@ def at(C):
         if not m: continue
         t, n, lv, city = (clean(m[i]) for i in range(1, 5)); l = 'B' if 'Bachelor' in lv else 'P' if re.search('Doctor|PhD', lv) else 'M' if re.search('Master|Diplom', lv) else None
         if not l or re.search('MBA|continuing', lv): continue
-        n = EN.get(n, n); pub = not FH.search(n)
+        n = EN.get(n, n) or 'Institution named on the official page'; pub = not (FH.search(n) or n.startswith('Institution named'))  # a few courses come without a name: no fee claimed then
         if n not in c.ix: c.uni(n, n, city, '', '', CHECK, ASK('Ask the university about tuition refunds and merit awards. Austria’s Ernst Mach grants are for study visits, not for a full degree.'))
         c.add(n, l, t, 1450 if pub else None, 'https://www.studienwahl.at' + m[5], ft='€726.72 a semester at public universities, plus €26.20 student union fee' if pub else 'Set by the university. Ask for the non-EU fee.')
     return c.done()

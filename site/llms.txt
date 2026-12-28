@@ -18,6 +18,47 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Lithuania programme finder in Bangla](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [All destinations compared](https://www.eximobd.com/destinations.html)
 
+## Programmes, fees, deadlines and scholarships by country
+- [Study in Denmark from Bangladesh](https://www.eximobd.com/study/denmark.html): 330 programmes
+- [Study in Estonia from Bangladesh](https://www.eximobd.com/study/estonia.html): 100 programmes
+- [Study in Germany from Bangladesh](https://www.eximobd.com/study/germany.html): 286 programmes
+- [Study in Ireland from Bangladesh](https://www.eximobd.com/study/ireland.html): 1514 programmes
+- [Study in Italy from Bangladesh](https://www.eximobd.com/study/italy.html): 1274 programmes
+- [Study in Lithuania from Bangladesh](https://www.eximobd.com/lithuania-programmes.html): 546 programmes
+- [Study in Romania from Bangladesh](https://www.eximobd.com/study/romania.html): 548 programmes
+- [Study in Sweden from Bangladesh](https://www.eximobd.com/study/sweden.html): 1026 programmes
+- [Study in China from Bangladesh](https://www.eximobd.com/study/china.html): 258 programmes
+- [Study in Japan from Bangladesh](https://www.eximobd.com/study/japan.html): 1291 programmes
+- [Study in Malaysia from Bangladesh](https://www.eximobd.com/study/malaysia.html): 291 programmes
+- [Study in Slovakia from Bangladesh](https://www.eximobd.com/study/slovakia.html): 171 programmes
+- [Study in South Korea from Bangladesh](https://www.eximobd.com/study/south-korea.html): 178 programmes
+- [Study in the UK from Bangladesh](https://www.eximobd.com/study/uk.html): 1698 programmes
+- [Study in the USA from Bangladesh](https://www.eximobd.com/study/usa.html): 5262 programmes
+- [Study in Austria from Bangladesh](https://www.eximobd.com/study/austria.html): 587 programmes
+- [Study in Australia from Bangladesh](https://www.eximobd.com/study/australia.html): 1608 programmes
+- [Study in Belgium from Bangladesh](https://www.eximobd.com/study/belgium.html): 48 programmes
+- [Study in Bulgaria from Bangladesh](https://www.eximobd.com/study/bulgaria.html): 3 programmes
+- [Study in Canada from Bangladesh](https://www.eximobd.com/study/canada.html): 1247 programmes
+- [Study in Croatia from Bangladesh](https://www.eximobd.com/study/croatia.html): 118 programmes
+- [Study in Czechia from Bangladesh](https://www.eximobd.com/study/czechia.html): 1233 programmes
+- [Study in Finland from Bangladesh](https://www.eximobd.com/study/finland.html): 801 programmes
+- [Study in France from Bangladesh](https://www.eximobd.com/study/france.html): 902 programmes
+- [Study in Greece from Bangladesh](https://www.eximobd.com/study/greece.html): 10 programmes
+- [Study in Hungary from Bangladesh](https://www.eximobd.com/study/hungary.html): 714 programmes
+- [Study in Iceland from Bangladesh](https://www.eximobd.com/study/iceland.html): 75 programmes
+- [Study in Latvia from Bangladesh](https://www.eximobd.com/study/latvia.html): 232 programmes
+- [Study in Liechtenstein from Bangladesh](https://www.eximobd.com/study/liechtenstein.html): 9 programmes
+- [Study in Luxembourg from Bangladesh](https://www.eximobd.com/study/luxembourg.html): 57 programmes
+- [Study in Malta from Bangladesh](https://www.eximobd.com/study/malta.html): 9 programmes
+- [Study in the Netherlands from Bangladesh](https://www.eximobd.com/study/netherlands.html): 1596 programmes
+- [Study in New Zealand from Bangladesh](https://www.eximobd.com/study/new-zealand.html): 322 programmes
+- [Study in Norway from Bangladesh](https://www.eximobd.com/study/norway.html): 339 programmes
+- [Study in Poland from Bangladesh](https://www.eximobd.com/study/poland.html): 78 programmes
+- [Study in Portugal from Bangladesh](https://www.eximobd.com/study/portugal.html): 24 programmes
+- [Study in Slovenia from Bangladesh](https://www.eximobd.com/study/slovenia.html): 123 programmes
+- [Study in Spain from Bangladesh](https://www.eximobd.com/study/spain.html): 50 programmes
+- [Study in Switzerland from Bangladesh](https://www.eximobd.com/study/switzerland.html): 753 programmes
+
 ## Visa types
 - [Student visas from Bangladesh](https://www.eximobd.com/visas/study.html): Admissions, scholarships and the student visa that follows.
 - [Work visas from Bangladesh](https://www.eximobd.com/visas/work.html): Skilled-worker routes, employer sponsorship and points-based migration.
@@ -113,6 +154,45 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/quiz.html](https://www.eximobd.com/bn/quiz.html)
 - [bn/programmes.html](https://www.eximobd.com/bn/programmes.html)
 - [bn/lithuania-programmes.html](https://www.eximobd.com/bn/lithuania-programmes.html)
+- [bn/privacy.html](https://www.eximobd.com/bn/privacy.html)
+- [bn/study/denmark.html](https://www.eximobd.com/bn/study/denmark.html)
+- [bn/study/estonia.html](https://www.eximobd.com/bn/study/estonia.html)
+- [bn/study/germany.html](https://www.eximobd.com/bn/study/germany.html)
+- [bn/study/ireland.html](https://www.eximobd.com/bn/study/ireland.html)
+- [bn/study/italy.html](https://www.eximobd.com/bn/study/italy.html)
+- [bn/study/romania.html](https://www.eximobd.com/bn/study/romania.html)
+- [bn/study/sweden.html](https://www.eximobd.com/bn/study/sweden.html)
+- [bn/study/china.html](https://www.eximobd.com/bn/study/china.html)
+- [bn/study/japan.html](https://www.eximobd.com/bn/study/japan.html)
+- [bn/study/malaysia.html](https://www.eximobd.com/bn/study/malaysia.html)
+- [bn/study/slovakia.html](https://www.eximobd.com/bn/study/slovakia.html)
+- [bn/study/south-korea.html](https://www.eximobd.com/bn/study/south-korea.html)
+- [bn/study/uk.html](https://www.eximobd.com/bn/study/uk.html)
+- [bn/study/usa.html](https://www.eximobd.com/bn/study/usa.html)
+- [bn/study/austria.html](https://www.eximobd.com/bn/study/austria.html)
+- [bn/study/australia.html](https://www.eximobd.com/bn/study/australia.html)
+- [bn/study/belgium.html](https://www.eximobd.com/bn/study/belgium.html)
+- [bn/study/bulgaria.html](https://www.eximobd.com/bn/study/bulgaria.html)
+- [bn/study/canada.html](https://www.eximobd.com/bn/study/canada.html)
+- [bn/study/croatia.html](https://www.eximobd.com/bn/study/croatia.html)
+- [bn/study/czechia.html](https://www.eximobd.com/bn/study/czechia.html)
+- [bn/study/finland.html](https://www.eximobd.com/bn/study/finland.html)
+- [bn/study/france.html](https://www.eximobd.com/bn/study/france.html)
+- [bn/study/greece.html](https://www.eximobd.com/bn/study/greece.html)
+- [bn/study/hungary.html](https://www.eximobd.com/bn/study/hungary.html)
+- [bn/study/iceland.html](https://www.eximobd.com/bn/study/iceland.html)
+- [bn/study/latvia.html](https://www.eximobd.com/bn/study/latvia.html)
+- [bn/study/liechtenstein.html](https://www.eximobd.com/bn/study/liechtenstein.html)
+- [bn/study/luxembourg.html](https://www.eximobd.com/bn/study/luxembourg.html)
+- [bn/study/malta.html](https://www.eximobd.com/bn/study/malta.html)
+- [bn/study/netherlands.html](https://www.eximobd.com/bn/study/netherlands.html)
+- [bn/study/new-zealand.html](https://www.eximobd.com/bn/study/new-zealand.html)
+- [bn/study/norway.html](https://www.eximobd.com/bn/study/norway.html)
+- [bn/study/poland.html](https://www.eximobd.com/bn/study/poland.html)
+- [bn/study/portugal.html](https://www.eximobd.com/bn/study/portugal.html)
+- [bn/study/slovenia.html](https://www.eximobd.com/bn/study/slovenia.html)
+- [bn/study/spain.html](https://www.eximobd.com/bn/study/spain.html)
+- [bn/study/switzerland.html](https://www.eximobd.com/bn/study/switzerland.html)
 - [bn/guides/check-european-work-permit.html](https://www.eximobd.com/bn/guides/check-european-work-permit.html)
 - [bn/guides/bmet-clearance-europe.html](https://www.eximobd.com/bn/guides/bmet-clearance-europe.html)
 - [bn/guides/india-double-entry-visa-new-delhi.html](https://www.eximobd.com/bn/guides/india-double-entry-visa-new-delhi.html)

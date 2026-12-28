@@ -48,6 +48,11 @@
 - Run on its own, `dates.py` writes `dates-report.md`: deadlines that passed, deadlines within 30 days, and dates that are new on official scholarship pages (it remembers them in `dates-seen.json`). Hand-written dates are changed by a person or the Monday task after reading the page, never by the script.
 - The page itself marks a passed deadline as closed, so an old date is never shown as open.
 
+## One page per country (study/<slug>.html, bn/study/<slug>.html)
+- Built by `studyPage` in `build/build.mjs` from the same lists, so the weekly run updates them too. Lithuania keeps its own page.
+- Long lists are cut to about 600 names a page (`STUDY_MAX`); the search has them all. The lower-fee table leaves out figures under 30% of the country's middle fee, because those are often errors or part fees at the source.
+- A new country in `hubCountries` gets its pages, links and sitemap entry by itself.
+
 ## Add a country
 1. Add a function to `make.py` and to `update.py`, and the two-letter code to both lists of countries.
 2. Add the country to `hubCountries` and its awards to `hubAwards` in `build/programme-hub.mjs`.

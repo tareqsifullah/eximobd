@@ -253,6 +253,11 @@
     }
   }
 
+  // Country pages: a date that has passed since the last weekly build is taken off or greyed out.
+  $$('.tbl [data-until], .pf-aw [data-until]').forEach(function (el) {
+    if (Date.now() > Date.parse(el.getAttribute('data-until') + 'T23:59:59+06:00')) { if (el.tagName === 'TR') el.hidden = true; else el.classList.add('is-past'); }
+  });
+
   // Conversion tracking: events go to GA4 / Google Ads when gtag is configured, and to dataLayer for GTM.
   function track(name, params) {
     params = params || {};
@@ -294,7 +299,8 @@
       var w = window.open(wa, '_blank', 'noopener');
       if (!w) location.href = wa;
       var done = form.parentNode.querySelector('.form-done');
-      $('a', done).href = wa;
+      // The address stays bare: Analytics records link addresses, and this message holds a name and phone number.
+      $('a', done).onclick = function (ev) { ev.preventDefault(); if (!window.open(wa, '_blank', 'noopener')) location.href = wa; };
       form.hidden = true; done.classList.add('is-shown');
     });
   });

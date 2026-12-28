@@ -76,6 +76,12 @@ def us(C):
     return c.done()
 
 PREF = 'Hokkaido Aomori Iwate Miyagi Akita Yamagata Fukushima Ibaraki Tochigi Gunma Saitama Chiba Tokyo Kanagawa Niigata Toyama Ishikawa Fukui Yamanashi Nagano Gifu Shizuoka Aichi Mie Shiga Kyoto Osaka Hyogo Nara Wakayama Tottori Shimane Okayama Hiroshima Yamaguchi Tokushima Kagawa Ehime Kochi Fukuoka Saga Nagasaki Kumamoto Oita Miyazaki Kagoshima Okinawa'.split()
+def sjis(t):
+    """The government file has Japanese punctuation that was damaged when it was exported. Put the plain signs back."""
+    for x, y in (('f', '’'), ('g', '“'), ('h', '”'), ('i', ' ('), ('j', ')'), ('E', ' · '), ('y', ' ['), ('z', ']')): t = t.replace('\ufffd' + x, y)
+    t = re.sub(r'\s*\([^()]*\ufffd[^()]*\)', '', t).replace('\ufffd', '').replace('&#039;', '’').replace(' ? ', ' and ')
+    return re.sub(r'\s+', ' ', t).strip()
+
 def jp(C):
     c = C('jp'); D = json.loads(cache('jl_pages.json')); L = json.loads(cache('jl_list.json'))
     MEXT = {k: ['yes', 'Japanese Government (MEXT) Scholarship: tuition, a monthly stipend and flights. Bangladeshi students apply through the Embassy or the university.', '2028 call expected in spring 2027'] for k in 'BMP'}
@@ -84,6 +90,7 @@ def jp(C):
         if not k or k not in c.ix: c.uni(k, k, '', dl={x: 'Check the course page' for x in 'BMP'}, z=MEXT)
         t = next((x.strip() for x in (r['Major /Speciality  Division'], r['Faculty']) if x and x.strip()), ''); fac = r['Faculty'].strip()
         if fac and fac != t and len(t) < 60: t = f'{t} ({fac})'
+        t = sjis(t)
         nat = r['Type'] == 'National'; m = ' and '.join(dict.fromkeys(x for x in (r['Begins in(1)'], r['Begins in(2)']) if x))
         for l in ('MP' if 'and Doctoral' in d else 'B' if 'Bachelor' in d else 'M' if 'Master' in d else 'P' if 'Doctor' in d else ''):
             c.add(k, l, t, eur(535800, 'JPY') if nat else None, r['Web site(faculty/department)'].strip() or 'https://www.studyinjapan.go.jp/en/search-for-schools/school_search.php', ft='¥535,800 a year is the standard fee at national universities, plus ¥282,000 once on entry. A few charge more.' if nat else f"{r['Type']} university. Ask for the fee.", st=m.replace(' and ', ' or '), n=('Some teaching in Japanese.' if 'Supp' in r['Medium of Instruction'] else 'Taught fully in English.'))

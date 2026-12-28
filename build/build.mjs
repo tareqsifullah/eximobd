@@ -108,10 +108,11 @@ const crumbNames = {
   'lithuania-programmes.html': 'Lithuania programme finder', 'programmes.html': 'Find a programme', 'europe.html': 'Europe', 'guides.html': 'Guides', 'quiz.html': 'Quiz',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
   'digital-nomad.html': 'Digital nomad visas', 'residency-citizenship.html': 'Residency & second citizenship', 'languages.html': 'Language courses',
-  'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact',
+  'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact', 'privacy.html': 'Privacy',
 };
 const BN_PAIRS = Object.fromEntries([
-  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'], ['quiz.html', 'bn/quiz.html'], ['programmes.html', 'bn/programmes.html'], ['lithuania-programmes.html', 'bn/lithuania-programmes.html'],
+  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'], ['quiz.html', 'bn/quiz.html'], ['programmes.html', 'bn/programmes.html'], ['lithuania-programmes.html', 'bn/lithuania-programmes.html'], ['privacy.html', 'bn/privacy.html'],
+  ...hubCountries.filter((c) => c[0] !== 'lt').map((c) => [`study/${c[1]}.html`, `bn/study/${c[1]}.html`]),
   ...articles.map((a) => [`guides/${a.slug}.html`, `bn/guides/${a.slug}.html`]),
   ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
 ]);
@@ -125,9 +126,14 @@ function breadcrumbSchema(path) {
     const items = [[b ? BN.ui.home : 'Home', b ? 'bn/index.html' : 'index.html'], [b ? 'জরুরি গাইড' : 'Guides', b ? 'bn/guides.html' : 'guides.html'], [art[b ? 'bn' : 'en'].short, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, q], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(q) })) };
   }
+  const sc = path.match(/^(bn\/)?study\/(.+)\.html$/);
+  if (sc) {
+    const c = hubCountries.find((x) => x[1] === sc[2]), b = !!sc[1];
+    return { '@type': 'BreadcrumbList', itemListElement: [[b ? BN.ui.home : 'Home', b ? 'bn/index.html' : 'index.html'], [b ? hubBn : 'Find a programme', `${b ? 'bn/' : ''}programmes.html`], [b ? c[3] : c[2], path]].map(([n, q], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(q) })) };
+  }
   if (path.startsWith('bn/')) {
     const slug = path.match(/^bn\/countries\/(.+)\.html$/)?.[1];
-    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : path === 'bn/quiz.html' ? quizText.bn.crumb : path === 'bn/lithuania-programmes.html' ? LTB.crumb : path === 'bn/programmes.html' ? hubBn : BN.ui.contact;
+    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : path === 'bn/quiz.html' ? quizText.bn.crumb : path === 'bn/lithuania-programmes.html' ? LTB.crumb : path === 'bn/programmes.html' ? hubBn : path === 'bn/privacy.html' ? 'প্রাইভেসি' : BN.ui.contact;
     const items = [[BN.ui.home, 'bn/index.html'], [name, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(p) })) };
   }
@@ -196,11 +202,14 @@ const bnChrome = {
     </div>
     <div class="footer-base">
       <span>© ${year} ${site.legal}</span>
-      <p>${BN.ui.footerDisclaimer}</p>
+      <p>${BN.ui.footerDisclaimer} <a href="${root}bn/privacy.html">প্রাইভেসি</a></p>
     </div>
   </div>
 </footer>`,
 };
+
+// Analytics: only on the live address, loaded after the page itself. Advertising storage is off everywhere, cookies are off in the EEA, UK and Switzerland.
+const analytics = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(/(^|\\.)eximobd\\.com$/.test(location.hostname)){gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('consent','default',{analytics_storage:'denied',region:${JSON.stringify('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH'.split(' ')).replace(/"/g, "'")}});gtag('js',new Date());gtag('config','${site.ga4}');addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${site.ga4}';document.head.appendChild(s)})}</script>`;
 
 function layout({ title, description, root, active = '', body, path, schema = [], lang = 'en' }) {
   const bn = lang === 'bn';
@@ -240,7 +249,7 @@ ${bn ? `<link rel="preload" href="${root}assets/fonts/noto-serif-bengali.woff2" 
 <style>${css}</style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
-${site.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.ga4}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga4}');</script>\n` : ''}</head>
+${site.ga4 ? `${analytics}\n` : ''}</head>
 <body>
 ${ICONS}
 <a class="sr-only" href="#main">${bn ? 'মূল লেখায় যান' : 'Skip to content'}</a>
@@ -302,7 +311,7 @@ ${bn ? bnChrome.footer({ root }) : `<footer class="footer">
     </div>
     <div class="footer-base">
       <span>© ${year} ${site.legal}</span>
-      <p>Visa, residence and citizenship decisions are made only by the relevant government. Requirements change often; information here is general guidance and is confirmed during consultation. Overseas employment is processed through BMET-licensed recruiting agencies.</p>
+      <p>Visa, residence and citizenship decisions are made only by the relevant government. Requirements change often; information here is general guidance and is confirmed during consultation. Overseas employment is processed through BMET-licensed recruiting agencies. <a href="${root}privacy.html">Privacy</a></p>
     </div>
   </div>
 </footer>`}
@@ -1036,12 +1045,96 @@ const hubLtAwards = (bn) => (bn ? LTB.awards : ltAwards).map(([b, h, p, d, u]) =
 const hubSchs = (bn) => [...hubAwards.map((a) => (bn ? [a[0], a[1], a[8], a[3], a[9], a[10], a[6], a[7]] : a.slice(0, 8))), ...hubLtAwards(bn)].sort((x, y) => (x[6] || '9999').localeCompare(y[6] || '9999'));
 const hubPromo = (root, slug = '', q = '', title, text) => {
   const c = hubCountries.find((x) => x[1] === slug), n = c ? hubData[c[0]].rows.length : hubRound, qs = [c ? `country=${slug}` : '', q].filter(Boolean).join('&');
-  return `<a class="qz-promo" href="${root}programmes.html${qs ? `?${qs}` : ''}"><span class="qz-promo-n" aria-hidden="true">${c ? c[0].toUpperCase() : ic('study')}</span><span><strong>${title || (c ? `${n.toLocaleString('en-US')} programmes in ${c[2]}, searchable` : `Search ${n.toLocaleString('en-US')}+ programmes in ${hubCountries.length} countries`)}</strong><span>${text || 'Compare tuition, deadlines and scholarships for Bangladeshi students.'}</span></span><span class="btn">Find a programme ${A}</span></a>`;
+  return `<a class="qz-promo" href="${root}${c && !q ? studyHref(c, false) : `programmes.html${qs ? `?${qs}` : ''}`}"><span class="qz-promo-n" aria-hidden="true">${c ? c[0].toUpperCase() : ic('study')}</span><span><strong>${title || (c ? `${n.toLocaleString('en-US')} programmes in ${c[2]}, with fees and deadlines` : `Search ${n.toLocaleString('en-US')}+ programmes in ${hubCountries.length} countries`)}</strong><span>${text || 'Compare tuition, deadlines and scholarships for Bangladeshi students.'}</span></span><span class="btn">Find a programme ${A}</span></a>`;
 };
 const bnHubPromo = (root, slug = '') => {
   const c = hubCountries.find((x) => x[1] === slug), n = bnDigits((c ? hubData[c[0]].rows.length : hubRound).toLocaleString('en-US'));
-  return `<a class="qz-promo" href="${root}bn/programmes.html${c ? `?country=${slug}` : ''}"><span class="qz-promo-n" aria-hidden="true">${c ? c[0].toUpperCase() : ic('study')}</span><span><strong>${c ? `${c[3]}: ${n}টি প্রোগ্রাম খুঁজুন` : `${bnDigits(hubCountries.length)} দেশের ${n}+ প্রোগ্রাম খুঁজুন`}</strong><span>টিউশন, শেষ তারিখ ও স্কলারশিপ এক জায়গায়।</span></span><span class="btn">প্রোগ্রাম খুঁজুন ${A}</span></a>`;
+  return `<a class="qz-promo" href="${root}${c ? studyHref(c, true) : 'bn/programmes.html'}"><span class="qz-promo-n" aria-hidden="true">${c ? c[0].toUpperCase() : ic('study')}</span><span><strong>${c ? `${c[3]}: ${n}টি প্রোগ্রাম খুঁজুন` : `${bnDigits(hubCountries.length)} দেশের ${n}+ প্রোগ্রাম খুঁজুন`}</strong><span>টিউশন, শেষ তারিখ ও স্কলারশিপ এক জায়গায়।</span></span><span class="btn">প্রোগ্রাম খুঁজুন ${A}</span></a>`;
 };
+// ---------- one page per country: programmes, fees, deadlines, start dates, scholarships ----------
+const studyHref = (c, bn) => `${bn ? 'bn/' : ''}${c[0] === 'lt' ? 'lithuania-programmes' : `study/${c[1]}`}.html`;
+const inName = (c) => ({ uk: 'the UK', us: 'the USA', nl: 'the Netherlands' }[c[0]] || c[2]);
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const dayOf = (s) => { const m = /^(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(s || ''), i = m ? MONTHS.findIndex((x) => x.startsWith(m[2].slice(0, 3))) : -1; return i < 0 ? '' : `${m[3]}-${String(i + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
+const STUDY_MAX = 600; // programme names written out per page; the rest are one tap away in the search
+function studyPage(c, bn) {
+  const [cc, slug] = c, root = bn ? '../../' : '../', path = studyHref(c, bn), d = hubData[cc], name = bn ? c[3] : inName(c), L = (en, b) => (bn ? b : en), N = (n) => (bn ? bnDigits(n.toLocaleString('en-US')) : n.toLocaleString('en-US')), T = (s) => esc(bn ? hubTr(s) : s || '');
+  const LV = { B: 'Bachelor’s', M: 'Master’s', P: 'PhD', L: L('Japanese language', 'Japanese ভাষা') }, LS = Object.keys(LV).filter((l) => d.rows.some((p) => p.l === l));
+  const total = d.rows.length, rows = d.rows.map((p) => { const u = d.unis[p.u]; return { ...p, un: u, dd: p.dl || (u.dl && u.dl[p.l]) || '' }; }).map((p) => ({ ...p, day: dayOf(p.dd) }));
+  const unis = d.unis.map((u, i) => ({ ...u, rows: rows.filter((p) => p.u === i) })).filter((u) => u.rows.length).sort((a, b) => a.n.localeCompare(b.n, 'en'));
+  const search = (q = '') => `${root}${bn ? 'bn/' : ''}programmes.html?country=${slug}${q}`;
+  const fee = (p) => (p.f ? `€${N(p.f)}` : p.f === 0 && p.ft ? L('No tuition', 'টিউশন নেই') : '');
+  // next closing dates
+  const days = {}; rows.filter((p) => p.day && p.day >= BUILD_DATE).forEach((p) => { (days[p.day] ||= []).push(p); });
+  const next = Object.keys(days).sort((a, b) => days[b].length - days[a].length).slice(0, 8).sort(); // the dates that matter to most programmes
+  const dayText = (k) => { const [y, m, x] = k.split('-'); const t = `${+x} ${MONTHS[m - 1]} ${y}`; return bn ? hubTr(t) : t; };
+  const names = (ps) => { const u = [...new Set(ps.map((p) => p.un.n))]; return `<span lang="en">${esc(u.slice(0, 3).join(', '))}</span>${u.length > 3 ? L(` and ${u.length - 3} more`, ` ও আরও ${N(u.length - 3)}টি`) : ''}`; };
+  // lower fees: a clear yearly figure only, two per university at most
+  const fees = rows.filter((p) => 'BM'.includes(p.l) && p.f).map((p) => p.f).sort((a, b) => a - b), floor = (fees[fees.length >> 1] || 0) * 0.3; // far below the usual fee: often a typing error or a part fee at the source
+  const seen = {}, low = rows.filter((p) => 'BM'.includes(p.l) && (p.f >= Math.max(700, floor) || (p.f === 0 && p.ft)) && !/confirm|in year 1|whole programme|depend|income|ministry/i.test(p.ft || '')).sort((a, b) => a.f - b.f || a.t.localeCompare(b.t)).filter((p) => (seen[p.u] = (seen[p.u] || 0) + 1) <= 2).slice(0, 10);
+  const known = rows.filter((p) => p.f || (p.f === 0 && p.ft)).length;
+  const live = hubSchs(bn).filter((a) => !a[6] || a[6] >= BUILD_DATE), own = live.filter((a) => a[0] === cc), eu = hubRegion[cc] ? [] : live.filter((a) => a[0] === 'eu'), schs = [...own, ...eu];
+  const counts = LS.map((l) => `${N(rows.filter((p) => p.l === l).length)} ${LV[l]}`), listed = counts.length > 1 ? `${counts.slice(0, -1).join(', ')} ${L('and', 'ও')} ${counts.at(-1)}` : counts[0];
+  const byStart = {}; LS.forEach((l) => { if (d.start?.[l]) (byStart[d.start[l]] ||= []).push(LV[l]); });
+  const startText = Object.entries(byStart).map(([t, ls], i, all) => (all.length > 1 ? `${ls.join(', ')}: ` : '') + T(t)).join('<br>');
+  // how many names fit per university
+  let cap = 400; while (cap > 2 && unis.reduce((n, u) => n + Math.min(u.rows.length, cap), 0) > STUDY_MAX) cap -= cap > 40 ? 10 : 1;
+  const cut = unis.some((u) => u.rows.length > cap);
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/[.।]\s*$/, ''), dot = L('.', '।');
+  const faq = [
+    [L(`How much does it cost to study in ${name} from Bangladesh?`, `${name}: বাংলাদেশি শিক্ষার্থীর পড়ার খরচ কত?`), `${L('Tuition', 'টিউশন')}: ${plain(bn ? c[5] : c[4])}${dot} ${L('Rent, food, insurance and the money you must show for the visa come on top.', 'এর সঙ্গে থাকা, খাওয়া, ইনস্যুরেন্স আর ভিসার জন্য দেখানোর টাকা আলাদা।')}`],
+    [L(`What is the deadline to apply in ${name}?`, `${name}: আবেদনের শেষ তারিখ কবে?`), `${plain(bn ? c[7] : c[6])}${dot} ${L('Some programmes close earlier, so check the official page of yours.', 'কিছু প্রোগ্রাম আগে বন্ধ হয়, তাই নিজের প্রোগ্রামের অফিসিয়াল পেজ দেখে নিন।')}`],
+    [L(`Can Bangladeshi students get a scholarship in ${name}?`, `${name}: বাংলাদেশি শিক্ষার্থীরা কি স্কলারশিপ পান?`), own.length ? L(`You can compete for these: ${own.slice(0, 4).map((a) => plain(a[3])).join('; ')}. Places are limited and none is guaranteed.`, `এগুলোতে চেষ্টা করা যায়: ${own.slice(0, 4).map((a) => plain(a[3])).join('; ')}। আসন সীমিত, কোনোটিই নিশ্চিত নয়।`) : L('We have not confirmed a national award open to Bangladeshis here. Ask the university about its own fee waivers.', 'বাংলাদেশিদের জন্য খোলা কোনো জাতীয় স্কলারশিপ আমরা নিশ্চিত করতে পারিনি। বিশ্ববিদ্যালয়ের নিজস্ব fee waiver আছে কি না জিজ্ঞেস করুন।')],
+    [L(`How do I apply to a university in ${name}?`, `${name}: কীভাবে আবেদন করব?`), plain(bn ? c[9] : c[8]) + dot],
+  ];
+  let k = 0; const no = () => { k++; return L(`0${k}`, `০${bnDigits(k)}`); }, tint = () => (k % 2 ? ' sec--tint' : '');
+  const guide = countries.some((x) => x.slug === slug), bnGuide = bnGuides.includes(slug);
+  const h1 = L(`Study in <em>${name}</em> from Bangladesh`, `${name}: <em>পড়ার খরচ ও আবেদন</em>`), lede = L(`${listed} programmes at ${N(unis.length)} ${unis.length === 1 ? 'institution' : 'institutions'}, with tuition, deadlines, start dates and scholarships for Bangladeshi students.`, `${N(unis.length)}টি প্রতিষ্ঠানে ${listed} প্রোগ্রাম। বাংলাদেশি শিক্ষার্থীদের জন্য টিউশন, শেষ তারিখ, শুরুর মাস ও স্কলারশিপ একসঙ্গে।`);
+  const extra = `<div class="hero-actions" style="margin-top:28px"><a class="btn" href="${search()}">${L(`Search all ${N(total)} programmes`, `${N(total)}টি প্রোগ্রামে খুঁজুন`)} ${A}</a><a class="btn btn--line" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(L(`Hi Eximo, I want to study in ${name}. Can you check if I qualify?`, `আসসালামু আলাইকুম Eximo, আমি পড়তে যেতে চাই: ${name}। আমি যোগ্য কি না দেখবেন?`))}" target="_blank" rel="noopener">${L('Check if I qualify', 'আমি যোগ্য কি না দেখুন')}</a></div>`;
+  const facts = [[L('Tuition', 'টিউশন'), bn ? c[5] : c[4]], [L('Deadline', 'শেষ তারিখ'), bn ? c[7] : c[6]], [L('Start', 'শুরু'), startText], [L('How to apply', 'আবেদন'), bn ? c[9] : c[8]], [L('Rule to know', 'যে নিয়ম জানা দরকার'), bn ? c[11] : c[10]], [L('This list', 'এই তালিকা'), `${bn ? c[13] : c[12]} ${L('Checked', 'যাচাই')} ${T(d.checked)}${dot}`]].filter((r) => r[1]);
+  const li = (p) => `<li><span class="st-t" lang="en">${esc(p.t)}</span><span>${fee(p) || L('Ask', 'জেনে নিন')}</span></li>`;
+  const uni = (u) => {
+    const show = []; LS.forEach((l) => { u.rows.filter((p) => p.l === l).forEach((p) => show.push(p)); });
+    // share the space between levels when a list is cut
+    const per = {}; LS.forEach((l) => { per[l] = show.filter((p) => p.l === l); }); const pick = Object.fromEntries(LS.map((l) => [l, []])); let n = 0;
+    while (n < Math.min(cap, show.length)) LS.forEach((l) => { if (n < cap && per[l].length) { pick[l].push(per[l].shift()); n++; } });
+    const left = show.length - n, dl = LS.filter((l) => u.dl?.[l]).map((l) => `${LV[l]}: ${T(u.dl[l])}${dayOf(u.dl[l]) && dayOf(u.dl[l]) < BUILD_DATE ? L(' (closed)', ' (বন্ধ)') : ''}`);
+    return `<details class="pf-uni"><summary><b lang="en">${esc(u.n)}</b><span>${N(u.rows.length)}</span></summary><dl>${[[L('City', 'শহর'), u.c && !u.n.includes(u.c) ? `<span lang="en">${esc(u.c)}</span>` : ''], [L('Deadline', 'শেষ তারিখ'), dl.join('<br>')], [L('Application fee', 'আবেদন ফি'), T(u.app)], [L('Rule to know', 'যে নিয়ম জানা দরকার'), T(u.rule)]].filter((r) => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${LS.filter((l) => pick[l].length).map((l) => `<h3 class="st-l">${LV[l]}</h3><ul>${pick[l].map(li).join('')}</ul>`).join('')}${left ? `<p><a class="tlink" rel="nofollow" href="${search(`&amp;q=${encodeURIComponent(u.n)}`)}">${L(`${N(left)} more in the search`, `সার্চে আরও ${N(left)}টি`)}</a></p>` : ''}</details>`;
+  };
+  const others = [...hubCountries].filter((x) => x[0] !== cc && (hubRegion[x[0]] || 'eu') === (hubRegion[cc] || 'eu')).sort((a, b) => a[2].localeCompare(b[2]));
+  const body = `
+${bn ? bnPhead({ root, crumb: name, label: 'বিদেশে পড়াশোনা · বাংলাদেশি শিক্ষার্থীদের জন্য', h1, lede, extra, review: false }).replace(`<span aria-hidden="true">/</span><span>${name}</span>`, `<span aria-hidden="true">/</span><a href="${root}bn/programmes.html">${hubBn}</a><span aria-hidden="true">/</span><span>${name}</span>`) : phead({ root, crumbs: [`<a href="${root}programmes.html">Find a programme</a>`, `<span>${c[2]}</span>`], label: 'Study abroad · For Bangladeshi students', h1, lede, extra, review: false })}
+<section class="sec sec--flush"><div class="wrap pf-uni st-facts">${head(no(), L('At a glance', 'এক নজরে'), L('Cost, dates <em>and rules.</em>', 'খরচ, তারিখ <em>ও নিয়ম।</em>'))}<dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
+${next.length ? `<section class="sec${tint()}" id="deadlines"><div class="wrap">${head(no(), L('Deadlines', 'শেষ তারিখ'), L('The main <em>closing dates.</em>', 'প্রধান <em>শেষ তারিখগুলো।</em>'), L('Dates that cover the most programmes. Yours may differ, so check it in the search.', 'যে তারিখে সবচেয়ে বেশি প্রোগ্রাম বন্ধ হয়। আপনারটির তারিখ আলাদা হতে পারে, সার্চে দেখে নিন।'))}<div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr><th>${L('Closes', 'শেষ তারিখ')}</th><th>${L('Programmes', 'প্রোগ্রাম')}</th><th>${L('Where', 'কোথায়')}</th></tr></thead><tbody>${next.map((x) => `<tr data-until="${x}"><td>${dayText(x)}</td><td data-h="${L('Programmes', 'প্রোগ্রাম')}">${LS.map((l) => [l, days[x].filter((p) => p.l === l).length]).filter((r) => r[1]).map(([l, n]) => `${N(n)} ${LV[l]}`).join(', ')}</td><td data-h="${L('Where', 'কোথায়')}">${names(days[x])}</td></tr>`).join('')}</tbody></table></div></div></section>` : ''}
+${low.length >= 4 ? `<section class="sec${tint()}" id="fees"><div class="wrap">${head(no(), L('Tuition', 'টিউশন'), L('Lower fees <em>we found.</em>', 'তুলনামূলক <em>কম টিউশন।</em>'), L(`A fee is known for ${N(known)} of ${N(total)} programmes. Two per university at most, in euros a year. We leave out figures that look too low to be right.`, `${N(total)}টির মধ্যে ${N(known)}টি প্রোগ্রামের ফি জানা গেছে। এক বিশ্ববিদ্যালয় থেকে সর্বোচ্চ দুটি, ফি বছরে ইউরোতে। অস্বাভাবিক কম অঙ্ক বাদ দেওয়া হয়েছে।`))}<div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr><th>${L('Programme', 'প্রোগ্রাম')}</th><th>${L('University', 'বিশ্ববিদ্যালয়')}</th><th>${L('A year', 'বছরে')}</th><th>${L('Starts', 'শুরু')}</th></tr></thead><tbody>${low.map((p) => `<tr><td lang="en" style="white-space:normal">${esc(p.t)}</td><td data-h="${LV[p.l]}" lang="en">${esc(p.un.n)}</td><td data-h="${L('A year', 'বছরে')}">${fee(p)}</td><td data-h="${L('Starts', 'শুরু')}">${T(p.st || d.start?.[p.l] || '')}</td></tr>`).join('')}</tbody></table></div></div></section>` : ''}
+${schs.length ? `<section class="sec${tint()}" id="scholarships"><div class="wrap">${head(no(), L('Scholarships', 'স্কলারশিপ'), L('Open to <em>Bangladeshis.</em>', 'বাংলাদেশিদের জন্য <em>খোলা।</em>'), L('You compete for these. None is guaranteed.', 'এগুলো প্রতিযোগিতা করে পেতে হয়, কোনোটিই নিশ্চিত নয়।'))}<div class="pf-aw">${schs.map(([x, lv, amt, t, p, w, until, url]) => `<article${until ? ` data-until="${until}"` : ''}><span class="hub-tag">${x === 'eu' ? L('Several European countries · ', 'ইউরোপের কয়েকটি দেশ · ') : ''}${['B', 'M', 'P', 'L'].filter((l) => lv.includes(l)).map((l) => LV[l]).join(', ')}</span><b>${amt}</b><h3>${t}</h3><p>${p}</p><p class="pf-d">${w}</p><a class="tlink" href="${url}" target="_blank" rel="noopener">${L('Official page', 'অফিসিয়াল পেজ')}</a></article>`).join('')}</div></div></section>` : ''}
+<section class="sec${tint()}" id="universities"><div class="wrap">${head(no(), L('Universities', 'বিশ্ববিদ্যালয়'), L('Programmes <em>by university.</em>', 'বিশ্ববিদ্যালয় ধরে <em>প্রোগ্রাম।</em>'), cut ? L('Long lists are shortened here. The search has every programme.', 'বড় তালিকা এখানে ছোট করে দেওয়া। সার্চে সব প্রোগ্রাম আছে।') : L('Tap a name for its deadlines and programmes.', 'নামে চাপ দিলে শেষ তারিখ ও প্রোগ্রাম দেখা যাবে।'))}
+${unis.map(uni).join('\n')}
+<p class="small" style="margin-top:22px">${L('Fees are for international students, converted to euros and rounded. Confirm the fee, deadline and teaching language on the official page before you pay anything.', 'ফি বিদেশি শিক্ষার্থীদের জন্য, ইউরোতে হিসাব করে কাছাকাছি সংখ্যায় দেওয়া। টাকা দেওয়ার আগে ফি, শেষ তারিখ ও পড়ানোর ভাষা অফিসিয়াল পেজে মিলিয়ে নিন।')}</p></div></section>
+<section class="sec sec--sm"><div class="wrap"><span class="label">${L('Questions', 'প্রশ্ন ও উত্তর')}</span>${faq.map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}
+<p style="margin-top:28px">${guide ? `<a class="tlink" href="${root}${bn && bnGuide ? 'bn/' : ''}countries/${slug}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuide ? '' : ' (English)'}`)}</a> &nbsp; ` : ''}<a class="tlink" href="${root}${bn ? 'bn/' : ''}guides/scholarship-deadlines-2027.html">${L('Scholarship calendar 2027', 'স্কলারশিপ ক্যালেন্ডার ২০২৭')}</a> &nbsp; <a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></div></section>
+<section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Compare with', 'আরও দেশ')}</span><div class="others">${others.map((x) => `<a href="${root}${studyHref(x, bn)}">${bn ? x[3] : x[2]}</a>`).join('')}<a href="${root}${bn ? 'bn/' : ''}programmes.html">${L(`All ${hubCountries.length} countries`, `সব ${N(hubCountries.length)} দেশ`)} ${A}</a></div></div></section>
+${bn ? bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন্য?</em>', 'আপনার রেজাল্ট ও বাজেট পাঠান। কোথায় যোগ্য আর কোন স্কলারশিপে চেষ্টা করা যায়, আমরা জানাব।') : cta(root, `Is ${name} <em>right for you?</em>`, 'Send us your results and budget. We will tell you where you qualify and which scholarships are worth trying for.')}`;
+  return layout({ ...(bn ? { lang: 'bn' } : { active: 'study' }), root, path, body,
+    title: L(`Study in ${name} from Bangladesh: Fees & Deadlines 2027`, `${name}: পড়ার খরচ, শেষ তারিখ ও স্কলারশিপ ২০২৭`),
+    description: clip(L(`${N(total)} ${total === 1 ? 'programme' : 'programmes'} in ${name} for Bangladeshi students: tuition, deadlines, start dates and scholarships. ${plain(c[4])}.`, `${name}: বাংলাদেশি শিক্ষার্থীদের জন্য ${N(total)}টি প্রোগ্রামের টিউশন, শেষ তারিখ, শুরুর মাস ও স্কলারশিপ। ${plain(c[5])}।`)),
+    schema: [faqSchema(faq.map(([q, a]) => [q, a]))] });
+}
+function privacyPage(bn) {
+  const root = bn ? '../' : '', path = `${bn ? 'bn/' : ''}privacy.html`, L = (en, b) => (bn ? b : en);
+  const items = [
+    [L('Messages you send us', 'আপনি যা পাঠান'), L('The enquiry form opens WhatsApp with your message filled in. The website keeps no copy. We use what you send only to answer you and handle your application.', 'ফর্ম পূরণ করলে আপনার লেখা বার্তাসহ WhatsApp খোলে। ওয়েবসাইটে এর কোনো কপি থাকে না। আপনার তথ্য শুধু উত্তর দিতে ও আবেদনের কাজে ব্যবহার করি।')],
+    [L('Visitor statistics', 'ভিজিটরের হিসাব'), L('We use Google Analytics to see which pages are read and how often the WhatsApp, phone, email and form buttons are used. It sets cookies and gives Google your approximate location, device type and the pages you open. We do not send it your name, number or message.', 'কোন পেজ পড়া হচ্ছে আর WhatsApp, ফোন, ইমেইল ও ফর্ম কতবার ব্যবহার হচ্ছে, তা দেখতে আমরা Google Analytics ব্যবহার করি। এটি cookie রাখে এবং আপনার আনুমানিক এলাকা, ডিভাইসের ধরন ও দেখা পেজের তথ্য Google-কে দেয়। আপনার নাম, নম্বর বা বার্তা আমরা সেখানে পাঠাই না।')],
+    [L('European Economic Area, UK and Switzerland', 'ইউরোপ, UK ও সুইজারল্যান্ড'), L('Analytics cookies are off for visitors there. Google still receives basic page counts without cookies.', 'সেখানকার ভিজিটরদের জন্য Analytics-এর cookie বন্ধ। cookie ছাড়া পেজ দেখার সাধারণ হিসাব Google তবু পায়।')],
+    [L('Advertising', 'বিজ্ঞাপন'), L('Advertising cookies are off for everyone.', 'বিজ্ঞাপনের cookie সবার জন্য বন্ধ।')],
+    [L('Saved on your device', 'আপনার ডিভাইসে যা থাকে'), L('Programmes and checklists you save stay in your own browser until you clear them.', 'যে প্রোগ্রাম ও চেকলিস্ট আপনি রাখেন, তা শুধু আপনার browser-এ থাকে। যেকোনো সময় মুছতে পারেন।')],
+    [L('Your choices', 'আপনার পছন্দ'), L(`You can block cookies in your browser or use <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google’s opt-out</a>. To see, correct or delete what you sent us, write to <a href="mailto:${site.email}">${site.email}</a>.`, `browser-এ cookie বন্ধ করতে পারেন, অথবা <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google-এর opt-out</a> ব্যবহার করতে পারেন। আমাদের পাঠানো তথ্য দেখতে, ঠিক করতে বা মুছতে লিখুন: <a href="mailto:${site.email}">${site.email}</a>।`)],
+  ];
+  const hero = { h1: L('Your data, <em>in plain words.</em>', 'আপনার তথ্য, <em>সহজ কথায়।</em>'), lede: L('What this website collects, and what it does not.', 'এই ওয়েবসাইট কী নেয় আর কী নেয় না।'), review: false };
+  return layout({ ...(bn ? { lang: 'bn' } : {}), root, path, title: L(`Privacy | ${site.name}`, `প্রাইভেসি | ${site.name}`), description: L('What eximobd.com collects: visitor statistics through Google Analytics, no stored enquiries, no advertising cookies.', 'eximobd.com কী তথ্য নেয়: Google Analytics-এ ভিজিটরের হিসাব, ফর্মের কোনো কপি নয়, বিজ্ঞাপনের cookie নয়।'),
+    body: `${bn ? bnPhead({ root, crumb: 'প্রাইভেসি', label: 'প্রাইভেসি', ...hero }) : phead({ root, crumbs: ['<span>Privacy</span>'], label: 'Privacy', ...hero })}
+<section class="sec sec--flush"><div class="wrap">${items.map(([h, p]) => `<h2 class="h4" style="margin:26px 0 8px">${h}</h2><p style="max-width:44em">${p}</p>`).join('')}</div></section>` });
+}
 function hubPage(bn) {
   const root = bn ? '../' : '', path = `${bn ? 'bn/' : ''}programmes.html`, L = (en, b) => (bn ? b : en), N = (n) => (bn ? bnDigits(n.toLocaleString('en-US')) : n.toLocaleString('en-US'));
   const all = Object.values(hubData).flatMap((d) => d.rows), by = (l) => all.filter((p) => p.l === l).length;
@@ -1084,7 +1177,7 @@ ${bn ? bnPhead({ root, crumb, label: 'বিদেশে পড়াশোন�
 <div class="hub-bar" data-hub-bar hidden><div class="wrap"><b></b><a class="btn" target="_blank" rel="noopener" href="#">${L('Send my list to Eximo', 'তালিকা Eximo-কে পাঠান')}</a><button type="button">${L('Clear', 'মুছুন')}</button></div></div>
 <section class="sec sec--tint" id="countries"><div class="wrap">
   ${head(L('01', '০১'), L('Compare countries', 'দেশ তুলনা'), L('What to expect <em>in each.</em>', 'কোন দেশে <em>কেমন।</em>'), L('Tap a country for how to apply and the rule that catches people out.', 'দেশের নামে চাপ দিন: কীভাবে আবেদন, আর যে নিয়মে অনেকে আটকে যান।'))}
-  ${cs.map((c) => `<details class="pf-uni hub-cty"><summary>${nm(c)}<span>${bn ? c[5] : c[4]}</span></summary><dl>${[[L('Deadline', 'শেষ তারিখ'), bn ? c[7] : c[6]], [L('How to apply', 'আবেদন'), bn ? c[9] : c[8]], [L('Rule to know', 'যে নিয়ম জানা দরকার'), bn ? c[11] : c[10]], [L('This list', 'এই তালিকা'), bn ? c[13] : c[12]]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p>${countries.some((x) => x.slug === c[1]) ? `<a class="tlink" href="${root}${bn && bnGuides.includes(c[1]) ? 'bn/' : ''}countries/${c[1]}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuides.includes(c[1]) ? '' : ' (English)'}`)}</a> &nbsp; ` : ''}<a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></details>`).join('\n  ')}
+  ${cs.map((c) => `<details class="pf-uni hub-cty"><summary>${nm(c)}<span>${bn ? c[5] : c[4]}</span></summary><dl>${[[L('Deadline', 'শেষ তারিখ'), bn ? c[7] : c[6]], [L('How to apply', 'আবেদন'), bn ? c[9] : c[8]], [L('Rule to know', 'যে নিয়ম জানা দরকার'), bn ? c[11] : c[10]], [L('This list', 'এই তালিকা'), bn ? c[13] : c[12]]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p><a class="tlink" href="${root}${studyHref(c, bn)}">${L('Programmes and fees', 'প্রোগ্রাম ও ফি')}</a> &nbsp; ${countries.some((x) => x.slug === c[1]) ? `<a class="tlink" href="${root}${bn && bnGuides.includes(c[1]) ? 'bn/' : ''}countries/${c[1]}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuides.includes(c[1]) ? '' : ' (English)'}`)}</a> &nbsp; ` : ''}<a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></details>`).join('\n  ')}
 </div></section>
 <section class="sec"><div class="wrap cols"><div><span class="label">${L('Take it with you', 'সঙ্গে রাখুন')}</span><h2>${L('The full list <em>in Excel.</em>', 'পুরো তালিকা <em>Excel-এ।</em>')}</h2></div><div><p class="lede">${L(`All ${N(hubTotal)} programmes, one sheet per country, plus every scholarship with its link.`, `${N(hubTotal)}টি প্রোগ্রাম, প্রতিটি দেশের আলাদা sheet, সঙ্গে সব স্কলারশিপের লিংক। ফাইলটি ইংরেজিতে।`)}</p><p><a class="btn" href="${root}assets/files/study-abroad-programmes.xlsx" download>${L('Download the Excel file', 'Excel ফাইল ডাউনলোড করুন')} ${A}</a></p></div></div></section>
 <section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Questions', 'প্রশ্ন ও উত্তর')}</span>${hubFaq[bn ? 'bn' : 'en'].map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
@@ -1406,7 +1499,8 @@ const pages = [
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
   ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
   ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)], ['quiz.html', () => quizPage(false)],
-  ['lithuania-programmes.html', lithuaniaPage], ['programmes.html', () => hubPage(false)],
+  ['lithuania-programmes.html', lithuaniaPage], ['programmes.html', () => hubPage(false)], ['privacy.html', () => privacyPage(false)],
+  ...hubCountries.filter((c) => c[0] !== 'lt').map((c) => [`study/${c[1]}.html`, () => studyPage(c, false)]),
 ];
 pages.forEach(([p, fn]) => out(p, fn()));
 countries.forEach((c) => out(`countries/${c.slug}.html`, countryPage(c)));
@@ -1665,12 +1759,14 @@ out('bn/guides.html', guidesPage(true));
 out('bn/quiz.html', quizPage(true));
 out('bn/lithuania-programmes.html', bnLithuaniaPage());
 out('bn/programmes.html', hubPage(true));
+out('bn/privacy.html', privacyPage(true));
+hubCountries.filter((c) => c[0] !== 'lt').forEach((c) => out(`bn/study/${c[1]}.html`, studyPage(c, true)));
 articles.forEach((a) => { out(artHref(a, false), articlePage(a, false)); out(artHref(a, true), articlePage(a, true)); });
 bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
 
 // ---------- SEO & AI files ----------
 const allPaths = [...pages.map(([p]) => p), ...countries.map((c) => `countries/${c.slug}.html`), ...visaTypes.map((v) => `visas/${v.key}.html`), ...articles.map((a) => artHref(a, false)), ...Object.values(BN_PAIRS)];
-const prio = (p) => (/(^|\/)index\.html$/.test(p) ? '1.0' : p.split('/').length > 2 || p.startsWith('countries/') || p.startsWith('visas/') ? '0.8' : '0.9');
+const prio = (p) => (/(^|\/)index\.html$/.test(p) ? '1.0' : p.split('/').length > 2 || p.startsWith('countries/') || p.startsWith('study/') || p.startsWith('visas/') ? '0.8' : '0.9');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allPaths.map((p) => `  <url><loc>${pageUrl(p)}</loc>${BN_PAIRS[p] || EN_PAIRS[p] ? `<xhtml:link rel="alternate" hreflang="en" href="${pageUrl(EN_PAIRS[p] || p)}"/><xhtml:link rel="alternate" hreflang="bn" href="${pageUrl(BN_PAIRS[p] || p)}"/>` : ''}<lastmod>${BUILD_DATE}</lastmod><priority>${prio(p)}</priority></url>`).join('\n')}
@@ -1722,6 +1818,9 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Lithuania programme finder](${site.url}/lithuania-programmes.html): ${LT.rows.length} programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
 - [Lithuania programme finder in Bangla](${site.url}/bn/lithuania-programmes.html)
 - [All destinations compared](${site.url}/destinations.html)
+
+## Programmes, fees, deadlines and scholarships by country
+${hubCountries.map((c) => `- [Study in ${inName(c)} from Bangladesh](${pageUrl(studyHref(c, false))}): ${hubData[c[0]].rows.length} programmes`).join('\n')}
 
 ## Visa types
 ${visaTypes.map((v) => `- [${v.title} from Bangladesh](${site.url}/visas/${v.key}.html): ${v.short}`).join('\n')}
