@@ -258,6 +258,14 @@
     if (Date.now() > Date.parse(el.getAttribute('data-until') + 'T23:59:59+06:00')) { if (el.tagName === 'TR') el.hidden = true; else el.classList.add('is-past'); }
   });
 
+  // Course pages: show the level for the chosen goal
+  $$('[data-lgoal]').forEach(function (box) {
+    var bs = $$('[data-g]', box), cs = $$('.lg-card', box);
+    var pick = function (i) { bs.forEach(function (b, k) { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', String(k === i)); }); cs.forEach(function (c, k) { c.hidden = k !== i; }); };
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
+    pick(0);
+  });
+
   // Conversion tracking: events go to GA4 / Google Ads when gtag is configured, and to dataLayer for GTM.
   function track(name, params) {
     params = params || {};

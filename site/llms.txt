@@ -11,6 +11,11 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Digital nomad visas](https://www.eximobd.com/digital-nomad.html): remote-work visas open to Bangladeshi applicants
 - [Residency & second citizenship](https://www.eximobd.com/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
 - [Language courses](https://www.eximobd.com/languages.html): IELTS, German, Japanese, Korean, Italian
+- [Japanese Language Course: JLPT N5 & N4 for Bangladesh](https://www.eximobd.com/languages/japanese.html): Japanese course for Bangladeshis, online or at a partner institute: JLPT N5 and N4, JFT-Basic, language school and Specified Skilled Worker preparation.
+- [IELTS Course for Bangladesh: Fees, Scores & Preparation](https://www.eximobd.com/languages/ielts.html): IELTS preparation for Bangladeshi students and migrants, online or at a partner institute. Which IELTS you need, the exam fee in BDT and how to plan your score.
+- [German Language Course for Bangladesh: A1 to B2](https://www.eximobd.com/languages/german.html): German course for Bangladeshis from A1 to B2, online or at a partner institute: Goethe exam preparation for the spouse visa, study, training and work.
+- [Korean Language Course: EPS-TOPIK & TOPIK for Bangladesh](https://www.eximobd.com/languages/korean.html): Korean course for Bangladeshis, online or at a partner institute: EPS-TOPIK for jobs through BOESL, and TOPIK for study and scholarships in South Korea.
+- [Italian Language Course for Bangladeshis: A1 & A2](https://www.eximobd.com/languages/italian.html): Italian course for Bangladeshis in Bangladesh and Italy, A1 and A2, online or at a partner institute: study, work, long-term residence and CILS preparation.
 - [Scholarships](https://www.eximobd.com/scholarships.html): funded study abroad for Bangladeshi students
 - [Programme and scholarship search](https://www.eximobd.com/programmes.html): 25711 programmes in Denmark, Estonia, Germany, Ireland, Italy, Lithuania, Romania, Sweden, China, Japan, Malaysia, Slovakia, South Korea, United Kingdom, United States, Austria, Australia, Belgium, Bulgaria, Canada, Croatia, Czechia, Finland, France, Greece, Hungary, Iceland, Latvia, Liechtenstein, Luxembourg, Malta, Netherlands, New Zealand, Norway, Poland, Portugal, Slovenia, Spain, Switzerland with tuition, deadlines and scholarships for Bangladeshi students
 - [Programme search in Bangla](https://www.eximobd.com/bn/programmes.html)
@@ -155,6 +160,12 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/programmes.html](https://www.eximobd.com/bn/programmes.html)
 - [bn/lithuania-programmes.html](https://www.eximobd.com/bn/lithuania-programmes.html)
 - [bn/privacy.html](https://www.eximobd.com/bn/privacy.html)
+- [bn/languages.html](https://www.eximobd.com/bn/languages.html)
+- [bn/languages/japanese.html](https://www.eximobd.com/bn/languages/japanese.html)
+- [bn/languages/ielts.html](https://www.eximobd.com/bn/languages/ielts.html)
+- [bn/languages/german.html](https://www.eximobd.com/bn/languages/german.html)
+- [bn/languages/korean.html](https://www.eximobd.com/bn/languages/korean.html)
+- [bn/languages/italian.html](https://www.eximobd.com/bn/languages/italian.html)
 - [bn/study/denmark.html](https://www.eximobd.com/bn/study/denmark.html)
 - [bn/study/estonia.html](https://www.eximobd.com/bn/study/estonia.html)
 - [bn/study/germany.html](https://www.eximobd.com/bn/study/germany.html)

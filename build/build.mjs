@@ -14,6 +14,7 @@ import { europeBn } from './europe-bn.mjs';
 import { articles, artSources, ART_DATE } from './articles.mjs';
 import { quizzes, quizText, QUIZ_REVIEWED } from './quiz.mjs';
 import { tr as ltTr, page as LTB, missing as ltMissing } from './lithuania-bn.mjs';
+import { courses } from './lang-courses.mjs';
 import { hubCountries, hubAwards, hubFaq, hubRegion } from './programme-hub.mjs';
 import { tr as hubTr, missing as hubMissing } from './programme-hub-bn.mjs';
 const hubBn = 'প্রোগ্রাম ও স্কলারশিপ সার্চ';
@@ -71,6 +72,8 @@ const studyLinks = [
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
   ['lithuania-programmes.html', 'Lithuania programme finder', 'Fees, deadlines and scholarships'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
+  ['languages/japanese.html', 'Japanese course', 'JLPT N5, N4 and JFT-Basic'],
+  ['languages/ielts.html', 'IELTS course', 'Scores, fees and preparation'],
   ['career-counselling.html', 'Career counselling', 'Choose the course for the career'],
   ['guides/scholarship-deadlines-2027.html', 'Scholarship calendar', 'What closes when in 2027'],
   ['guides/study-in-europe-without-ielts.html', 'Europe without IELTS', 'What is actually true'],
@@ -104,6 +107,7 @@ const orgSchema = {
     ...site.partnerEmails.map(([email, , , type]) => ({ '@type': 'ContactPoint', email, contactType: type, availableLanguage: ['English'] })),
   ],
 };
+const courseHref = (c, bn) => `${bn ? 'bn/' : ''}languages/${c.slug}.html`;
 const crumbNames = {
   'lithuania-programmes.html': 'Lithuania programme finder', 'programmes.html': 'Find a programme', 'europe.html': 'Europe', 'guides.html': 'Guides', 'quiz.html': 'Quiz',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
@@ -111,7 +115,8 @@ const crumbNames = {
   'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact', 'privacy.html': 'Privacy',
 };
 const BN_PAIRS = Object.fromEntries([
-  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'], ['quiz.html', 'bn/quiz.html'], ['programmes.html', 'bn/programmes.html'], ['lithuania-programmes.html', 'bn/lithuania-programmes.html'], ['privacy.html', 'bn/privacy.html'],
+  ['index.html', 'bn/index.html'], ['europe.html', 'bn/europe.html'], ['work-abroad.html', 'bn/work-abroad.html'], ['contact.html', 'bn/contact.html'], ['guides.html', 'bn/guides.html'], ['quiz.html', 'bn/quiz.html'], ['programmes.html', 'bn/programmes.html'], ['lithuania-programmes.html', 'bn/lithuania-programmes.html'], ['privacy.html', 'bn/privacy.html'], ['languages.html', 'bn/languages.html'],
+  ...courses.map((c) => [courseHref(c), courseHref(c, true)]),
   ...hubCountries.filter((c) => c[0] !== 'lt').map((c) => [`study/${c[1]}.html`, `bn/study/${c[1]}.html`]),
   ...articles.map((a) => [`guides/${a.slug}.html`, `bn/guides/${a.slug}.html`]),
   ...bnGuides.map((s) => [`countries/${s}.html`, `bn/countries/${s}.html`]),
@@ -126,6 +131,11 @@ function breadcrumbSchema(path) {
     const items = [[b ? BN.ui.home : 'Home', b ? 'bn/index.html' : 'index.html'], [b ? 'জরুরি গাইড' : 'Guides', b ? 'bn/guides.html' : 'guides.html'], [art[b ? 'bn' : 'en'].short, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, q], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(q) })) };
   }
+  const lc = courses.find((c) => path === courseHref(c) || path === courseHref(c, true));
+  if (lc) {
+    const b = path.startsWith('bn/');
+    return { '@type': 'BreadcrumbList', itemListElement: [[b ? BN.ui.home : 'Home', b ? 'bn/index.html' : 'index.html'], [b ? 'ভাষা কোর্স' : 'Language courses', `${b ? 'bn/' : ''}languages.html`], [lc[b ? 'bnLang' : 'lang'], path]].map(([n, q], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(q) })) };
+  }
   const sc = path.match(/^(bn\/)?study\/(.+)\.html$/);
   if (sc) {
     const c = hubCountries.find((x) => x[1] === sc[2]), b = !!sc[1];
@@ -133,7 +143,7 @@ function breadcrumbSchema(path) {
   }
   if (path.startsWith('bn/')) {
     const slug = path.match(/^bn\/countries\/(.+)\.html$/)?.[1];
-    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : path === 'bn/quiz.html' ? quizText.bn.crumb : path === 'bn/lithuania-programmes.html' ? LTB.crumb : path === 'bn/programmes.html' ? hubBn : path === 'bn/privacy.html' ? 'প্রাইভেসি' : BN.ui.contact;
+    const name = slug ? BN.countryNames[slug] : path === 'bn/work-abroad.html' ? BN.ui.work : path === 'bn/europe.html' ? 'ইউরোপ' : path === 'bn/guides.html' ? 'জরুরি গাইড' : path === 'bn/quiz.html' ? quizText.bn.crumb : path === 'bn/lithuania-programmes.html' ? LTB.crumb : path === 'bn/programmes.html' ? hubBn : path === 'bn/privacy.html' ? 'প্রাইভেসি' : path === 'bn/languages.html' ? 'ভাষা কোর্স' : BN.ui.contact;
     const items = [[BN.ui.home, 'bn/index.html'], [name, path]];
     return { '@type': 'BreadcrumbList', itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: pageUrl(p) })) };
   }
@@ -175,6 +185,7 @@ const bnChrome = {
     <a class="d-link" href="${root}bn/guides.html">জরুরি গাইড</a>
     <a class="d-link" href="${root}bn/quiz.html">${quizText.bn.crumb}</a>
     <a class="d-link" href="${root}bn/programmes.html">${hubBn}</a>
+    <a class="d-link" href="${root}bn/languages.html">ভাষা কোর্স</a>
     <a class="d-link" href="${root}bn/contact.html">${BN.ui.contact}</a>
     <a class="d-link" href="${root}${enAlt || 'index.html'}" lang="en">English</a>
     <a class="btn btn--block" href="${root}bn/contact.html#book">${BN.ui.book} ${A}</a>
@@ -189,7 +200,7 @@ const bnChrome = {
         <p>${BN.ui.footerAbout}</p>
       </div>
       <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
-      <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
+      <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${BN_PAIRS[h] || h}">${t}</a></li>`).join('')}</ul></div>
       <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}bn/programmes.html">${hubBn}</a></li><li><a href="${root}bn/lithuania-programmes.html">${LTB.crumb}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
@@ -551,7 +562,7 @@ function home() {
 <section class="sec">
   <div class="wrap cols">
     <div class="sticky"><span class="label"><b>05</b>Languages</span><h2>Learn the language <em>before</em> you go.</h2><p class="body-lg" style="margin-top:20px">Language scores decide admissions, work visas and migration points. We place you with a verified partner institute and track your progress to the exam.</p><a class="tlink" href="languages.html">All language courses ${A}</a></div>
-    <div class="lcards">${languageCourses.map((l) => `<a href="languages.html"><span class="lc-top">${ic('language')}<b>${l.lang}</b></span><span class="lc-exam">${l.exam}</span><span class="lc-for">${l.for}</span></a>`).join('')}</div>
+    <div class="lcards">${languageCourses.map((l) => `<a href="${courseHref(courseOf(l))}"><span class="lc-top">${ic('language')}<b>${l.lang}</b></span><span class="lc-exam">${l.exam}</span><span class="lc-for">${l.for}</span></a>`).join('')}</div>
   </div>
 </section>
 
@@ -884,7 +895,7 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Language courses</span>'],
     ${head('01', 'Courses', 'Five languages, <em>one plan.</em>', 'Every course is delivered through one of our partner institutes, in person or online.')}
     <div class="tbl-wrap"><table class="tbl tbl--stack">
       <thead><tr><th>Language</th><th>Course</th><th>Levels</th><th>Duration</th><th>Exam</th><th>Leads to</th></tr></thead>
-      <tbody>${languageCourses.map((l) => `<tr><td>${l.lang}</td><td data-h="Course">${l.course}</td><td data-h="Levels">${l.levels}</td><td data-h="Duration">${l.duration}</td><td data-h="Exam">${l.exam}</td><td data-h="For">${l.for}</td></tr>`).join('')}</tbody>
+      <tbody>${languageCourses.map((l) => `<tr><td><a class="row-link" href="${courseHref(courseOf(l))}">${l.lang}</a></td><td data-h="Course">${l.course}</td><td data-h="Levels">${l.levels}</td><td data-h="Duration">${l.duration}</td><td data-h="Exam">${l.exam}</td><td data-h="For">${l.for}</td></tr>`).join('')}</tbody>
     </table></div>
     <p class="source">Classes are in person or live online. Exams are booked with the official test bodies — IDP, British Council, Goethe-Institut, the Japan Foundation and HRD Korea / BOESL.</p>
   </div>
@@ -907,7 +918,7 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Language courses</span>'],
     ${steps([
       ['Placement test', 'A short assessment to find your current level.'],
       ['Course plan', 'Target score, partner institute, schedule and fees — in writing.'],
-      ['Classes', 'In person in person or online, with progress reports shared with your advisor.'],
+      ['Classes', 'In person or online, with progress reports shared with your advisor.'],
       ['Mock exams', 'Timed practice tests under exam conditions.'],
       ['Exam & application', 'We book the official exam and add your result to your visa or admission file.'],
     ])}
@@ -915,6 +926,55 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Language courses</span>'],
 </section>
 ${cta(root, 'Which language, <em>which level?</em>', 'Tell us your destination and goal. We will tell you the score you need and how long it should take.')}`;
   return layout({ title: `IELTS, German, Japanese, Korean & Italian Courses | ${site.name}`, description: 'Language courses for study, work and migration abroad: IELTS, German, Japanese (JLPT/JFT), Korean (EPS-TOPIK) and Italian, through our partner institutes.', root, active: 'study', body, path: 'languages.html', schema: languageCourses.map((l) => ({ '@type': 'Course', name: `${l.lang}: ${l.course}`, description: `${l.levels}. Exam: ${l.exam}. For: ${l.for}.`, provider: { '@id': `${site.url}/#org` } })) });
+}
+
+// One page per course; the texts are in lang-courses.mjs
+const courseOf = (l) => courses.find((c) => c.lang === (l.lang === 'English' ? 'IELTS' : l.lang));
+const waLink = (t) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t)}`;
+function coursePage(c, bn) {
+  const root = bn ? '../../' : '../', path = courseHref(c, bn), t = bn ? c.bn : c.en, L = (en, b) => (bn ? b : en), name = bn ? c.bnLang : c.lang;
+  const course = languageCourses.find((l) => courseOf(l) === c), time = c.time ? c.time[bn ? 1 : 0] : L('6 to 12 weeks', '৬ থেকে ১২ সপ্তাহ');
+  const to = (h) => root + (bn && BN_PAIRS[h] ? BN_PAIRS[h] : h);
+  const label = (h) => { const st = h.match(/^study\/(.+)\.html$/), ct = h.match(/^countries\/(.+)\.html$/), gd = h.match(/^guides\/(.+)\.html$/); const nm = (s) => (bn ? hubCountries.find((x) => x[1] === s)?.[3] || BN.countryNames[s] : countries.find((x) => x.slug === s)?.name); if (st) return L(`Study in ${nm(st[1])}: fees and deadlines`, `${nm(st[1])}: পড়ার খরচ ও শেষ তারিখ`); if (ct) return L(`${nm(ct[1])} visa guide`, `${nm(ct[1])}: ভিসা গাইড`); if (gd) { const a = articles.find((x) => x.slug === gd[1]); return a[bn ? 'bn' : 'en'].short; } return { 'programmes.html': L('Find a programme', hubBn), 'visas/family.html': L('Family visas', 'পরিবারের ভিসা'), 'skilled-migration.html': L('Skilled migration', 'দক্ষ অভিবাসন'), 'work-abroad.html': L('Work abroad', 'বিদেশে চাকরি') }[h]; };
+  const hello = L(`Hi Eximo, I want to join the ${c.lang} course. My goal is: `, `আসসালামু আলাইকুম Eximo, আমি ${c.bnLang} কোর্স করতে চাই। আমার লক্ষ্য: `);
+  const extra = `<div class="hero-actions" style="margin-top:28px"><a class="btn" href="${waLink(hello)}" target="_blank" rel="noopener">${L('Ask about the next class', 'পরের ক্লাস সম্পর্কে জানুন')} ${A}</a><a class="btn btn--line" href="#goal">${c.slug === 'ielts' ? L('Which test do I need?', 'আমার কোন টেস্ট লাগবে?') : L('Which level do I need?', 'আমার কোন level লাগবে?')}</a></div>`;
+  const hero = { label: L('Language course · For Bangladeshis', 'ভাষা কোর্স · বাংলাদেশিদের জন্য'), h1: t.h1, lede: t.lede, extra, review: false };
+  const goals = c.goals.map((g) => ({ n: g[bn ? 1 : 0], lv: g[2].replace(/ helps$/, bn ? ' থাকলে ভালো' : ' helps').replace('better', bn ? 'ভালো হয়' : 'better').replace(/ to /, bn ? '–' : ' to ').replace(' or higher', bn ? ' বা বেশি' : ' or higher').replace('Often ', bn ? 'সাধারণত ' : 'Often ').replace(' is a plus', bn ? ' থাকলে সুবিধা' : ' is a plus'), p: g[bn ? 4 : 3], h: g[5] }));
+  const body = `
+${bn ? bnPhead({ root, crumb: name, ...hero }).replace(`<span aria-hidden="true">/</span><span>${name}</span>`, `<span aria-hidden="true">/</span><a href="${root}bn/languages.html">ভাষা কোর্স</a><span aria-hidden="true">/</span><span>${name}</span>`) : phead({ root, crumbs: [`<a href="${root}languages.html">Language courses</a>`, `<span>${name}</span>`], ...hero })}
+<section class="sec sec--flush" id="goal"><div class="wrap" data-lgoal>
+  ${head(L('01', '০১'), L('Your goal', 'আপনার লক্ষ্য'), c.slug === 'ielts' ? L('Which test <em>do you need?</em>', 'কোন টেস্ট <em>আপনার লাগবে?</em>') : L('Which level <em>do you need?</em>', 'কোন level <em>আপনার লাগবে?</em>'), L('Pick what you want to do.', 'কী করতে চান, বেছে নিন।'))}
+  <div class="chips lg-pick" role="group" aria-label="${L('Goal', 'লক্ষ্য')}">${goals.map((g, i) => `<button type="button" data-g="${i}" aria-pressed="${!i}"${i ? '' : ' class="is-on"'}>${g.n}</button>`).join('')}</div>
+  <div class="lg-out">${goals.map((g) => `<article class="lg-card"><span class="hub-tag">${g.n}</span><b>${g.lv}</b><p>${g.p}</p><p class="lg-act"><a class="btn" href="${waLink(hello + g.n)}" target="_blank" rel="noopener">${L('Plan this with me', 'আমার প্ল্যান করে দিন')}</a><a class="tlink" href="${to(g.h)}">${label(g.h)}</a></p></article>`).join('')}</div>
+</div></section>
+<section class="sec sec--tint" id="course"><div class="wrap cols">
+  <div class="sticky"><span class="label"><b>${L('02', '০২')}</b>${L('The course', 'কোর্স')}</span><h2>${L('What you <em>will learn.</em>', 'কী কী <em>শিখবেন।</em>')}</h2><p class="body-lg" style="margin-top:20px">${L('Time', 'সময়')}: ${time}</p><p class="small">${L('Classes are run by our partner institutes. The timetable, place and fee are given to you in writing before you enrol.', 'ক্লাস নেয় আমাদের পার্টনার প্রতিষ্ঠান। ভর্তির আগেই সময়, জায়গা ও ফি লিখিতভাবে জানানো হয়।')}</p></div>
+  ${steps(c.levels.map((x) => [x[0], x[bn ? 2 : 1]]))}
+</div></section>
+<section class="sec" id="exam"><div class="wrap">
+  ${head(L('03', '০৩'), L('The exam', 'পরীক্ষা'), L('Know this <em>before you book.</em>', 'booking-এর আগে <em>জেনে নিন।</em>'), L('Checked on 28 December 2026. Confirm the fee and date with the test body before you pay.', 'যাচাই: ২৮ ডিসেম্বর ২০২৬। টাকা দেওয়ার আগে ফি ও তারিখ পরীক্ষা কর্তৃপক্ষের কাছে মিলিয়ে নিন।'))}
+  <div class="grid-2">${c.exam.map((x) => `<div><h3>${x[bn ? 2 : 0]}</h3><p class="muted">${x[bn ? 3 : 1]}</p></div>`).join('')}</div>
+  <p class="source">${L('Sources', 'উৎস')}: ${c.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p>
+</div></section>
+<section class="sec sec--tint"><div class="wrap cols">
+  <div class="sticky"><span class="label"><b>${L('04', '০৪')}</b>${L('Course to visa', 'কোর্স থেকে ভিসা')}</span><h2>${L('One team, <em>start to finish.</em>', 'শুরু থেকে শেষ, <em>এক টিম।</em>')}</h2></div>
+  ${steps(bn ? [['Placement test', 'এখন কোন level-এ আছেন, সেটা দেখা।'], ['লিখিত প্ল্যান', 'লক্ষ্য, প্রতিষ্ঠান, সময় ও ফি।'], ['ক্লাস ও mock test', 'অগ্রগতি আপনার advisor-ও দেখেন।'], ['পরীক্ষা ও আবেদন', 'রেজাল্ট যোগ হয় ভর্তি, চাকরি বা ভিসার ফাইলে।']] : [['Placement test', 'We find the level you are at now.'], ['A written plan', 'Goal, institute, timetable and fee.'], ['Classes and mock tests', 'Your advisor follows your progress too.'], ['Exam and application', 'Your result goes into your admission, job or visa file.']])}
+</div></section>
+<section class="sec"><div class="wrap cols">
+  <div class="sticky"><span class="label"><b>${L('05', '০৫')}</b>${L('Questions', 'প্রশ্ন ও উত্তর')}</span><h2>${L('Straight <em>answers.</em>', 'সোজা <em>উত্তর।</em>')}</h2></div>
+  <div class="faq">${c.faq[bn ? 'bn' : 'en'].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+</div></section>
+<section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Read next', 'আরও পড়ুন')}</span><div class="others">${c.see.map((h) => `<a href="${to(h)}">${label(h)}</a>`).join('')}</div><span class="label" style="margin-top:28px">${L('Other courses', 'অন্য কোর্স')}</span><div class="others">${courses.filter((x) => x !== c).map((x) => `<a href="${x.slug}.html">${bn ? x.bnLang : x.lang}</a>`).join('')}</div></div></section>
+${bn ? bnCta(root, 'কোথা থেকে <em>শুরু করবেন?</em>', 'আপনার লক্ষ্য জানান। কোন level লাগবে আর কত সময় লাগতে পারে, আমরা বলে দেব।') : cta(root, 'Where should <em>you start?</em>', 'Tell us your goal. We will tell you the level you need and how long it should take.')}`;
+  return layout({ ...(bn ? { lang: 'bn' } : { active: 'study' }), root, path, body, title: t.title, description: t.desc, schema: [{ '@type': 'Course', name: L(`${course.lang === 'English' ? 'IELTS preparation' : `${c.lang} language`} course`, `${c.bnLang} কোর্স`), description: t.desc, url: pageUrl(path), inLanguage: bn ? 'bn' : 'en', teaches: course.levels, provider: { '@id': `${site.url}/#org` } }, faqSchema(c.faq[bn ? 'bn' : 'en'])] });
+}
+function bnLanguagesPage() {
+  const root = '../';
+  return layout({ lang: 'bn', root, path: 'bn/languages.html', title: `ভাষা কোর্স: IELTS, Japanese, German, Korean, Italian | ${site.name}`, description: 'বিদেশে পড়াশোনা, চাকরি ও ভিসার জন্য পাঁচ ভাষার কোর্স: IELTS, Japanese, German, Korean ও Italian। অনলাইনে বা পার্টনার প্রতিষ্ঠানে।',
+    schema: courses.map((c) => ({ '@type': 'Course', name: `${c.bnLang} কোর্স`, description: c.bn.desc, url: pageUrl(courseHref(c, true)), provider: { '@id': `${site.url}/#org` } })),
+    body: `${bnPhead({ root, crumb: 'ভাষা কোর্স', label: 'ভাষা কোর্স', h1: 'আগে ভাষা, <em>তারপর ভিসা।</em>', lede: 'পাঁচটি কোর্স, অনলাইনে বা আমাদের পার্টনার প্রতিষ্ঠানে। আপনার দেশ ও লক্ষ্য দেখে level ঠিক করি, তারপর ফলাফল যোগ হয় আপনার আবেদনে।', review: false })}
+<section class="sec sec--flush"><div class="wrap"><div class="lcards">${courses.map((c) => `<a href="languages/${c.slug}.html"><span class="lc-top">${ic('language')}<b>${c.bnLang}</b></span><span class="lc-exam">${c.exam[0][2]}</span><span class="lc-for">${c.goals.map((g) => g[1]).join(', ')}</span></a>`).join('')}</div></div></section>
+${bnCta(root, 'কোন ভাষা, <em>কোন level?</em>', 'কোন দেশে, কী কাজে যেতে চান জানান। কোন পরীক্ষা লাগবে, আমরা বলে দেব।')}` });
 }
 
 // Card that leads to the Lithuania programme finder
@@ -1087,6 +1147,7 @@ function studyPage(c, bn) {
     [L(`Can Bangladeshi students get a scholarship in ${name}?`, `${name}: বাংলাদেশি শিক্ষার্থীরা কি স্কলারশিপ পান?`), own.length ? L(`You can compete for these: ${own.slice(0, 4).map((a) => plain(a[3])).join('; ')}. Places are limited and none is guaranteed.`, `এগুলোতে চেষ্টা করা যায়: ${own.slice(0, 4).map((a) => plain(a[3])).join('; ')}। আসন সীমিত, কোনোটিই নিশ্চিত নয়।`) : L('We have not confirmed a national award open to Bangladeshis here. Ask the university about its own fee waivers.', 'বাংলাদেশিদের জন্য খোলা কোনো জাতীয় স্কলারশিপ আমরা নিশ্চিত করতে পারিনি। বিশ্ববিদ্যালয়ের নিজস্ব fee waiver আছে কি না জিজ্ঞেস করুন।')],
     [L(`How do I apply to a university in ${name}?`, `${name}: কীভাবে আবেদন করব?`), plain(bn ? c[9] : c[8]) + dot],
   ];
+  const lang = courses.find((x) => x.slug === { jp: 'japanese', de: 'german', kr: 'korean', it: 'italian' }[cc]);
   let k = 0; const no = () => { k++; return L(`0${k}`, `০${bnDigits(k)}`); }, tint = () => (k % 2 ? ' sec--tint' : '');
   const guide = countries.some((x) => x.slug === slug), bnGuide = bnGuides.includes(slug);
   const h1 = L(`Study in <em>${name}</em> from Bangladesh`, `${name}: <em>পড়ার খরচ ও আবেদন</em>`), lede = L(`${listed} programmes at ${N(unis.length)} ${unis.length === 1 ? 'institution' : 'institutions'}, with tuition, deadlines, start dates and scholarships for Bangladeshi students.`, `${N(unis.length)}টি প্রতিষ্ঠানে ${listed} প্রোগ্রাম। বাংলাদেশি শিক্ষার্থীদের জন্য টিউশন, শেষ তারিখ, শুরুর মাস ও স্কলারশিপ একসঙ্গে।`);
@@ -1112,7 +1173,7 @@ ${schs.length ? `<section class="sec${tint()}" id="scholarships"><div class="wra
 ${unis.map(uni).join('\n')}
 <p class="small" style="margin-top:22px">${L('Fees are for international students, converted to euros and rounded. Confirm the fee, deadline and teaching language on the official page before you pay anything.', 'ফি বিদেশি শিক্ষার্থীদের জন্য, ইউরোতে হিসাব করে কাছাকাছি সংখ্যায় দেওয়া। টাকা দেওয়ার আগে ফি, শেষ তারিখ ও পড়ানোর ভাষা অফিসিয়াল পেজে মিলিয়ে নিন।')}</p></div></section>
 <section class="sec sec--sm"><div class="wrap"><span class="label">${L('Questions', 'প্রশ্ন ও উত্তর')}</span>${faq.map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}
-<p style="margin-top:28px">${guide ? `<a class="tlink" href="${root}${bn && bnGuide ? 'bn/' : ''}countries/${slug}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuide ? '' : ' (English)'}`)}</a> &nbsp; ` : ''}<a class="tlink" href="${root}${bn ? 'bn/' : ''}guides/scholarship-deadlines-2027.html">${L('Scholarship calendar 2027', 'স্কলারশিপ ক্যালেন্ডার ২০২৭')}</a> &nbsp; <a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></div></section>
+<p style="margin-top:28px">${lang ? `<a class="tlink" href="${root}${courseHref(lang, bn)}">${L(`${lang.lang} course`, `${lang.bnLang} কোর্স`)}</a> &nbsp; ` : ''}${guide ? `<a class="tlink" href="${root}${bn && bnGuide ? 'bn/' : ''}countries/${slug}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuide ? '' : ' (English)'}`)}</a> &nbsp; ` : ''}<a class="tlink" href="${root}${bn ? 'bn/' : ''}guides/scholarship-deadlines-2027.html">${L('Scholarship calendar 2027', 'স্কলারশিপ ক্যালেন্ডার ২০২৭')}</a> &nbsp; <a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></div></section>
 <section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Compare with', 'আরও দেশ')}</span><div class="others">${others.map((x) => `<a href="${root}${studyHref(x, bn)}">${bn ? x[3] : x[2]}</a>`).join('')}<a href="${root}${bn ? 'bn/' : ''}programmes.html">${L(`All ${hubCountries.length} countries`, `সব ${N(hubCountries.length)} দেশ`)} ${A}</a></div></div></section>
 ${bn ? bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন্য?</em>', 'আপনার রেজাল্ট ও বাজেট পাঠান। কোথায় যোগ্য আর কোন স্কলারশিপে চেষ্টা করা যায়, আমরা জানাব।') : cta(root, `Is ${name} <em>right for you?</em>`, 'Send us your results and budget. We will tell you where you qualify and which scholarships are worth trying for.')}`;
   return layout({ ...(bn ? { lang: 'bn' } : { active: 'study' }), root, path, body,
@@ -1497,7 +1558,7 @@ function out(rel, html) {
 const pages = [
   ['index.html', home], ['destinations.html', destinationsPage], ['europe.html', europePage], ['work-abroad.html', workPage],
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
-  ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
+  ['languages.html', languagesPage], ...courses.map((c) => [courseHref(c), () => coursePage(c, false)]), ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
   ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)], ['quiz.html', () => quizPage(false)],
   ['lithuania-programmes.html', lithuaniaPage], ['programmes.html', () => hubPage(false)], ['privacy.html', () => privacyPage(false)],
   ...hubCountries.filter((c) => c[0] !== 'lt').map((c) => [`study/${c[1]}.html`, () => studyPage(c, false)]),
@@ -1760,6 +1821,8 @@ out('bn/quiz.html', quizPage(true));
 out('bn/lithuania-programmes.html', bnLithuaniaPage());
 out('bn/programmes.html', hubPage(true));
 out('bn/privacy.html', privacyPage(true));
+out('bn/languages.html', bnLanguagesPage());
+courses.forEach((c) => out(courseHref(c, true), coursePage(c, true)));
 hubCountries.filter((c) => c[0] !== 'lt').forEach((c) => out(`bn/study/${c[1]}.html`, studyPage(c, true)));
 articles.forEach((a) => { out(artHref(a, false), articlePage(a, false)); out(artHref(a, true), articlePage(a, true)); });
 bnGuides.forEach((s) => out(`bn/countries/${s}.html`, bnCountry(s)));
@@ -1812,6 +1875,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Digital nomad visas](${site.url}/digital-nomad.html): remote-work visas open to Bangladeshi applicants
 - [Residency & second citizenship](${site.url}/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
 - [Language courses](${site.url}/languages.html): IELTS, German, Japanese, Korean, Italian
+${courses.map((c) => `- [${c.en.title}](${pageUrl(courseHref(c))}): ${c.en.desc}`).join('\n')}
 - [Scholarships](${site.url}/scholarships.html): funded study abroad for Bangladeshi students
 - [Programme and scholarship search](${site.url}/programmes.html): ${hubTotal} programmes in ${hubCountries.map((c) => c[2]).join(', ')} with tuition, deadlines and scholarships for Bangladeshi students
 - [Programme search in Bangla](${site.url}/bn/programmes.html)

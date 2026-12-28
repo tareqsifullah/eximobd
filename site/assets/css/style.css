@@ -863,3 +863,15 @@ body:has(.hub-bar:not([hidden])) .mbar { display: none; }
 .pf-uni .st-l { margin: 18px 0 6px; font: 500 .86rem/1.3 var(--sans); color: var(--navy); }
 .pf-uni li .st-t { flex: 1 1 auto; min-width: 0; color: inherit; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .st-facts dl div { grid-template-columns: 1fr; } }
+
+/* Language course pages */
+.lg-pick { display: none; }
+.js .lg-pick { display: flex; flex-wrap: wrap; overflow: visible; margin: 0 0 18px; padding: 0; }
+.lg-pick button { min-height: 48px; padding: 10px 20px; font-size: .96rem; white-space: normal; }
+.lg-out { display: grid; gap: 14px; }
+.lg-card { padding: 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+.lg-card[hidden] { display: none; }
+.lg-card b { display: block; margin: 8px 0 10px; font: 400 2.2rem/1.15 var(--serif); color: var(--navy); }
+.lg-card p { max-width: 44em; margin: 0 0 18px; }
+.lg-card .lg-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: 0; }
+@media (max-width: 760px) { .js .lg-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .lg-pick button { padding: 10px 8px; } .lg-card { padding: 22px 18px; } }
