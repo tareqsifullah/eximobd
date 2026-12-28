@@ -13,6 +13,7 @@ import {
 import { europeBn } from './europe-bn.mjs';
 import { articles, artSources, ART_DATE } from './articles.mjs';
 import { quizzes, quizText, QUIZ_REVIEWED } from './quiz.mjs';
+const LT = JSON.parse(readFileSync(new URL('./lithuania.json', import.meta.url), 'utf8'));
 
 Object.assign(BN.countriesBn, europeBn);
 for (const c of europeCountries) {
@@ -63,6 +64,7 @@ const migrationLinks = [
 ];
 const studyLinks = [
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
+  ['lithuania-programmes.html', 'Lithuania programme finder', 'Fees, deadlines and scholarships'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
   ['career-counselling.html', 'Career counselling', 'Choose the course for the career'],
   ['guides/scholarship-deadlines-2027.html', 'Scholarship calendar', 'What closes when in 2027'],
@@ -98,7 +100,7 @@ const orgSchema = {
   ],
 };
 const crumbNames = {
-  'europe.html': 'Europe', 'guides.html': 'Guides', 'quiz.html': 'Quiz',
+  'lithuania-programmes.html': 'Lithuania programme finder', 'europe.html': 'Europe', 'guides.html': 'Guides', 'quiz.html': 'Quiz',
   'destinations.html': 'Destinations', 'work-abroad.html': 'Work abroad', 'skilled-migration.html': 'Skilled migration',
   'digital-nomad.html': 'Digital nomad visas', 'residency-citizenship.html': 'Residency & second citizenship', 'languages.html': 'Language courses',
   'scholarships.html': 'Scholarships', 'career-counselling.html': 'Career counselling', 'about.html': 'About', 'contact.html': 'Contact',
@@ -128,6 +130,7 @@ function breadcrumbSchema(path) {
   const [dir, file] = path.includes('/') ? path.split('/') : [null, path];
   if (dir === 'countries') items.push(['Destinations', 'destinations.html'], [countries.find((c) => `${c.slug}.html` === file).name, path]);
   else if (dir === 'visas') items.push([visaTypes.find((v) => `${v.key}.html` === file).title, path]);
+  else if (path === 'lithuania-programmes.html') items.push(['Lithuania', 'countries/lithuania.html'], [crumbNames[path], path]);
   else if (crumbNames[path]) items.push([crumbNames[path], path]);
   return { '@type': 'BreadcrumbList', itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}/${p}` })) };
 }
@@ -620,6 +623,7 @@ ${phead({ root, crumbs: [`<a href="${root}destinations.html">Destinations</a>`, 
 ${panels}
 ${c.slug === 'china' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our China office</span><h2>On the ground in <em>Dalian.</em></h2></div><div><p class="lede">Eximo has an office in Dalian, Liaoning Province. Students and patients in China can reach us locally; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
 ${c.slug === 'italy' ? `<section class="sec sec--sm sec--tint"><div class="wrap cols"><div><span class="label">Our official office</span><h2>Based in <em>Genova.</em></h2></div><div><p class="lede">Eximo’s official office is in Sestri Ponente, Genova. Clients in Italy can meet us in person; clients in Bangladesh are advised by phone, WhatsApp and video call.</p><dl class="contact-dl"><div><dt>Address</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div></dl></div></div></section>` : ''}
+${c.slug === 'lithuania' ? `<section class="sec sec--sm"><div class="wrap">${ltPromo(root)}</div></section>` : ''}
 ${quizzes.some((z) => z.key === c.slug) ? quizPromo(root, false, c.slug) : ''}
 ${c.region === 'Europe' ? artStrip(root, false, c.slug) : ''}
 <section class="sec sec--sm" style="margin-top:56px">
@@ -896,6 +900,76 @@ ${cta(root, 'Which language, <em>which level?</em>', 'Tell us your destination a
   return layout({ title: `IELTS, German, Japanese, Korean & Italian Courses | ${site.name}`, description: 'Language courses for study, work and migration abroad: IELTS, German, Japanese (JLPT/JFT), Korean (EPS-TOPIK) and Italian, through our partner institutes.', root, active: 'study', body, path: 'languages.html', schema: languageCourses.map((l) => ({ '@type': 'Course', name: `${l.lang}: ${l.course}`, description: `${l.levels}. Exam: ${l.exam}. For: ${l.for}.`, provider: { '@id': `${site.url}/#org` } })) });
 }
 
+// Card that leads to the Lithuania programme finder
+const ltPromo = (root, q = '', title = `${LT.rows.length} programmes in Lithuania, searchable`, text = 'Compare tuition, deadlines, application fees and scholarships for Bangladeshi students.') => `<a class="qz-promo" href="${root}lithuania-programmes.html${q}"><span class="qz-promo-n" aria-hidden="true">LT</span><span><strong>${title}</strong><span>${text}</span></span><span class="btn">Find a programme ${A}</span></a>`;
+
+// Lithuania programme finder. Data: build/lithuania.json (also sent to the browser as assets/js/lithuania.json).
+function lithuaniaPage() {
+  const root = '', path = 'lithuania-programmes.html';
+  const by = (l) => LT.rows.filter((p) => p.l === l);
+  const eur = (n) => (n ? `€${n.toLocaleString('en-US')}` : 'Ask');
+  const unis = LT.unis.map((u, i) => ({ ...u, rows: LT.rows.filter((p) => p.u === i) })).filter((u) => u.rows.length).sort((a, b) => a.n.localeCompare(b.n, 'en'));
+  const levels = [['B', 'Bachelor’s'], ['M', 'Master’s'], ['P', 'PhD']];
+  const awards = [
+    ['Funded', 'Choreomundus Master’s, Vytautas Magnus University', '30 funded places in an Erasmus Mundus dance and heritage degree. No application fee.', '15 January 2027', '2027-01-15'],
+    ['10–80%', 'LCC International University', 'Need-based aid for Bachelor’s students, plus merit awards. Total support stops at 90% of tuition.', '15 February 2027 (early date)', '2027-02-15'],
+    ['100%', 'Vilnius University, Master’s', 'Five full tuition waivers for the strongest non-EU applicants across the university.', '1 April 2027', '2027-04-01'],
+    ['100%, 50%, 25%', 'VILNIUS TECH, Bachelor’s and Master’s', 'Tuition-free places need marks of 80% or more. Partial awards need 70% or more.', '20 April 2027', '2027-04-20'],
+    ['Up to 50%', 'ISM University', 'For top early applicants, chosen by a test or task.', '30 April 2027', '2027-04-30'],
+    ['100%', 'Mykolas Romeris University, Bachelor’s', 'Two full waivers shared by all other non-EU countries. Average of 8.5 out of 10 or higher, and B2 English.', 'Apply by 1 June 2027', '2027-06-01'],
+    ['Full or partial', 'Kaunas University of Technology', 'You are considered automatically. The full waiver is for Master’s; Bachelor’s awards are partial.', 'With your application', ''],
+    ['40% or 20%', 'SMK College', '40% talent award for year one, or 20% for business programmes. 80% school average needed.', '20 August 2027', '2027-08-20'],
+    ['Tuition + stipend', 'State-funded PhD places', 'No tuition, and €1,406 a month in year one, then €1,628. Open to non-EU applicants by competition.', 'Calls open in spring 2027', ''],
+  ];
+  const faq = [
+    ['Can Bangladeshi students get a scholarship in Lithuania?', 'Yes, from some universities. Vilnius University, VILNIUS TECH, KTU, Mykolas Romeris University, ISM, LCC and SMK have awards that Bangladeshi applicants can compete for. The state scholarship for full Master’s degrees does not include Bangladesh.'],
+    ['How much is tuition in Lithuania for Bangladeshi students?', `Most Bachelor’s programmes cost about €2,800 to €5,000 a year and most Master’s €4,700 to €6,500. Medicine and Dentistry cost €12,800 to €15,000 a year.`],
+    ['Do I need a maths test to study in Lithuania?', 'Often, yes. Several universities ask applicants educated in Bangladesh for the Online Mathematics Placement Test (OMPT), including Vilnius University, VILNIUS TECH, VMU, Mykolas Romeris and Klaipėda University. The version and pass mark depend on the programme.'],
+    ['When is the application deadline for Lithuania?', 'For September 2027 most universities close between 1 May and 1 June 2027 for applicants who need a residence permit. Some colleges close earlier: Vilniaus kolegija on 28 February and LIK on 31 March 2027.'],
+  ];
+  const body = `
+${phead({ root, crumbs: ['<a href="destinations.html">Destinations</a>', '<a href="countries/lithuania.html">Lithuania</a>', '<span>Programmes</span>'], label: 'Study in Lithuania · For Bangladeshi students', h1: 'Find your degree <em>in Lithuania.</em>', lede: `${LT.rows.length} programmes for international students at ${unis.length} institutions, with tuition, deadlines, application fees and scholarships.`, review: false,
+    extra: `<div class="pf-stats"><div><b>${by('B').length}</b><span>Bachelor’s</span></div><div><b>${by('M').length}</b><span>Master’s</span></div><div><b>${by('P').length}</b><span>PhD fields</span></div><div><b>1 May</b><span>closing date at Vilnius University and VMU</span></div></div>` })}
+<section class="sec sec--flush pf-sec" id="finder"><div class="wrap pf" data-pf="assets/js/lithuania.json" data-wa="${site.whatsapp}">
+  <div class="chips" role="group" aria-label="Level">${levels.map(([l, n], i) => `<button type="button" data-l="${l}" aria-pressed="${!i}"${i ? '' : ' class="is-on"'}>${n} <small>${by(l).length}</small></button>`).join('')}</div>
+  <form role="search">
+    <label class="pf-f pf-f--q">Subject, university or city<input name="q" type="search" placeholder="e.g. nursing, KTU, Vilnius" autocomplete="off"></label>
+    <label class="pf-f">Subject area<select name="a"><option value="">All subjects</option>${LT.areas.map((a, i) => `<option value="${i}">${esc(a)}</option>`).join('')}</select></label>
+    <label class="pf-f">Tuition a year<select name="m"><option value="0">Any</option>${[3000, 4000, 5000, 6500].map((n) => `<option value="${n}">Up to ${eur(n)}</option>`).join('')}</select></label>
+    <label class="pf-f pf-f--o">Sort by<select name="o"><option value="az">A to Z</option><option value="fee">Lowest tuition</option></select></label>
+    <div class="pf-checks"><label><input type="checkbox" name="s"> Scholarship open to Bangladeshis</label><label><input type="checkbox" name="t"> No maths test listed</label></div>
+  </form>
+  <p class="pf-count" data-pf-count aria-live="polite">Loading programmes…</p>
+  <div data-pf-list></div>
+  <button type="button" class="btn btn--line btn--block pf-more" data-pf-more hidden>Show more</button>
+  <p class="small" style="margin-top:18px">* Last date we could find, not yet confirmed for 2027. Tuition is per year for non-EU students; some fees are still the 2026/27 amount. Confirm the teaching language and fee with the university before you pay. Checked ${LT.checked}.</p>
+</div></section>
+<section class="sec sec--tint" id="scholarships"><div class="wrap">
+  ${head('01', 'Scholarships', 'Open to <em>Bangladeshis.</em>', 'You compete for these. None is guaranteed. The state scholarship for full Master’s degrees does not include Bangladesh.')}
+  <div class="pf-aw">${awards.map(([b, h, p, d, u]) => `<article${u ? ` data-until="${u}"` : ''}><b>${b}</b><h3>${h}</h3><p>${p}</p><p class="pf-d">${d}</p></article>`).join('')}</div>
+</div></section>
+<section class="sec"><div class="wrap">
+  ${head('02', 'Before you apply', 'Six rules that <em>catch people out.</em>')}
+  <div class="grid-3" style="row-gap:36px">
+    <div><h3>The maths test</h3><p>Many universities ask applicants educated in Bangladesh for the OMPT, an online maths exam. VMU wants it done by 15 April 2027. Book early; attempts are limited.</p></div>
+    <div><h3>Your study gap</h3><p>Vilnius University accepts a gap of up to five years since your last degree. A job does not cover a longer one.</p></div>
+    <div><h3>HSC GPA</h3><p>Klaipėda University, Kauno kolegija and St. Ignatius of Loyola College ask for at least 3.50.</p></div>
+    <div><h3>Closing early</h3><p>Mykolas Romeris University takes up to 200 applications per country, then stops. Apply well before the last day.</p></div>
+    <div><h3>Length of your degree</h3><p>For a Master’s, Mykolas Romeris and Klaipėda University want a four-year Bachelor’s from Bangladesh.</p></div>
+    <div><h3>Residence permit dates</h3><p>Admission is not the last deadline. Klaipėda State College wants permit applications in by 1 June 2027, and Klaipėda University wants biometrics done by 18 July.</p></div>
+  </div>
+</div></section>
+<section class="sec sec--tint" id="universities"><div class="wrap">
+  ${head('03', 'All institutions', 'Browse by <em>university.</em>', 'Tap a name for its deadlines, fees and full programme list.')}
+  ${unis.map((u) => `<details class="pf-uni"><summary>${esc(u.n)}<span>${u.rows.length}</span></summary><dl>${[['City', u.c], ['Application fee', u.app], ['Bachelor’s deadline', u.b], ['Master’s deadline', u.m], ['PhD deadline', u.p], ['Rule to know', u.rule], ['Scholarships', u.s + (u.sd ? ` Deadline: ${u.sd}.` : '')]].filter((r) => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${levels.map(([l, n]) => { const r = u.rows.filter((p) => p.l === l); return r.length ? `<h4>${n}</h4><ul>${r.map((p) => `<li>${esc(p.t)}<span>${p.l === 'P' && !p.f ? 'Funded' : eur(p.f)}</span></li>`).join('')}</ul>` : ''; }).join('')}<p><a class="tlink" href="${u.url}" target="_blank" rel="noopener">Official page</a></p></details>`).join('\n  ')}
+</div></section>
+<section class="sec"><div class="wrap cols"><div><span class="label">Take it with you</span><h2>The full list <em>in Excel.</em></h2></div><div><p class="lede">All ${LT.rows.length} programmes with fees, deadlines, scholarship notes and links, sorted by level.</p><p><a class="btn" href="assets/files/study-in-lithuania-programmes.xlsx" download>Download the Excel file ${A}</a></p><p class="small">Sources: <a href="https://studyin.lt/programs/" target="_blank" rel="noopener">Study in Lithuania</a>, the national database, and each university’s own admission pages. Checked ${LT.checked}.</p></div></div></section>
+<section class="sec sec--sm"><div class="wrap"><span class="label">Questions</span>${faq.map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
+${cta(root, 'Which programme <em>fits you?</em>', 'Send us your results. We will tell you where you qualify, which test you need and which awards are worth trying for.')}
+<script defer src="assets/js/programmes.js"></script>`;
+  return layout({ title: `Study in Lithuania from Bangladesh: ${LT.rows.length} Programmes, Fees & Scholarships`, description: `Search ${LT.rows.length} Bachelor’s, Master’s and PhD programmes in Lithuania for Bangladeshi students: tuition, 2027 deadlines, application fees and scholarships.`, root, active: 'study', body, path, schema: [faqSchema(faq), { '@type': 'Dataset', name: 'Programmes in Lithuania for Bangladeshi students', description: `Tuition, deadlines, application fees and scholarships for ${LT.rows.length} programmes at ${unis.length} institutions in Lithuania.`, url: pageUrl(path), dateModified: '2026-12-28', creator: { '@id': `${site.url}/#org` }, isBasedOn: 'https://studyin.lt/programs/', distribution: { '@type': 'DataDownload', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', contentUrl: `${site.url}/assets/files/study-in-lithuania-programmes.xlsx` } }] });
+}
+
 function scholarshipsPage() {
   const root = '';
   const rows = [
@@ -923,6 +997,7 @@ ${phead({ root, crumbs: ['<span>Study</span>', '<span>Scholarships</span>'], lab
     <div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr><th>Scholarship</th><th>Country</th><th>Level</th><th>Typically covers</th></tr></thead>
     <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td data-h="Country">${r[1]}</td><td data-h="Level">${r[2]}</td><td data-h="Covers">${r[3]}</td></tr>`).join('')}</tbody></table></div>
     <div class="callout"><strong>Which ones are open now?</strong><a class="tlink" href="guides/scholarship-deadlines-2027.html">See the 2027 deadline calendar</a></div>
+    <div style="margin-top:24px">${ltPromo(root, '?scholarship=1', 'Lithuania: search programmes with scholarships', 'See which universities have awards that Bangladeshi students can compete for.')}</div>
   </div>
 </section>
 <section class="sec sec--tint">
@@ -1202,6 +1277,7 @@ const pages = [
   ['skilled-migration.html', skilledPage], ['digital-nomad.html', nomadPage], ['residency-citizenship.html', citizenshipPage],
   ['languages.html', languagesPage], ['scholarships.html', scholarshipsPage], ['career-counselling.html', careerPage],
   ['about.html', aboutPage], ['contact.html', contactPage], ['guides.html', () => guidesPage(false)], ['quiz.html', () => quizPage(false)],
+  ['lithuania-programmes.html', lithuaniaPage],
 ];
 pages.forEach(([p, fn]) => out(p, fn()));
 countries.forEach((c) => out(`countries/${c.slug}.html`, countryPage(c)));
@@ -1507,6 +1583,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Residency & second citizenship](${site.url}/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
 - [Language courses](${site.url}/languages.html): IELTS, German, Japanese, Korean, Italian
 - [Scholarships](${site.url}/scholarships.html): funded study abroad for Bangladeshi students
+- [Lithuania programme finder](${site.url}/lithuania-programmes.html): ${LT.rows.length} programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
 - [All destinations compared](${site.url}/destinations.html)
 
 ## Visa types
@@ -1538,5 +1615,6 @@ const clientData = {
     visas: Object.fromEntries(Object.entries(c.visas).map(([k, v]) => [k, { name: v.name, time: v.time }])),
   })),
 };
+out('assets/js/lithuania.json', JSON.stringify(LT));
 out('assets/js/data.js', `window.EXIMO=${JSON.stringify(clientData)};`);
 console.log(`Built ${pages.length + countries.length + visaTypes.length} pages → ${OUT}`);
