@@ -14,7 +14,7 @@ import { europeBn } from './europe-bn.mjs';
 import { articles, artSources, ART_DATE } from './articles.mjs';
 import { quizzes, quizText, QUIZ_REVIEWED } from './quiz.mjs';
 import { tr as ltTr, page as LTB, missing as ltMissing } from './lithuania-bn.mjs';
-import { hubCountries, hubAwards, hubFaq } from './programme-hub.mjs';
+import { hubCountries, hubAwards, hubFaq, hubRegion } from './programme-hub.mjs';
 import { tr as hubTr, missing as hubMissing } from './programme-hub-bn.mjs';
 const hubBn = 'প্রোগ্রাম ও স্কলারশিপ সার্চ';
 const LT = JSON.parse(readFileSync(new URL('./lithuania.json', import.meta.url), 'utf8'));
@@ -67,7 +67,7 @@ const migrationLinks = [
   ['residency-citizenship.html', 'Residency & second citizenship', 'Investment programmes with partner lawyers'],
 ];
 const studyLinks = [
-  ['programmes.html', 'Find a programme', 'Search degrees in eight countries'],
+  ['programmes.html', 'Find a programme', `Search degrees in ${hubCountries.length} countries`],
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
   ['lithuania-programmes.html', 'Lithuania programme finder', 'Fees, deadlines and scholarships'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
@@ -931,6 +931,7 @@ function lithuaniaPage() {
   const eur = (n) => (n ? `€${n.toLocaleString('en-US')}` : 'Ask');
   const unis = LT.unis.map((u, i) => ({ ...u, rows: LT.rows.filter((p) => p.u === i) })).filter((u) => u.rows.length).sort((a, b) => a.n.localeCompare(b.n, 'en'));
   const levels = [['B', 'Bachelor’s'], ['M', 'Master’s'], ['P', 'PhD']];
+
   const awards = ltAwards;
   const faq = [
     ['Can Bangladeshi students get a scholarship in Lithuania?', 'Yes, from some universities. Vilnius University, VILNIUS TECH, KTU, Mykolas Romeris University, ISM, LCC and SMK have awards that Bangladeshi applicants can compete for. The state scholarship for full Master’s degrees does not include Bangladesh.'],
@@ -1044,23 +1045,26 @@ const bnHubPromo = (root, slug = '') => {
 function hubPage(bn) {
   const root = bn ? '../' : '', path = `${bn ? 'bn/' : ''}programmes.html`, L = (en, b) => (bn ? b : en), N = (n) => (bn ? bnDigits(n.toLocaleString('en-US')) : n.toLocaleString('en-US'));
   const all = Object.values(hubData).flatMap((d) => d.rows), by = (l) => all.filter((p) => p.l === l).length;
-  const cs = [...hubCountries].sort((a, b) => a[2].localeCompare(b[2])), nm = (c) => (bn ? c[3] : c[2]), schs = hubSchs(bn), levels = [['B', 'Bachelor’s'], ['M', 'Master’s'], ['P', 'PhD']];
+  const cs = [...hubCountries].sort((a, b) => a[2].localeCompare(b[2])), nm = (c) => (bn ? c[3] : c[2]), schs = hubSchs(bn), levels = [['B', 'Bachelor’s'], ['M', 'Master’s'], ['P', 'PhD'], ['L', bn ? 'Japanese ভাষা' : 'Japanese language']];
+  const reg = (cc) => hubRegion[cc] || 'eu', regions = [['', L('All', 'সব')], ['eu', L('Europe', 'ইউরোপ')], ['as', L('Asia', 'এশিয়া')], ['uk', L('UK & USA', 'UK ও USA')]];
   const label = { it: L('By income', 'আয় অনুযায়ী'), ro: L('€2,000–10,000', '€২,০০০–১০,০০০') };
-  const meta = Object.fromEntries(cs.map((c) => [c[0], [nm(c), hubData[c[0]].checked, label[c[0]] || '', c[2], c[1]]]));
+  const meta = Object.fromEntries(cs.map((c) => [c[0], [nm(c), hubData[c[0]].checked, label[c[0]] || '', c[2], c[1], reg(c[0]), levels.map(([l]) => hubData[c[0]].rows.filter((p) => p.l === l).length)]]));
   const crumb = L('Find a programme', hubBn), hero = {
     h1: L('Every degree, <em>one search.</em>', 'সব ডিগ্রি, <em>এক সার্চে।</em>'),
-    lede: L(`${N(hubTotal)} programmes for international students in ${cs.length} European countries, with tuition, deadlines and scholarships open to Bangladeshis. More countries are coming.`, `ইউরোপের ${N(cs.length)}টি দেশে বিদেশি শিক্ষার্থীদের জন্য ${N(hubTotal)}টি প্রোগ্রাম। টিউশন, শেষ তারিখ আর বাংলাদেশিদের জন্য স্কলারশিপ একসঙ্গে। আরও দেশ আসছে।`),
+    lede: L(`${N(hubTotal)} programmes for international students in ${cs.length} countries, with tuition, deadlines and scholarships for Bangladeshis. Japanese language schools are in here too.`, `${N(cs.length)}টি দেশে বিদেশি শিক্ষার্থীদের জন্য ${N(hubTotal)}টি প্রোগ্রাম। টিউশন, শেষ তারিখ আর বাংলাদেশিদের জন্য স্কলারশিপ একসঙ্গে। Japanese language school-ও আছে।`),
     review: false,
   };
   const opt = (v, t) => `<option value="${v}">${t}</option>`;
   const body = `
-${bn ? bnPhead({ root, crumb, label: 'ইউরোপে পড়াশোনা · বাংলাদেশি শিক্ষার্থীদের জন্য', ...hero }) : phead({ root, crumbs: ['<span>Study</span>', '<span>Find a programme</span>'], label: 'Study in Europe · For Bangladeshi students', ...hero })}
+${bn ? bnPhead({ root, crumb, label: 'বিদেশে পড়াশোনা · বাংলাদেশি শিক্ষার্থীদের জন্য', ...hero }) : phead({ root, crumbs: ['<span>Study</span>', '<span>Find a programme</span>'], label: 'Study abroad · For Bangladeshi students', ...hero })}
 <section class="sec sec--flush pf-sec" id="finder"><div class="wrap pf hub" data-hub="${root}assets/js/pf/" data-wa="${site.whatsapp}">
   <div class="hub-view" role="group" aria-label="${L('What to search', 'কী খুঁজবেন')}"><button type="button" data-v="p" class="is-on" aria-pressed="true">${L('Programmes', 'প্রোগ্রাম')} <small>${N(hubTotal)}</small></button><button type="button" data-v="s" aria-pressed="false">${L('Scholarships', 'স্কলারশিপ')} <small>${N(schs.length)}</small></button></div>
   <p class="hub-h" id="hub-c">${L('Country', 'দেশ')} <span>${L('Pick one or several', 'এক বা একাধিক বাছুন')}</span></p>
-  <div class="chips hub-c" role="group" aria-labelledby="hub-c"><button type="button" data-c="" class="is-on" aria-pressed="true">${L('All countries', 'সব দেশ')}</button>${cs.map((c) => `<button type="button" data-c="${c[0]}" aria-pressed="false">${nm(c)} <small>${N(hubData[c[0]].rows.length)}</small></button>`).join('')}</div>
+  <div class="hub-r" role="group" aria-label="${L('Region', 'অঞ্চল')}">${regions.map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="${!r}"${r ? '' : ' class="is-on"'}>${t}</button>`).join('')}</div>
+  <div class="chips hub-c" role="group" aria-labelledby="hub-c"><button type="button" data-c="" class="is-on" aria-pressed="true">${L('All countries', 'সব দেশ')}</button>${cs.map((c) => `<button type="button" data-c="${c[0]}" data-g="${reg(c[0])}" aria-pressed="false">${nm(c)} <small>${N(hubData[c[0]].rows.length)}</small></button>`).join('')}</div>
+  <button type="button" class="tlink hub-all" data-all hidden aria-expanded="false">${L('Show all countries', 'সব দেশ দেখুন')}</button>
   <p class="hub-h" id="hub-l">${L('Level', 'ডিগ্রির স্তর')}</p>
-  <div class="chips" role="group" aria-labelledby="hub-l">${levels.map(([l, n]) => `<button type="button" data-l="${l}" aria-pressed="${l === 'M'}"${l === 'M' ? ' class="is-on"' : ''}>${n} <small>${N(by(l))}</small></button>`).join('')}</div>
+  <div class="chips hub-lv" role="group" aria-labelledby="hub-l">${levels.map(([l, n]) => `<button type="button" data-l="${l}" aria-pressed="${l === 'M'}"${l === 'M' ? ' class="is-on"' : ''}>${n} <small>${N(by(l))}</small></button>`).join('')}</div>
   <form role="search">
     <label class="pf-f pf-f--q">${L('Subject, university or city', 'বিষয়, বিশ্ববিদ্যালয় বা শহর (ইংরেজিতে লিখুন)')}<input name="q" type="search" placeholder="${L('e.g. data science, Lund, Dublin', 'যেমন: data science, Lund, Dublin')}" autocomplete="off"></label>
     <label class="pf-f">${L('Subject area', 'বিষয়ের ধরন')}<select name="a">${opt('', L('All subjects', 'সব বিষয়'))}${LT.areas.map((a, i) => opt(i, bn ? ltTr(a) : esc(a))).join('')}</select></label>
@@ -1071,8 +1075,8 @@ ${bn ? bnPhead({ root, crumb, label: 'ইউরোপে পড়াশোন�
   <div class="hub-notes" data-notes>${cs.map((c) => `<p data-cc="${c[0]}" hidden><b>${nm(c)}:</b> ${bn ? c[13] : c[12]} ${L('Checked', 'যাচাই')} ${bn ? hubTr(hubData[c[0]].checked) : hubData[c[0]].checked}.${c[0] === 'lt' ? ` <a class="tlink" href="lithuania-programmes.html">${L('Full Lithuania page', 'লিথুয়ানিয়ার পুরো পেজ')}</a>` : ''}</p>`).join('')}</div>
   <p class="pf-count" data-pf-count aria-live="polite">${L('Loading programmes…', 'প্রোগ্রাম লোড হচ্ছে…')}</p>
   <div data-pane="p"><div data-pf-list></div><button type="button" class="btn btn--line btn--block pf-more" data-pf-more hidden>${L('Show more', 'আরও দেখুন')}</button>
-  <p class="small" style="margin-top:18px">${L('Tuition is per year for non-EU students. Fees in other currencies are converted to euros and rounded. Confirm the fee, deadline and teaching language on the official page before you pay anything.', 'টিউশন EU-র বাইরের শিক্ষার্থীদের এক বছরের ফি। অন্য মুদ্রার ফি ইউরোতে হিসাব করে কাছাকাছি সংখ্যায় দেওয়া। টাকা দেওয়ার আগে ফি, শেষ তারিখ ও পড়ানোর ভাষা অফিসিয়াল পেজে মিলিয়ে নিন।')}</p></div>
-  <div data-pane="s" hidden><div class="pf-aw">${schs.map(([cc, lv, amt, name, t, d, until, url]) => `<article data-cc="${cc}" data-lv="${lv}"${until ? ` data-until="${until}"` : ''}><span class="hub-tag">${nm(cs.find((c) => c[0] === cc))} · ${levels.filter(([l]) => lv.includes(l)).map(([, n]) => n).join(', ')}</span><b>${amt}</b><h3>${name}</h3><p>${t}</p><p class="pf-d">${d}</p><a class="tlink" href="${url}"${/^http/.test(url) ? ' target="_blank" rel="noopener"' : ''}>${/^http/.test(url) ? L('Official page', 'অফিসিয়াল পেজ') : L('More on Lithuania', 'লিথুয়ানিয়া নিয়ে আরও')}</a></article>`).join('')}</div>
+  <p class="small" style="margin-top:18px">${L('Tuition is per year for international students. Fees in other currencies are converted to euros and rounded. Confirm the fee, deadline and teaching language on the official page before you pay anything.', 'টিউশন বিদেশি শিক্ষার্থীদের এক বছরের ফি। অন্য মুদ্রার ফি ইউরোতে হিসাব করে কাছাকাছি সংখ্যায় দেওয়া। টাকা দেওয়ার আগে ফি, শেষ তারিখ ও পড়ানোর ভাষা অফিসিয়াল পেজে মিলিয়ে নিন।')}</p></div>
+  <div data-pane="s" hidden><div class="pf-aw">${schs.map(([cc, lv, amt, name, t, d, until, url]) => `<article data-cc="${cc}" data-lv="${lv}"${until ? ` data-until="${until}"` : ''}><span class="hub-tag">${cc === 'eu' ? L('Several European countries', 'ইউরোপের কয়েকটি দেশ') : nm(cs.find((c) => c[0] === cc))} · ${levels.filter(([l]) => lv.includes(l)).map(([, n]) => n).join(', ')}</span><b>${amt}</b><h3>${name}</h3><p>${t}</p><p class="pf-d">${d}</p><a class="tlink" href="${url}"${/^http/.test(url) ? ' target="_blank" rel="noopener"' : ''}>${/^http/.test(url) ? L('Official page', 'অফিসিয়াল পেজ') : L('More on Lithuania', 'লিথুয়ানিয়া নিয়ে আরও')}</a></article>`).join('')}</div>
   <p class="pf-none" data-aw-none hidden>${L('No scholarship listed for this choice. Try another level or country.', 'এই বাছাইয়ে কোনো স্কলারশিপ নেই। অন্য স্তর বা দেশ দেখুন।')}</p>
   <p class="small" style="margin-top:18px">${L('You compete for these. None is guaranteed.', 'এগুলো প্রতিযোগিতা করে পেতে হয়, কোনোটিই নিশ্চিত নয়।')}</p></div>
   <script type="application/json" id="hub-countries">${JSON.stringify(meta)}</script>
@@ -1082,15 +1086,15 @@ ${bn ? bnPhead({ root, crumb, label: 'ইউরোপে পড়াশোন�
   ${head(L('01', '০১'), L('Compare countries', 'দেশ তুলনা'), L('What to expect <em>in each.</em>', 'কোন দেশে <em>কেমন।</em>'), L('Tap a country for how to apply and the rule that catches people out.', 'দেশের নামে চাপ দিন: কীভাবে আবেদন, আর যে নিয়মে অনেকে আটকে যান।'))}
   ${cs.map((c) => `<details class="pf-uni hub-cty"><summary>${nm(c)}<span>${bn ? c[5] : c[4]}</span></summary><dl>${[[L('Deadline', 'শেষ তারিখ'), bn ? c[7] : c[6]], [L('How to apply', 'আবেদন'), bn ? c[9] : c[8]], [L('Rule to know', 'যে নিয়ম জানা দরকার'), bn ? c[11] : c[10]], [L('This list', 'এই তালিকা'), bn ? c[13] : c[12]]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p><a class="tlink" href="${root}${bn && bnGuides.includes(c[1]) ? 'bn/' : ''}countries/${c[1]}.html">${L(`${c[2]} visa guide`, `${c[3]}: ভিসা গাইড${bnGuides.includes(c[1]) ? '' : ' (English)'}`)}</a> &nbsp; <a class="tlink" href="${c[15]}" target="_blank" rel="noopener">${c[14]}</a></p></details>`).join('\n  ')}
 </div></section>
-<section class="sec"><div class="wrap cols"><div><span class="label">${L('Take it with you', 'সঙ্গে রাখুন')}</span><h2>${L('The full list <em>in Excel.</em>', 'পুরো তালিকা <em>Excel-এ।</em>')}</h2></div><div><p class="lede">${L(`All ${N(hubTotal)} programmes, one sheet per country, plus every scholarship with its link.`, `${N(hubTotal)}টি প্রোগ্রাম, প্রতিটি দেশের আলাদা sheet, সঙ্গে সব স্কলারশিপের লিংক। ফাইলটি ইংরেজিতে।`)}</p><p><a class="btn" href="${root}assets/files/study-in-europe-programmes.xlsx" download>${L('Download the Excel file', 'Excel ফাইল ডাউনলোড করুন')} ${A}</a></p></div></div></section>
+<section class="sec"><div class="wrap cols"><div><span class="label">${L('Take it with you', 'সঙ্গে রাখুন')}</span><h2>${L('The full list <em>in Excel.</em>', 'পুরো তালিকা <em>Excel-এ।</em>')}</h2></div><div><p class="lede">${L(`All ${N(hubTotal)} programmes, one sheet per country, plus every scholarship with its link.`, `${N(hubTotal)}টি প্রোগ্রাম, প্রতিটি দেশের আলাদা sheet, সঙ্গে সব স্কলারশিপের লিংক। ফাইলটি ইংরেজিতে।`)}</p><p><a class="btn" href="${root}assets/files/study-abroad-programmes.xlsx" download>${L('Download the Excel file', 'Excel ফাইল ডাউনলোড করুন')} ${A}</a></p></div></div></section>
 <section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Questions', 'প্রশ্ন ও উত্তর')}</span>${hubFaq[bn ? 'bn' : 'en'].map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
 ${bn ? bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন্য?</em>', 'আপনার রেজাল্ট ও বাজেট পাঠান। কোথায় যোগ্য আর কোন স্কলারশিপে চেষ্টা করা যায়, আমরা জানাব।') : cta(root, 'Which programme <em>fits you?</em>', 'Send us your results and budget. We will tell you where you qualify and which scholarships are worth trying for.')}
 <script defer src="${root}assets/js/programme-hub.js"></script>`;
   const names = cs.map((c) => c[2]);
   return layout({ ...(bn ? { lang: 'bn' } : { active: 'study' }), root, path, body,
-    title: bn ? `ইউরোপে পড়াশোনা: ${N(hubRound)}+ প্রোগ্রাম ও স্কলারশিপ সার্চ | ${site.name}` : `Study in Europe from Bangladesh: ${N(hubRound)}+ Programmes & Scholarships`,
-    description: bn ? `সুইডেন, জার্মানি, ডেনমার্ক, আয়ারল্যান্ড, ইতালিসহ ${N(cs.length)} দেশের ${N(hubTotal)}টি প্রোগ্রাম: টিউশন, ২০২৭-এর শেষ তারিখ ও বাংলাদেশিদের স্কলারশিপ।` : `Search ${N(hubTotal)} degrees in ${names.slice(0, -1).join(', ')} and ${names.at(-1)}: tuition, 2027 deadlines and scholarships for Bangladeshis.`,
-    schema: [faqSchema(hubFaq[bn ? 'bn' : 'en']), ...(bn ? [] : [{ '@type': 'Dataset', name: 'English-taught programmes in Europe for Bangladeshi students', description: `Tuition, deadlines and scholarships for ${hubTotal} programmes in ${names.join(', ')}.`, url: pageUrl(path), creator: { '@id': `${site.url}/#org` }, spatialCoverage: names, distribution: { '@type': 'DataDownload', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', contentUrl: `${site.url}/assets/files/study-in-europe-programmes.xlsx` } }])] });
+    title: bn ? `বিদেশে পড়াশোনা: ${N(hubRound)}+ প্রোগ্রাম ও স্কলারশিপ সার্চ | ${site.name}` : `Study Abroad from Bangladesh: ${N(hubRound)}+ Programmes & Scholarships`,
+    description: bn ? `UK, USA, জার্মানি, সুইডেন, ইতালি, চীন, জাপানসহ ${N(cs.length)} দেশের ${N(hubTotal)}টি প্রোগ্রাম: টিউশন, ২০২৭-এর শেষ তারিখ ও বাংলাদেশিদের স্কলারশিপ।` : `Search ${N(hubTotal)} programmes in ${cs.length} countries, from the UK, USA, Germany and Sweden to Japan and China: tuition, 2027 deadlines and scholarships for Bangladeshis.`,
+    schema: [faqSchema(hubFaq[bn ? 'bn' : 'en']), ...(bn ? [] : [{ '@type': 'Dataset', name: 'Study programmes abroad for Bangladeshi students', description: `Tuition, deadlines and scholarships for ${hubTotal} programmes in ${names.join(', ')}.`, url: pageUrl(path), creator: { '@id': `${site.url}/#org` }, spatialCoverage: names, distribution: { '@type': 'DataDownload', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', contentUrl: `${site.url}/assets/files/study-abroad-programmes.xlsx` } }])] });
 }
 
 function scholarshipsPage() {
@@ -1713,7 +1717,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Residency & second citizenship](${site.url}/residency-citizenship.html): investment programmes and rules for Bangladeshi nationals
 - [Language courses](${site.url}/languages.html): IELTS, German, Japanese, Korean, Italian
 - [Scholarships](${site.url}/scholarships.html): funded study abroad for Bangladeshi students
-- [Programme and scholarship search](${site.url}/programmes.html): ${hubTotal} English-taught programmes in ${hubCountries.map((c) => c[2]).join(', ')} with tuition, deadlines and scholarships for Bangladeshi students
+- [Programme and scholarship search](${site.url}/programmes.html): ${hubTotal} programmes in ${hubCountries.map((c) => c[2]).join(', ')} with tuition, deadlines and scholarships for Bangladeshi students
 - [Programme search in Bangla](${site.url}/bn/programmes.html)
 - [Lithuania programme finder](${site.url}/lithuania-programmes.html): ${LT.rows.length} programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
 - [Lithuania programme finder in Bangla](${site.url}/bn/lithuania-programmes.html)

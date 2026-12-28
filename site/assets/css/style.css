@@ -822,6 +822,14 @@ tr[hidden] { display: none !important; }
   .pf-aw { grid-template-columns: 1fr; } .pf-uni ul { columns: 1; }
 }
 /* Programme and scholarship search across countries */
+.hub-r { display: flex; gap: 22px; margin: 0 0 12px; border-bottom: 1px solid var(--rule); }
+.hub-r button { min-height: 44px; padding: 0 2px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font-size: .96rem; color: var(--muted); cursor: pointer; }
+.hub-r button.is-on { color: var(--navy); font-weight: 500; border-color: var(--navy); }
+.pf .chips button[hidden], .hub-all[hidden] { display: none; }
+.pf .chips.hub-c { max-height: 166px; overflow: hidden; margin-bottom: 10px; }
+.pf .chips.hub-c.is-open { max-height: none; }
+.hub-all { min-height: 44px; margin: 0 0 12px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hub-c .is-on { order: -1; }
 .hub-view { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; margin-bottom: 22px; background: var(--card); border: 1px solid var(--rule-strong); border-radius: 14px; }
 .hub-view button { min-height: 48px; padding: 8px 26px; border: 0; border-radius: 10px; background: transparent; font-size: 1rem; font-weight: 500; color: var(--navy); cursor: pointer; }
 .hub-view button.is-on { background: var(--navy); color: #fff; }
@@ -841,7 +849,7 @@ tr[hidden] { display: none !important; }
 .hub-bar button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
 @media (max-width: 640px) {
   .hub-view { display: grid; } .hub-view button { padding: 8px 6px; }
-  .pf .chips.hub-c { display: flex; flex-wrap: wrap; margin: 0 0 18px; padding: 0; } .pf .chips.hub-c button { min-height: 42px; padding: 8px 14px; font-size: .88rem; }
+  .pf .chips.hub-c { display: flex; flex-wrap: wrap; margin: 0 0 6px; padding: 0; max-height: 138px; } .pf .chips.hub-lv { grid-template-columns: 1fr 1fr; } .hub-r { gap: 18px; justify-content: space-between; } .pf .chips.hub-c button { min-height: 42px; padding: 8px 14px; font-size: .88rem; }
   .hub .pf-acts { gap: 12px; } .hub-bar .wrap { gap: 10px; } .hub-bar b { font-size: .9rem; } .hub-bar .btn { padding: 12px 14px; font-size: .88rem; white-space: nowrap; }
 }
 .hub-cty > summary > span { flex: 0 1 auto; text-align: right; }

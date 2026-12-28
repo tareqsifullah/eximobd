@@ -5,23 +5,23 @@
   var $ = function (s) { return box.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(box.querySelectorAll(s)); };
   var BN = document.documentElement.lang === 'bn', BASE = box.getAttribute('data-hub'), WA = 'https://wa.me/' + box.getAttribute('data-wa') + '?text=';
   var C = JSON.parse(document.getElementById('hub-countries').textContent); // code -> [name, checked, fee label]
-  var CODES = Object.keys(C), PAGE = 20, shown = PAGE, DATA = {}, TXT = {}, hits = [], view = 'p', level = 'M', on = [], ticket = 0;
+  var CODES = Object.keys(C), PAGE = 20, shown = PAGE, DATA = {}, TXT = {}, hits = [], view = 'p', level = 'M', on = [], region = '', ticket = 0;
   var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), bar = document.querySelector('[data-hub-bar]');
   var num = function (s) { return BN ? String(s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(s); };
   var X = BN ? {
     yes: 'স্কলারশিপ আছে', some: 'ছোট স্কলারশিপ', ask: 'স্কলারশিপ জিজ্ঞেস করুন', no: 'স্কলারশিপ পাওয়া যায়নি', year: 'বছরে', free: 'টিউশন নেই', funded: 'Funded আসন', askfee: 'ফি জিজ্ঞেস করুন',
     by: 'শেষ তারিখ: ', closed: 'এই intake বন্ধ', check: 'শেষ তারিখ দেখে নিন', fee: 'টিউশন', app: 'আবেদন ফি', len: 'মেয়াদ', years: ' বছর', sch: 'স্কলারশিপ', dl: 'শেষ তারিখ: ', rule: 'যে নিয়ম জানা দরকার', note: 'নোট', wa: 'আমি যোগ্য কি না দেখুন', page: 'অফিসিয়াল পেজ', save: 'তালিকায় রাখুন', saved: 'রাখা হয়েছে', checked: 'যাচাই',
-    none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
+    allc: 'সব দেশ দেখুন', less: 'কম দেখুন', none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
     more: function (n) { return 'আরও দেখুন (বাকি ' + n + 'টি)'; }, count: function (n) { return n + 'টি প্রোগ্রাম'; }, aw: function (n) { return n + 'টি স্কলারশিপ'; }, bar: function (n) { return n + 'টি প্রোগ্রাম রাখা হয়েছে'; },
     msg: function (t) { return 'আসসালামু আলাইকুম Eximo, আমি এই প্রোগ্রামে আগ্রহী: ' + t + '। আমি যোগ্য কি না দেখবেন?'; }, msgs: 'আসসালামু আলাইকুম Eximo, এই প্রোগ্রামগুলোর কোনটিতে আমি যোগ্য?\n'
   } : {
-    yes: 'Scholarship open', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', free: 'No tuition', funded: 'Funded places', askfee: 'Ask for fee',
+    yes: 'Scholarship available', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', free: 'No tuition', funded: 'Funded places', askfee: 'Ask for fee',
     by: 'Apply by: ', closed: 'Closed for this intake', check: 'Check the deadline', fee: 'Tuition', app: 'Application fee', len: 'Length', years: ' years', sch: 'Scholarship', dl: 'Deadline: ', rule: 'Rule to know', note: 'Note', wa: 'Check if I qualify', page: 'Official page', save: 'Save', saved: 'Saved', checked: 'Checked',
-    none: 'No programme matches. Try fewer words, a higher fee limit or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
+    allc: 'Show all countries', less: 'Show fewer', none: 'No programme matches. Try fewer words, a higher fee limit or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
     more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n, one) { return n + (one ? ' programme' : ' programmes'); }, aw: function (n, one) { return n + (one ? ' scholarship' : ' scholarships'); }, bar: function (n, one) { return n + (one ? ' programme saved' : ' programmes saved'); },
     msg: function (t) { return 'Hi Eximo, I am interested in ' + t + '. Can you check if I qualify?'; }, msgs: 'Hi Eximo, which of these programmes do I qualify for?\n'
   };
-  var LV = { B: 'Bachelor’s', M: 'Master’s', P: 'PhD' }, BADGE = { yes: 'ok', some: 'mid', ask: 'mid', no: '' };
+  var LEVELS = ['B', 'M', 'P', 'L'], LV = { B: 'Bachelor’s', M: 'Master’s', P: 'PhD', L: 'Japanese language' }, BADGE = { yes: 'ok', some: 'mid', ask: 'mid', no: '' };
   var MON = 'January February March April May June July August September October November December'.split(' ');
   var TODAY = new Date();
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -62,21 +62,23 @@
       '<span class="pf-tags"><i class="cty">' + C[p.cc][0] + '</i><i' + (past ? ' class="mid"' : '') + '>' + (past ? X.closed : p.dd ? (p.t0 ? X.by : '') + tx(p.dd) : X.check) + '</i><i class="' + BADGE[z[0]] + '">' + X[z[0]] + '</i></span></summary>' +
       '<div class="pf-body"><dl>' + row(X.fee, tx(p.ft)) + row(X.app, tx(p.o || u.app)) + row(X.len, p.y ? num(p.y) + (p.y === 1 && !BN ? ' year' : X.years) : '') +
       row(X.sch, tx(z[1]) + (z[2] ? ' <em>' + X.dl + tx(z[2]) + '</em>' : '')) + row(X.rule, p.l === 'P' ? '' : tx(u.rule)) + row(X.note, tx(p.n)) + '</dl>' +
-      '<div class="pf-acts"><a class="btn" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(X.msg(line(p))) + '">' + X.wa + '</a><button type="button" class="btn btn--line" data-save="' + esc(p.id) + '" aria-pressed="' + !!s + '">' + (s ? X.saved : X.save) + '</button>' + (p.s ? '<a class="tlink" target="_blank" rel="noopener" href="' + esc(p.s) + '">' + X.page + '</a>' : '') + '</div></div></details>';
+      '<div class="pf-acts"><a class="btn" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(X.msg(line(p))) + '">' + X.wa + '</a><button type="button" class="btn btn--line" data-save="' + esc(p.id) + '" aria-pressed="' + !!s + '">' + (s ? X.saved : X.save) + '</button>' + (p.s || u.s ? '<a class="tlink" target="_blank" rel="noopener" href="' + esc(p.s || u.s) + '">' + X.page + '</a>' : '') + '</div></div></details>';
   }
   function line(p) { return p.t + ' (' + LV[p.l] + '), ' + p.uni.n + ', ' + C[p.cc][3]; }
   function draw() {
     list.innerHTML = hits.slice(0, shown).map(card).join('') || '<p class="pf-none">' + X.none + '</p>';
     more.hidden = hits.length <= shown; more.textContent = X.more(num(hits.length - shown));
   }
+  // Countries in play: the ones picked, or the region, or all.
+  function scope() { return on.length ? on : CODES.filter(function (c) { return !region || C[c][5] === region; }); }
   function awards() {
-    var n = 0;
-    $$('.pf-aw article').forEach(function (a) { var ok = (!on.length || on.indexOf(a.getAttribute('data-cc')) > -1) && a.getAttribute('data-lv').indexOf(level) > -1; a.hidden = !ok; if (ok) n++; });
+    var n = 0, codes = scope();
+    $$('.pf-aw article').forEach(function (a) { var ok = (codes.indexOf(a.getAttribute('data-cc')) > -1 || a.getAttribute('data-cc') === 'eu' && codes.some(function (c) { return C[c][5] === 'eu'; })) && a.getAttribute('data-lv').indexOf(level) > -1; a.hidden = !ok; if (ok) n++; });
     count.textContent = X.aw(num(n), n === 1);
     $('[data-aw-none]').hidden = n > 0;
   }
   function run() {
-    var codes = on.length ? on : CODES, t = ++ticket;
+    var codes = scope(), t = ++ticket;
     $$('[data-notes] [data-cc]').forEach(function (d) { d.hidden = on.length === 0 || on.indexOf(d.getAttribute('data-cc')) < 0; });
     if (view === 's') return awards();
     if (codes.some(function (c) { return !DATA[c]; }) || (BN && !TXT._)) count.textContent = X.load;
@@ -93,7 +95,7 @@
           base.push(p);
         });
       });
-      ['B', 'M', 'P'].forEach(function (l) { $('[data-l=' + l + '] small').textContent = num(base.filter(function (p) { return p.l === l; }).length); });
+      LEVELS.forEach(function (l) { $('[data-l=' + l + '] small').textContent = num(base.filter(function (p) { return p.l === l; }).length); });
       hits = base.filter(function (p) { return p.l === level; });
       var az = function (x, y) { return x.t.localeCompare(y.t); }, fee = function (p) { return p.f === 0 && p.ft ? 0 : p.f || 1e9; }, o = f.o.value;
       hits.sort(o === 'fee' ? function (x, y) { return fee(x) - fee(y) || az(x, y); } : o === 'dl' ? function (x, y) { var k = function (p) { return p.t0 > TODAY ? p.t0 : 9e15; }; return k(x) - k(y) || az(x, y); } : az);
@@ -104,6 +106,7 @@
   function link() { // keep the address shareable
     var s = new URLSearchParams(), f = form.elements;
     if (on.length) s.set('country', on.map(function (c) { return C[c][4]; }).join(','));
+    else if (region) s.set('region', region);
     if (level !== 'M') s.set('level', level);
     if (f.q.value) s.set('q', f.q.value);
     if (f.s.checked) s.set('scholarship', '1');
@@ -114,16 +117,28 @@
   function press(sel, test) { $$(sel).forEach(function (b) { var y = test(b); b.classList.toggle('is-on', y); b.setAttribute('aria-pressed', y); }); }
   function paint() {
     press('[data-c]', function (b) { var c = b.getAttribute('data-c'); return c ? on.indexOf(c) > -1 : !on.length; });
+    press('[data-r]', function (b) { return b.getAttribute('data-r') === region; });
+    $$('[data-g]').forEach(function (b) { b.hidden = !!region && b.getAttribute('data-g') !== region; });
+    $('[data-l=L]').hidden = scope().indexOf('jp') < 0;
+    fold();
     press('[data-l]', function (b) { return b.getAttribute('data-l') === level; });
     press('[data-v]', function (b) { return b.getAttribute('data-v') === view; });
     $('[data-pane=p]').hidden = view !== 'p'; $('[data-pane=s]').hidden = view !== 's'; form.hidden = view !== 'p';
     box.classList.toggle('is-awards', view === 's');
   }
-  function go() { paint(); run(); link(); }
+  function fold() { // long country list: two or three rows until asked for more
+    var c = $('.hub-c'), b = $('[data-all]'), open = b.getAttribute('aria-expanded') === 'true';
+    c.classList.toggle('is-open', open);
+    b.hidden = !open && c.scrollHeight <= c.clientHeight + 4;
+    b.textContent = open ? X.less : X.allc;
+  }
+  function go() { if (level === 'L' && scope().indexOf('jp') < 0) level = 'M'; paint(); run(); link(); }
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-c')) { var c = b.getAttribute('data-c'); if (!c) on = []; else if (on.indexOf(c) > -1) on = on.filter(function (x) { return x !== c; }); else on = on.concat(c); if (on.length === CODES.length) on = []; go(); }
+    else if (b.hasAttribute('data-r')) { region = b.getAttribute('data-r'); on = []; go(); }
+    else if (b.hasAttribute('data-all')) { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); fold(); }
     else if (b.hasAttribute('data-l')) { level = b.getAttribute('data-l'); go(); }
     else if (b.hasAttribute('data-v')) { view = b.getAttribute('data-v'); go(); }
     else if (b.hasAttribute('data-save')) {
@@ -145,9 +160,11 @@
 
   var qs = new URLSearchParams(location.search);
   on = (qs.get('country') || '').split(',').map(function (s) { return CODES.find(function (c) { return C[c][4] === s || c === s; }); }).filter(Boolean);
+  if (!on.length && /^(eu|as|uk)$/.test(qs.get('region') || '')) region = qs.get('region');
   if (LV[qs.get('level')]) level = qs.get('level');
   if (qs.get('scholarship')) form.elements.s.checked = true;
   if (qs.get('q')) form.elements.q.value = qs.get('q');
   if (qs.get('show') === 'scholarships' || location.hash === '#scholarships') view = 's';
-  drawBar(); paint(); run();
+  drawBar(); if (level === 'L' && scope().indexOf('jp') < 0) level = 'M'; paint(); run();
+  window.addEventListener('resize', fold);
 })();

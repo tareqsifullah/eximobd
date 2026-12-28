@@ -20,12 +20,12 @@ class C:
         # Ireland: anything cheaper is part-time, a short course or an EU rate
         if s.cc == 'ie' and l != 'P' and (f < 11000 or re.search(r'^(GD|GC|PD) |\bTerm\b|Start- ?Up Programme|PT\b|Year 5\)', t)): return
         key = (k, l, t.lower())
-        if not t or l not in ('B', 'M', 'P') or key in s.seen: return
+        if not t or l not in ('B', 'M', 'P', 'L') or key in s.seen: return
         s.seen.add(key); s.rows.append({'l': l, 't': t, 'u': s.ix[k], 'a': area(t), 'f': f, 's': url, **{a: b for a, b in x.items() if b}})
     def done(s):
         used = sorted({r['u'] for r in s.rows}); m = {u: i for i, u in enumerate(used)}
         for r in s.rows: r['u'] = m[r['u']]
-        s.unis = [s.unis[u] for u in used]; s.rows.sort(key=lambda r: ('BMP'.index(r['l']), r['t'].lower(), r['u']))
+        s.unis = [s.unis[u] for u in used]; s.rows.sort(key=lambda r: ('LBMP'.index(r['l']), r['t'].lower(), r['u']))
         return s
 
 def se():
@@ -236,8 +236,16 @@ def ee():
             c.add(n, l, r[0], v if v and v > 900 else None, 'https://studyinestonia.ee/study/programmes/' + ('bachelors-programmes' if l == 'B' else 'masters-programmes'), ft='' if v else r[2][:60])
     return c.done()
 
+def other(cc):
+    """Countries kept in their own files: world.py (sk uk us jp), asia.py (cn kr my), schengen.py."""
+    import importlib
+    for m in ('world', 'asia', 'schengen'):
+        try: f = getattr(importlib.import_module(m), cc, None)
+        except ImportError: f = None
+        if f: return f(C)
+    raise SystemExit('no builder for ' + cc)
 def write(cc):
-    c = globals()[cc](); f = os.path.join(OUT, cc + '.json'); old = json.load(open(f)) if os.path.exists(f) else None
+    c = globals()[cc]() if cc in globals() else other(cc); f = os.path.join(OUT, cc + '.json'); old = json.load(open(f)) if os.path.exists(f) else None
     key = lambda d: {(d['unis'][r['u']]['n'], r['l'], r['t']): (r['f'], r.get('dl', '')) for r in d['rows']}
     a, b = (key(old) if old else {}), key(dict(unis=c.unis, rows=c.rows)); gone, new, ch = sorted(set(a) - set(b)), sorted(set(b) - set(a)), sorted(k for k in a if k in b and a[k] != b[k])
     out = dict(cc=cc, old=len(a), now=len(b), gone=gone, new=new, changed=[(k, a[k], b[k]) for k in ch], stopped=bool(old) and (len(b) < len(a) * 0.9 or len(gone) + len(new) > max(40, len(a) * 0.15)) and '--force' not in sys.argv)
