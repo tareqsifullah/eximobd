@@ -70,7 +70,6 @@ const migrationLinks = [
 const studyLinks = [
   ['programmes.html', 'Find a programme', `Search degrees in ${hubCountries.length} countries`],
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
-  ['lithuania-programmes.html', 'Lithuania programme finder', 'Fees, deadlines and scholarships'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
   ['languages/japanese.html', 'Japanese course', 'JLPT N5, N4 and JFT-Basic'],
   ['languages/ielts.html', 'IELTS course', 'Scores, fees and preparation'],
@@ -201,7 +200,7 @@ const bnChrome = {
       </div>
       <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${BN_PAIRS[h] || h}">${t}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}bn/programmes.html">${hubBn}</a></li><li><a href="${root}bn/lithuania-programmes.html">${LTB.crumb}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}bn/programmes.html">${hubBn}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.whatsapp}</a></li>
