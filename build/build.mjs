@@ -71,11 +71,7 @@ const studyLinks = [
   ['programmes.html', 'Find a programme', `Search degrees in ${hubCountries.length} countries`],
   ['scholarships.html', 'Scholarships', 'Funded study abroad'],
   ['languages.html', 'Language courses', 'IELTS, German, Japanese, Korean, Italian'],
-  ['languages/japanese.html', 'Japanese course', 'JLPT N5, N4 and JFT-Basic'],
-  ['languages/ielts.html', 'IELTS course', 'Scores, fees and preparation'],
   ['career-counselling.html', 'Career counselling', 'Choose the course for the career'],
-  ['guides/scholarship-deadlines-2027.html', 'Scholarship calendar', 'What closes when in 2027'],
-  ['guides/study-in-europe-without-ielts.html', 'Europe without IELTS', 'What is actually true'],
 ];
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -200,7 +196,7 @@ const bnChrome = {
       </div>
       <div><p class="f-h">${BN.ui.fCountries}</p><ul>${['saudi-arabia', 'italy', 'malaysia', 'japan', 'poland', 'portugal'].map((s) => `<li><a href="${root}bn/countries/${s}.html">${BN.countryNames[s]}</a></li>`).join('')}<li><a href="${root}bn/europe.html">ইউরোপের সব দেশ</a></li><li><a href="${root}destinations.html">${BN.ui.allCountriesEn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fServices}</p><ul>${BN.servicesBn.filter(([h]) => !h.startsWith('bn/')).map(([h, t]) => `<li><a href="${root}${BN_PAIRS[h] || h}">${t}</a></li>`).join('')}</ul></div>
-      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}bn/programmes.html">${hubBn}</a></li><li><a href="${root}work-abroad.html" lang="en">Work abroad (English)</a></li></ul></div>
+      <div><p class="f-h">${BN.ui.work}</p><ul><li><a href="${root}bn/work-abroad.html">${BN.ui.work}</a></li><li><a href="${root}bn/guides.html">জরুরি গাইড</a></li><li><a href="${root}bn/quiz.html">${quizText.bn.crumb}</a></li><li><a href="${root}bn/programmes.html">${hubBn}</a></li></ul></div>
       <div><p class="f-h">${BN.ui.fContact}</p><ul>
         <li><a href="tel:${tel}">${site.phone}</a></li>
         <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${BN.ui.whatsapp}</a></li>
@@ -473,7 +469,7 @@ const compareTool = () => `
   <div><div class="results" data-results aria-live="polite"></div><p class="source">Indicative only, based on typical costs and entry requirements. Your advisor confirms options for your profile.</p></div>
 </div>`;
 
-const directory = (root) => `<div class="chips" role="group" aria-label="Filter by region" data-filter><button type="button" class="is-on" aria-pressed="true" data-f="all">All <small>${countries.length}</small></button>${regions.map(([r, label]) => `<button type="button" aria-pressed="false" data-f="${r}">${label} <small>${byRegion(r).length}</small></button>`).join('')}</div><div class="dcards">${countries.map((c) => { const p = c.primary || 'study'; return `<a href="${root}countries/${c.slug}.html" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${c.name}</span><span class="dc-tag">${ic(p)}${visaTypes.find((v) => v.key === p).label}</span></a>`; }).join('')}</div>`;
+const directory = (root, key) => `<div class="chips" role="group" aria-label="Filter by region" data-filter><button type="button" class="is-on" aria-pressed="true" data-f="all">All <small>${countries.length}</small></button>${regions.map(([r, label]) => `<button type="button" aria-pressed="false" data-f="${r}">${label} <small>${byRegion(r).length}</small></button>`).join('')}</div><div class="dcards">${countries.map((c) => { const p = c.primary || 'study'; return `<a href="${root}countries/${c.slug}.html${key ? `#${key}` : ''}" data-region="${c.region}"><span class="cc">${c.flag.toUpperCase()}</span><span class="dc-name">${c.name}</span><span class="dc-tag">${key ? c.visas[key].time : `${ic(p)}${visaTypes.find((v) => v.key === p).label}`}</span></a>`; }).join('')}</div>`;
 
 const workerHelp = [
   'Agency licence, employer and visa verification before you pay',
@@ -551,23 +547,18 @@ function home() {
   </div>
 </section>
 
-<section class="sec sec--tint" id="compare">
-  <div class="wrap">
-    ${head('04', 'Decision helper', 'Which country fits <em>your profile?</em>', 'Set your budget, English score and priorities to get a ranked shortlist to bring to your first consultation.')}
-    ${compareTool()}
-  </div>
-</section>
+<section class="sec sec--sm sec--tint" id="compare"><div class="wrap"><a class="qz-promo" href="destinations.html#compare"><span class="qz-promo-n" aria-hidden="true">${ic('study')}</span><span><strong>Which country fits your profile?</strong><span>Set your goal, budget and English score to get a ranked shortlist.</span></span><span class="btn">Find my country ${A}</span></a></div></section>
 
 <section class="sec">
   <div class="wrap cols">
-    <div class="sticky"><span class="label"><b>05</b>Languages</span><h2>Learn the language <em>before</em> you go.</h2><p class="body-lg" style="margin-top:20px">Language scores decide admissions, work visas and migration points. We place you with a verified partner institute and track your progress to the exam.</p><a class="tlink" href="languages.html">All language courses ${A}</a></div>
+    <div class="sticky"><span class="label"><b>04</b>Languages</span><h2>Learn the language <em>before</em> you go.</h2><p class="body-lg" style="margin-top:20px">Language scores decide admissions, work visas and migration points. We place you with a verified partner institute and track your progress to the exam.</p><a class="tlink" href="languages.html">All language courses ${A}</a></div>
     <div class="lcards">${languageCourses.map((l) => `<a href="${courseHref(courseOf(l))}"><span class="lc-top">${ic('language')}<b>${l.lang}</b></span><span class="lc-exam">${l.exam}</span><span class="lc-for">${l.for}</span></a>`).join('')}</div>
   </div>
 </section>
 
 <section class="sec sec--tint">
   <div class="wrap">
-    ${head('06', 'How we work', 'From first call <em>to arrival.</em>')}
+    ${head('05', 'How we work', 'From first call <em>to arrival.</em>')}
     ${steps([
       ['Profile review', 'Grades, experience, budget and goals — free of charge.'],
       ['Written options', 'A shortlist of countries and routes with realistic costs and risks.'],
@@ -580,14 +571,14 @@ function home() {
 
 <section class="sec">
   <div class="wrap cols">
-    <div class="sticky"><span class="label"><b>07</b>Questions</span><h2>Straight <em>answers.</em></h2></div>
+    <div class="sticky"><span class="label"><b>06</b>Questions</span><h2>Straight <em>answers.</em></h2></div>
     <div class="faq">${faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </div>
 </section>
 
 <section class="sec sec--tint">
   <div class="wrap cols">
-    <div><span class="label"><b>08</b>Contact</span><h2>Talk to an <em>advisor.</em></h2><p class="body-lg" style="margin-top:20px">The first consultation is free. Bring your transcripts, passport and any offer letters — we will tell you exactly where you stand.</p>
+    <div><span class="label"><b>07</b>Contact</span><h2>Talk to an <em>advisor.</em></h2><p class="body-lg" style="margin-top:20px">The first consultation is free. Bring your transcripts, passport and any offer letters — we will tell you exactly where you stand.</p>
       <dl class="contact-dl"><div><dt>Phone</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${site.phone}</a></dd></div><div><dt>Official office (Italy)</dt><dd><a href="${site.officeMap}" target="_blank" rel="noopener">${site.office}</a></dd></div><div><dt>China office</dt><dd><a href="${site.officeChinaMap}" target="_blank" rel="noopener">${site.officeChina}</a></dd></div><div><dt>Facebook</dt><dd><a href="${site.facebook}" target="_blank" rel="noopener">facebook.com/eximobd</a></dd></div></dl>
     </div>
     ${consultForm()}
@@ -675,15 +666,12 @@ ${phead({ root, crumbs: ['<span>Visas</span>', `<span>${vt.title}</span>`], labe
 </section>
 <section class="sec" id="countries">
   <div class="wrap">
-    ${head('03', 'By destination', `${vt.label} visas in <em>${countries.length} countries.</em>`, 'Select a country for the full requirement list.')}
-    ${regions.map(([r, label], i) => `<details class="rgn"${i === 0 ? ' open' : ''}><summary>${label} <small>${byRegion(r).length} countries</small></summary><div class="tbl-wrap"><table class="tbl tbl--stack">
-      <thead><tr><th>Country</th><th>Visa</th><th>Typical processing</th><th></th></tr></thead>
-      <tbody>${byRegion(r).map((c) => { const v = c.visas[vt.key]; return `<tr><td>${c.name}</td><td data-h="Visa"><strong style="font-weight:500">${v.name}</strong><br><span class="muted">${v.summary}</span></td><td data-h="Processing">${v.time}</td><td><a class="tlink" href="${root}countries/${c.slug}.html#${vt.key}">Details ${A}</a></td></tr>`; }).join('')}</tbody>
-    </table></div></details>`).join('')}
+    ${head('03', 'By destination', `Choose your <em>country.</em>`, `Opens the ${vt.label.toLowerCase()} visa section for that country, with the full requirement list. Times shown are typical processing times.`)}
+    ${directory(root, vt.key)}
   </div>
 </section>
 ${cta(root)}`;
-  return layout({ title: `${vt.label} Visa from Bangladesh: ${countries.length} Countries Compared | ${site.name}`, description: clip(`${vt.title} for Bangladeshi nationals in ${countries.length} countries. ${vt.intro}`), root, active: 'visas', body, path: `visas/${vt.key}.html`, schema: [{ '@type': 'ItemList', name: `${vt.title} by country`, itemListElement: countries.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.name}: ${c.visas[vt.key].name}`, url: `${site.url}/countries/${c.slug}.html` })) }] });
+  return layout({ title: `${vt.label} Visa from Bangladesh: ${countries.length} Country Guides | ${site.name}`, description: clip(`${vt.title} for Bangladeshi nationals in ${countries.length} countries. ${vt.intro}`), root, active: 'visas', body, path: `visas/${vt.key}.html`, schema: [{ '@type': 'ItemList', name: `${vt.title} by country`, itemListElement: countries.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.name}: ${c.visas[vt.key].name}`, url: `${site.url}/countries/${c.slug}.html` })) }] });
 }
 
 function destinationsPage() {
@@ -693,7 +681,7 @@ ${phead({ root, crumbs: ['<span>Destinations</span>'], label: 'Destinations', h1
 <section class="sec sec--flush">
   <div class="wrap">${head('01', 'All destinations', 'Choose a <em>country.</em>')}${directory(root)}</div>
 </section>
-<section class="sec sec--tint">
+<section class="sec sec--tint" id="compare">
   <div class="wrap">${head('02', 'Decision helper', 'Rank destinations <em>for your profile.</em>')}${compareTool()}</div>
 </section>
 <section class="sec">
@@ -1252,32 +1240,25 @@ ${bn ? bnCta(root, 'কোন প্রোগ্রাম <em>আপনার �
 
 function scholarshipsPage() {
   const root = '';
+  // Names only: amounts, levels and deadlines live in the programme search (programme-hub.mjs)
   const rows = [
-    ['Chevening', 'United Kingdom', 'Master’s (1 year)', 'Tuition, living stipend, flights'],
-    ['Commonwealth Scholarships', 'United Kingdom', 'Master’s, PhD', 'Tuition and stipend'],
-    ['Fulbright Foreign Student Program', 'United States', 'Master’s, PhD', 'Tuition, living, travel'],
-    ['Graduate assistantships', 'United States', 'Master’s, PhD', 'Tuition waiver and stipend'],
-    ['DAAD Scholarships', 'Germany', 'Master’s, PhD', 'Monthly stipend, insurance, travel'],
-    ['DSU regional scholarships', 'Italy', 'Bachelor’s, Master’s', 'Tuition, stipend, housing (income-based)'],
-    ['Australia Awards', 'Australia', 'Master’s', 'Tuition, living, travel'],
-    ['MEXT', 'Japan', 'Undergraduate to PhD', 'Tuition, stipend, flights'],
-    ['Chinese Government Scholarship (CSC)', 'China', 'Bachelor’s to PhD', 'Tuition, housing, insurance, CNY 2,500–3,500 a month'],
-    ['Provincial & university scholarships', 'China', 'Bachelor’s to PhD', 'Full or partial tuition, sometimes a stipend'],
-    ['International Chinese Language Teachers Scholarship', 'China', 'Language year to Master’s', 'Tuition, housing, stipend, insurance'],
-    ['Global Korea Scholarship', 'South Korea', 'Undergraduate to PhD', 'Tuition, stipend, flights, Korean course'],
-    ['Saudi university scholarships', 'Saudi Arabia', 'Undergraduate to PhD', 'Tuition, housing, stipend, flights'],
-    ['Government of Ireland Scholarship', 'Ireland', 'Master’s, PhD', 'Stipend and fee waiver'],
-    ['University merit awards', 'All destinations', 'All levels', 'Partial to full tuition'],
-  ];
+    ['australia', 'Australia Awards'], ['canada', 'Graduate funding and assistantships'], ['china', 'Chinese Government Scholarship (CSC), provincial awards'], ['germany', 'DAAD'], ['ireland', 'Government of Ireland (GOI-IES)'], ['italy', 'DSU regional scholarships'], ['japan', 'MEXT'], ['south-korea', 'Global Korea Scholarship (GKS)'], ['uk', 'Chevening, Commonwealth'], ['usa', 'Fulbright, assistantships'],
+  ].map(([slug, t]) => [hubCountries.find((c) => c[1] === slug), t]);
   const body = `
 ${phead({ root, crumbs: ['<span>Study</span>', '<span>Scholarships</span>'], label: 'Scholarships & higher studies', h1: 'Funding first, <em>then the offer.</em>', lede: 'We match your academic profile to scholarships, tuition waivers and assistantships, track deadlines, and review every essay before it goes out.' })}
 <section class="sec sec--flush">
   <div class="wrap">
-    ${head('01', 'Awards we support', 'Major <em>scholarships.</em>', 'Coverage and eligibility change each cycle. Check the current call with us before you apply.')}
-    <div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr><th>Scholarship</th><th>Country</th><th>Level</th><th>Typically covers</th></tr></thead>
-    <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td data-h="Country">${r[1]}</td><td data-h="Level">${r[2]}</td><td data-h="Covers">${r[3]}</td></tr>`).join('')}</tbody></table></div>
-    <div class="callout"><strong>Which ones are open now?</strong><a class="tlink" href="guides/scholarship-deadlines-2027.html">See the 2027 deadline calendar</a></div>
-    <div style="margin-top:24px">${hubPromo(root, '', 'show=scholarships', 'Search scholarships by country', `${hubSchs(false).length} awards in ${hubCountries.length} countries that Bangladeshi students can compete for.`)}</div>
+    <div class="sch-two">
+      <a class="qz-promo" href="programmes.html?show=scholarships"><span class="qz-promo-n" aria-hidden="true">${hubSchs(false).length}</span><span><strong>Search every scholarship</strong><span>Amount, level and rules, for ${hubCountries.length} countries.</span></span><span class="btn">Search ${A}</span></a>
+      <a class="qz-promo" href="guides/scholarship-deadlines-2027.html"><span class="qz-promo-n" aria-hidden="true">${ic('calendar')}</span><span><strong>See what closes when</strong><span>The 2027 calendar, with the papers to prepare now.</span></span><span class="btn">Calendar ${A}</span></a>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${head('01', 'By country', 'Start with a <em>well-known award.</em>', 'Opens the scholarships we list for that country.')}
+    <div class="lcards sch-c">${rows.map(([c, t]) => `<a href="programmes.html?country=${c[1]}&amp;show=scholarships"><span class="lc-top"><b>${c[2]}</b></span><span class="lc-for">${t}</span></a>`).join('')}</div>
+    <div class="callout"><strong>Not in the search yet</strong>Saudi university scholarships and the International Chinese Language Teachers Scholarship. Ask us about these.</div>
   </div>
 </section>
 <section class="sec sec--tint">
@@ -1398,7 +1379,7 @@ ${phead({ root, crumbs: ['<span>Europe</span>'], label: 'Europe · For Banglades
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">${head('03', 'Guides', 'Read before <em>you pay.</em>')}${artCards(root, false, articles)}</div>
+  <div class="wrap">${head('03', 'Guides', 'Read before <em>you pay.</em>')}${artCards(root, false, articles.filter((a) => euGuides.includes(a.slug)))}<p style="margin-top:28px"><a class="tlink" href="${root}guides.html">All ${articles.length} guides ${A}</a></p></div>
 </section>
 <section class="sec sec--tint">
   <div class="wrap">${head('04', 'Small states & conflict zones', 'The rest of <em>the map.</em>')}<dl class="small-states">${europeSmall.map(([n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
@@ -1425,7 +1406,7 @@ ${bnPhead({ root, crumb: 'ইউরোপ', label: 'ইউরোপ · বাং
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">${head('03', 'জরুরি গাইড', 'টাকা দেওয়ার আগে <em>পড়ুন।</em>')}${artCards(root, true, articles)}</div>
+  <div class="wrap">${head('03', 'জরুরি গাইড', 'টাকা দেওয়ার আগে <em>পড়ুন।</em>')}${artCards(root, true, articles.filter((a) => euGuides.includes(a.slug)))}<p style="margin-top:28px"><a class="tlink" href="${root}bn/guides.html">সব ${bnDigits(articles.length)}টি গাইড ${A}</a></p></div>
 </section>
 <section class="sec sec--tint">
   <div class="wrap">${head('04', 'ছোট দেশ ও যুদ্ধ এলাকা', 'মানচিত্রের <em>বাকি অংশ।</em>')}<dl class="small-states">${europeSmall.map(([, n, , t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div>
@@ -1440,6 +1421,7 @@ ${bnCta(root, 'ইউরোপে চাকরি বা <em>পড়ার অ
 
 // ---------- practical guides ----------
 const artTopics = { work: ['Work', 'কাজ'], apply: ['Applying', 'আবেদন'], study: ['Study', 'পড়াশোনা'] };
+const euGuides = ['check-european-work-permit', 'bmet-clearance-europe', 'india-double-entry-visa-new-delhi', 'schengen-visa-refusal-bangladesh'];
 const artHref = (a, bn) => `${bn ? 'bn/' : ''}guides/${a.slug}.html`;
 const artCards = (root, bn, list) => `<div class="art-cards">${list.map((a) => { const d = a[bn ? 'bn' : 'en']; return `<a href="${root}${artHref(a, bn)}"><span class="svc-ic">${ic(a.topic === 'apply' ? 'passport' : a.topic)}</span><small>${artTopics[a.topic][bn ? 1 : 0]}</small><h3>${d.short}</h3><p>${d.lede}</p>${A}</a>`; }).join('')}</div>`;
 // Country and topic pages that should point at a guide
@@ -1462,7 +1444,7 @@ function articlePage(a, bn) {
     ? { up: 'হালনাগাদ', based: 'তথ্যের ভিত্তি', basedV: 'সরকারি ও সংবাদ উৎস থেকে; আবেদনের আগে নিশ্চিত করুন', ans: 'সংক্ষেপে উত্তর', on: 'এই পেজে', faq: 'প্রশ্ন ও উত্তর', src: 'উৎস', more: 'আরও গাইড', see: 'সংশ্লিষ্ট পেজ', cta: 'কাগজ নিয়ে <em>সন্দেহ আছে?</em>', ctaP: 'টাকা দেওয়ার আগে আমাদের পাঠান। কোনটি ঠিক আর কোনটি ঠিক নয়, সোজাসুজি জানাব।' }
     : { up: 'Updated', based: 'Based on', basedV: 'Official pages and press reports; confirm before applying', ans: 'Short answer', on: 'On this page', faq: 'Questions', src: 'Sources', more: 'More guides', see: 'Related pages', cta: 'Not sure about <em>your papers?</em>', ctaP: 'Send them to us before you pay anyone. We will tell you plainly what looks right and what does not.' };
   const fix = (h) => h.replace(/"@\//g, `"${root}`);
-  const seeName = (h) => { const m = h.match(/^countries\/(.+)\.html$/); if (m) return bn ? BN.countryNames[m[1]] : countries.find((c) => c.slug === m[1]).name; if (h === 'europe.html') return bn ? 'ইউরোপের সব দেশ' : 'All of Europe'; if (h === 'work-abroad.html') return bn ? BN.ui.work : 'Work abroad'; const v = h.match(/^visas\/(.+)\.html$/); if (v) return bn ? `${BN.visaLabels[v[1]]} ভিসা (ইংরেজি)` : visaTypes.find((t) => t.key === v[1]).title; return (bn ? { 'scholarships.html': 'স্কলারশিপ (ইংরেজি)', 'languages.html': 'ভাষা কোর্স (ইংরেজি)', 'career-counselling.html': 'ক্যারিয়ার কাউন্সেলিং (ইংরেজি)' } : crumbNames)[h]; };
+  const seeName = (h) => { const m = h.match(/^countries\/(.+)\.html$/); if (m) return bn ? BN.countryNames[m[1]] : countries.find((c) => c.slug === m[1]).name; if (h === 'europe.html') return bn ? 'ইউরোপের সব দেশ' : 'All of Europe'; if (h === 'work-abroad.html') return bn ? BN.ui.work : 'Work abroad'; const v = h.match(/^visas\/(.+)\.html$/); if (v) return bn ? `${BN.visaLabels[v[1]]} ভিসা (ইংরেজি)` : visaTypes.find((t) => t.key === v[1]).title; return (bn ? { 'scholarships.html': 'স্কলারশিপ (ইংরেজি)', 'languages.html': 'ভাষা কোর্স', 'career-counselling.html': 'ক্যারিয়ার কাউন্সেলিং (ইংরেজি)' } : crumbNames)[h]; };
   const crumbs = `<a href="${root}${bn ? 'bn/' : ''}guides.html">${bn ? 'জরুরি গাইড' : 'Guides'}</a>`;
   const strip = `<div class="trust"><span class="t-item">${ic('calendar')}<span><small>${T.up}</small>${artDateText(bn)}</span></span><span class="t-item">${ic('shield')}<span><small>${T.based}</small>${T.basedV}</span></span></div>`;
   const label = `${bn ? 'গাইড' : 'Guide'} · ${artTopics[a.topic][bn ? 1 : 0]}`;
@@ -1648,7 +1630,7 @@ function bnHome() {
 <section class="sec">
   <div class="wrap">
     ${head('01', 'আমাদের সেবা', 'আটটি সেবা, <em>একজন পরামর্শদাতা।</em>', 'যিনি আপনার প্রোফাইল যাচাই করেন, জমা দেওয়ার আগে তিনিই আপনার ফাইল পরীক্ষা করেন। কিছু বিস্তারিত পাতা এখন ইংরেজিতে।')}
-    ${serviceGrid(root, BN.servicesBn)}
+    ${serviceGrid(root, BN.servicesBn.map(([h, ...x]) => [BN_PAIRS[h] || h, ...x]))}
   </div>
 </section>
 
@@ -1723,7 +1705,7 @@ ${bnPhead({ root, crumb: BN.ui.work, label: 'বিদেশে কর্মস�
 <section class="sec sec--tint">
   <div class="wrap cols">
     <div><span class="label"><b>05</b>প্রস্তুতি</span><h2>দক্ষতা ও ভাষা <em>ভালো চাকরির চাবি।</em></h2></div>
-    <div><p class="body-lg">জাপানের SSW-তে JLPT N4 বা JFT-Basic লাগে, কোরিয়ার EPS-এ EPS-TOPIK, আর ইতালির দীর্ঘমেয়াদি পারমিটে ইতালীয় A2। জাপানি, কোরিয়ান, ইতালীয়, জার্মান ও IELTS — সবগুলোতে আমাদের ভাষা পার্টনারশিপ আছে।</p><a class="tlink" href="${root}languages.html">ভাষা কোর্স (ইংরেজি) ${A}</a></div>
+    <div><p class="body-lg">জাপানের SSW-তে JLPT N4 বা JFT-Basic লাগে, কোরিয়ার EPS-এ EPS-TOPIK, আর ইতালির দীর্ঘমেয়াদি পারমিটে ইতালীয় A2। জাপানি, কোরিয়ান, ইতালীয়, জার্মান ও IELTS — সবগুলোতে আমাদের ভাষা পার্টনারশিপ আছে।</p><a class="tlink" href="${root}bn/languages.html">ভাষা কোর্স ${A}</a></div>
   </div>
 </section>
 ${bnCta(root, 'চাকরির অফার পেয়েছেন? <em>আমাদের দিয়ে যাচাই করান।</em>', 'আমরা নিয়োগকর্তা, ভিসা ও এজেন্সি যাচাই করি, এবং টাকা দেওয়ার আগেই পুরো খরচ বুঝিয়ে বলি।')}`;
