@@ -22,6 +22,7 @@
 | `last-report.md` | What changed in the last run |
 | `../../build/programmes/<cc>.json` | The finished rows |
 | `../../build/programme-hub.mjs` | Country facts, scholarship cards, questions and answers (English and Bangla) |
+| `../../site/assets/js/fee-range.js` | The from-to tuition slider (markup and steps: `feeRange` in `build/build.mjs`) |
 | `../../build/programme-hub-bn.mjs` | Bangla for text inside the rows. The build prints any that is missing |
 
 `make.py` keeps the old list and prints STOPPED when a country would lose more than 10% of its programmes, or when more than 15% (at least 40) come or go. Check why, then use `--force`.

@@ -995,6 +995,15 @@ const ltAwards = [
   ['Tuition + stipend', 'State-funded PhD places', 'No tuition, and €1,406 a month in year one, then €1,628. Open to non-EU applicants by competition.', 'Calls open in spring 2027', ''],
 ];
 
+// From-to tuition slider. The steps are euros a year; the last one means "and above". Script: assets/js/fee-range.js
+const LT_FEES = [0, 1000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 7000, 8000, 10000, 12000, 15000];
+function feeRange(bn, steps) {
+  const L = (en, b) => (bn ? b : en), n = steps.length - 1, top = L(steps[n].toLocaleString('en-US'), bnDigits(steps[n].toLocaleString('en-US')));
+  return `<fieldset class="fr" data-fr="${steps.join(',')}"><legend>${L('Tuition a year', 'বছরে টিউশন')}</legend>
+      <div class="fr-v"><span>${L('From', 'কমপক্ষে')} <output>€${L('0', '০')}</output></span><span>${L('To', 'সর্বোচ্চ')} <output>€${top}+</output></span></div>
+      <div class="fr-t"><input type="range" name="lo" min="0" max="${n}" value="0" autocomplete="off" aria-label="${L('Lowest tuition', 'সর্বনিম্ন টিউশন')}"><input type="range" name="hi" min="0" max="${n}" value="${n}" autocomplete="off" aria-label="${L('Highest tuition', 'সর্বোচ্চ টিউশন')}"></div>
+      <label class="fr-u" hidden><input type="checkbox" name="u"> <span>${L('Also show <b></b> with no fee listed', 'ফি জানা নেই এমন <b></b>টি প্রোগ্রামও দেখান')}</span></label></fieldset>`;
+}
 // Lithuania programme finder. Data: build/lithuania.json (also sent to the browser as assets/js/lithuania.json).
 function lithuaniaPage() {
   const root = '', path = 'lithuania-programmes.html';
@@ -1018,8 +1027,8 @@ ${phead({ root, crumbs: ['<a href="destinations.html">Destinations</a>', '<a hre
   <form role="search">
     <label class="pf-f pf-f--q">Subject, university or city<input name="q" type="search" placeholder="e.g. nursing, KTU, Vilnius" autocomplete="off"></label>
     <label class="pf-f">Subject area<select name="a"><option value="">All subjects</option>${LT.areas.map((a, i) => `<option value="${i}">${esc(a)}</option>`).join('')}</select></label>
-    <label class="pf-f">Tuition a year<select name="m"><option value="0">Any</option>${[3000, 4000, 5000, 6500].map((n) => `<option value="${n}">Up to ${eur(n)}</option>`).join('')}</select></label>
     <label class="pf-f pf-f--o">Sort by<select name="o"><option value="az">A to Z</option><option value="fee">Lowest tuition</option></select></label>
+    ${feeRange(false, LT_FEES)}
     <div class="pf-checks"><label><input type="checkbox" name="s"> Scholarship open to Bangladeshis</label><label><input type="checkbox" name="t"> No maths test listed</label></div>
   </form>
   <p class="pf-count" data-pf-count aria-live="polite">Loading programmes…</p>
@@ -1049,7 +1058,8 @@ ${phead({ root, crumbs: ['<a href="destinations.html">Destinations</a>', '<a hre
 <section class="sec"><div class="wrap cols"><div><span class="label">Take it with you</span><h2>The full list <em>in Excel.</em></h2></div><div><p class="lede">All ${LT.rows.length} programmes with fees, deadlines, scholarship notes and links, sorted by level.</p><p><a class="btn" href="assets/files/study-in-lithuania-programmes.xlsx" download>Download the Excel file ${A}</a></p><p class="small">Sources: <a href="https://studyin.lt/programs/" target="_blank" rel="noopener">Study in Lithuania</a>, the national database, and each university’s own admission pages. Checked ${LT.checked}.</p></div></div></section>
 <section class="sec sec--sm"><div class="wrap"><span class="label">Questions</span>${faq.map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
 ${cta(root, 'Which programme <em>fits you?</em>', 'Send us your results. We will tell you where you qualify, which test you need and which awards are worth trying for.')}
-<script defer src="assets/js/programmes.js"></script>`;
+<script defer src="assets/js/fee-range.js"></script>
+<script defer src="assets/js/programmes.js?v=2"></script>`;
   return layout({ title: `Study in Lithuania from Bangladesh: ${LT.rows.length} Programmes, Fees & Scholarships`, description: `Search ${LT.rows.length} Bachelor’s, Master’s and PhD programmes in Lithuania for Bangladeshi students: tuition, 2027 deadlines, application fees and scholarships.`, root, active: 'study', body, path, schema: [faqSchema(faq), { '@type': 'Dataset', name: 'Programmes in Lithuania for Bangladeshi students', description: `Tuition, deadlines, application fees and scholarships for ${LT.rows.length} programmes at ${unis.length} institutions in Lithuania.`, url: pageUrl(path), dateModified: new Date(`${LT.checked} UTC`).toISOString().slice(0, 10), creator: { '@id': `${site.url}/#org` }, isBasedOn: 'https://studyin.lt/programs/', distribution: { '@type': 'DataDownload', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', contentUrl: `${site.url}/assets/files/study-in-lithuania-programmes.xlsx` } }] });
 }
 
@@ -1067,8 +1077,8 @@ ${bnPhead({ root, crumb: LTB.crumb, label: 'লিথুয়ানিয়া
   <form role="search">
     <label class="pf-f pf-f--q">বিষয়, বিশ্ববিদ্যালয় বা শহর (ইংরেজিতে লিখুন)<input name="q" type="search" placeholder="যেমন: nursing, KTU, Vilnius" autocomplete="off"></label>
     <label class="pf-f">বিষয়ের ধরন<select name="a"><option value="">সব বিষয়</option>${LT.areas.map((a, i) => `<option value="${i}">${ltTr(a)}</option>`).join('')}</select></label>
-    <label class="pf-f">বছরে টিউশন<select name="m"><option value="0">যেকোনো</option>${[3000, 4000, 5000, 6500].map((v) => `<option value="${v}">${eur(v)} পর্যন্ত</option>`).join('')}</select></label>
     <label class="pf-f pf-f--o">সাজান<select name="o"><option value="az">A থেকে Z</option><option value="fee">কম টিউশন আগে</option></select></label>
+    ${feeRange(true, LT_FEES)}
     <div class="pf-checks"><label><input type="checkbox" name="s"> বাংলাদেশিদের জন্য স্কলারশিপ আছে</label><label><input type="checkbox" name="t"> গণিত পরীক্ষার কথা বলা নেই</label></div>
   </form>
   <p class="pf-count" data-pf-count aria-live="polite">প্রোগ্রাম লোড হচ্ছে…</p>
@@ -1091,7 +1101,8 @@ ${bnPhead({ root, crumb: LTB.crumb, label: 'লিথুয়ানিয়া
 <section class="sec"><div class="wrap cols"><div><span class="label">সঙ্গে রাখুন</span><h2>পুরো তালিকা <em>Excel-এ।</em></h2></div><div><p class="lede">${total}টি প্রোগ্রামের ফি, শেষ তারিখ, স্কলারশিপ ও লিংক, স্তর অনুযায়ী সাজানো। ফাইলটি ইংরেজিতে।</p><p><a class="btn" href="../assets/files/study-in-lithuania-programmes.xlsx" download>Excel ফাইল ডাউনলোড করুন ${A}</a></p><p class="small">উৎস: জাতীয় তালিকা <a href="https://studyin.lt/programs/" target="_blank" rel="noopener">Study in Lithuania</a> এবং বিশ্ববিদ্যালয়গুলোর নিজস্ব ভর্তির পেজ। যাচাই: ${checked}।</p></div></div></section>
 <section class="sec sec--sm"><div class="wrap"><span class="label">প্রশ্ন ও উত্তর</span>${LTB.faq.map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
 ${bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন্য?</em>', 'আপনার রেজাল্ট পাঠান। কোথায় যোগ্য, কোন পরীক্ষা লাগবে আর কোন স্কলারশিপে চেষ্টা করা যায়, আমরা জানাব।')}
-<script defer src="../assets/js/programmes.js"></script>`;
+<script defer src="../assets/js/fee-range.js"></script>
+<script defer src="../assets/js/programmes.js?v=2"></script>`;
   return layout({ lang: 'bn', root, path, body, title: `লিথুয়ানিয়ায় পড়াশোনা: ${total}টি প্রোগ্রাম, ফি ও স্কলারশিপ | ${site.name}`, description: `বাংলাদেশি শিক্ষার্থীদের জন্য লিথুয়ানিয়ার ${total}টি Bachelor’s, Master’s ও PhD প্রোগ্রাম: টিউশন, ২০২৭-এর শেষ তারিখ, আবেদন ফি ও স্কলারশিপ।`, schema: [faqSchema(LTB.faq)] });
 }
 
@@ -1224,8 +1235,8 @@ ${bn ? bnPhead({ root, crumb, label: 'বিদেশে পড়াশোন�
   <form role="search">
     <label class="pf-f pf-f--q">${L('Subject, university or city', 'বিষয়, বিশ্ববিদ্যালয় বা শহর (ইংরেজিতে লিখুন)')}<input name="q" type="search" placeholder="${L('e.g. data science, Lund, Dublin', 'যেমন: data science, Lund, Dublin')}" autocomplete="off"></label>
     <label class="pf-f">${L('Subject area', 'বিষয়ের ধরন')}<select name="a">${opt('', L('All subjects', 'সব বিষয়'))}${LT.areas.map((a, i) => opt(i, bn ? ltTr(a) : esc(a))).join('')}</select></label>
-    <label class="pf-f">${L('Tuition a year', 'বছরে টিউশন')}<select name="m">${opt('', L('Any', 'যেকোনো'))}${opt('0', L('No tuition', 'টিউশন নেই'))}${[5000, 10000, 15000, 20000].map((v) => opt(v, L(`Up to €${N(v)}`, `€${N(v)} পর্যন্ত`))).join('')}</select></label>
     <label class="pf-f pf-f--o">${L('Sort by', 'সাজান')}<select name="o">${opt('az', L('A to Z', 'A থেকে Z'))}${opt('dl', L('Next deadline', 'আগে যার শেষ তারিখ'))}${opt('fee', L('Lowest tuition', 'কম টিউশন আগে'))}</select></label>
+    ${feeRange(bn, [0, 500, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000, 18000, 20000, 25000, 30000, 35000, 40000, 50000])}
     <div class="pf-checks"><label><input type="checkbox" name="s"> ${L('Scholarship open to Bangladeshis', 'বাংলাদেশিদের জন্য স্কলারশিপ আছে')}</label><label><input type="checkbox" name="d"> ${L('Known deadline, still open', 'শেষ তারিখ জানা, এখনো খোলা')}</label></div>
   </form>
   <div class="hub-notes" data-notes>${cs.map((c) => `<p data-cc="${c[0]}" hidden><b>${nm(c)}:</b> ${bn ? c[13] : c[12]} ${L('Checked', 'যাচাই')} ${bn ? hubTr(hubData[c[0]].checked) : hubData[c[0]].checked}.${c[0] === 'lt' ? ` <a class="tlink" href="lithuania-programmes.html">${L('Full Lithuania page', 'লিথুয়ানিয়ার পুরো পেজ')}</a>` : ''}</p>`).join('')}</div>
@@ -1245,7 +1256,8 @@ ${bn ? bnPhead({ root, crumb, label: 'বিদেশে পড়াশোন�
 <section class="sec"><div class="wrap cols"><div><span class="label">${L('Take it with you', 'সঙ্গে রাখুন')}</span><h2>${L('The full list <em>in Excel.</em>', 'পুরো তালিকা <em>Excel-এ।</em>')}</h2></div><div><p class="lede">${L(`All ${N(hubTotal)} programmes, one sheet per country, plus every scholarship with its link.`, `${N(hubTotal)}টি প্রোগ্রাম, প্রতিটি দেশের আলাদা sheet, সঙ্গে সব স্কলারশিপের লিংক। ফাইলটি ইংরেজিতে।`)}</p><p><a class="btn" href="${root}assets/files/study-abroad-programmes.xlsx" download>${L('Download the Excel file', 'Excel ফাইল ডাউনলোড করুন')} ${A}</a></p></div></div></section>
 <section class="sec sec--sm sec--tint"><div class="wrap"><span class="label">${L('Questions', 'প্রশ্ন ও উত্তর')}</span>${hubFaq[bn ? 'bn' : 'en'].map(([q, a]) => `<h3 class="h4" style="margin:22px 0 8px">${q}</h3><p class="muted" style="max-width:44em">${a}</p>`).join('')}</div></section>
 ${bn ? bnCta(root, 'কোন প্রোগ্রাম <em>আপনার জন্য?</em>', 'আপনার রেজাল্ট ও বাজেট পাঠান। কোথায় যোগ্য আর কোন স্কলারশিপে চেষ্টা করা যায়, আমরা জানাব।') : cta(root, 'Which programme <em>fits you?</em>', 'Send us your results and budget. We will tell you where you qualify and which scholarships are worth trying for.')}
-<script defer src="${root}assets/js/programme-hub.js"></script>`;
+<script defer src="${root}assets/js/fee-range.js"></script>
+<script defer src="${root}assets/js/programme-hub.js?v=2"></script>`;
   const names = cs.map((c) => c[2]);
   return layout({ ...(bn ? { lang: 'bn' } : { active: 'study' }), root, path, body,
     title: bn ? `বিদেশে পড়াশোনা: ${N(hubRound)}+ প্রোগ্রাম ও স্কলারশিপ সার্চ | ${site.name}` : `Study Abroad from Bangladesh: ${N(hubRound)}+ Programmes & Scholarships`,

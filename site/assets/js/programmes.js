@@ -3,7 +3,7 @@
   var box = document.querySelector('[data-pf]');
   if (!box) return;
   var $ = function (s) { return box.querySelector(s); };
-  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form');
+  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), fees = window.eximoFee($('.fr'));
   var wa = box.getAttribute('data-wa'), PAGE = 20, shown = PAGE, D = null, hits = [];
   var BN = document.documentElement.lang === 'bn';
   var X = BN ? {
@@ -14,7 +14,7 @@
   } : {
     yes: 'Scholarship open', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', funded: 'Funded places', askfee: 'Ask for fee',
     by: 'Apply by: ', test: 'Maths test ', app: 'Application fee', len: 'Length', years: ' years', sch: 'Scholarship', dl: 'Deadline: ', mt: 'Maths test', min: ' minimum', maybe: '', rule: 'Rule to know', note: 'Note', wa: 'Check if I qualify', page: 'Programme page',
-    none: 'No programme matches. Try fewer words or a higher fee limit.', more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n) { return n + (n === 1 ? ' programme' : ' programmes'); }, fail: X.fail,
+    none: 'No programme matches. Try fewer words or a wider fee range.', more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n) { return n + (n === 1 ? ' programme' : ' programmes'); }, fail: 'The search could not load. Use the list by university below.',
     msg: function (t, l, u) { return 'Hi Eximo, I am interested in ' + t + ' (' + l + ') at ' + u + ', Lithuania. Can you check if I qualify?'; }
   };
   var num = function (s) { return BN ? String(s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(s); };
@@ -42,14 +42,16 @@
     more.textContent = X.more(num(hits.length - shown));
   }
   function run() {
-    var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, m = +f.m.value, sc = f.s.checked, nt = f.t.checked;
+    var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, sc = f.s.checked, nt = f.t.checked, unk = 0;
     var base = D.rows.filter(function (p) {
       if (a !== '' && p.a !== +a) return false;
-      if (m && !(p.f && p.f <= m)) return false;
       if (sc && p.z !== 'yes') return false;
       if (nt && p.o) return false;
-      return q.every(function (w) { return p.h.indexOf(w) > -1; });
+      if (!q.every(function (w) { return p.h.indexOf(w) > -1; })) return false;
+      if (!p.f && p.l === state.l) unk++;
+      return fees.ok(p.f || null);
     });
+    fees.unknown(unk);
     ['B', 'M', 'P'].forEach(function (l) { $('[data-l=' + l + '] small').textContent = num(base.filter(function (p) { return p.l === l; }).length); });
     hits = base.filter(function (p) { return p.l === state.l; });
     if (f.o.value === 'fee') hits.sort(function (x, y) { return (x.f || 1e9) - (y.f || 1e9); });
@@ -72,7 +74,7 @@
     if (qs.get('scholarship')) form.elements.s.checked = true;
     form.addEventListener('input', run);
     box.classList.add('is-ready'); run();
-  }).catch(function () { count.textContent = 'The search could not load. Use the list by university below.'; });
+  }).catch(function () { count.textContent = X.fail; });
 })();
 /* Awards whose date has passed */
 document.querySelectorAll('.pf-aw [data-until]').forEach(function (a) {
