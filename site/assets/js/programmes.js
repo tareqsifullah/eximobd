@@ -3,18 +3,18 @@
   var box = document.querySelector('[data-pf]');
   if (!box) return;
   var $ = function (s) { return box.querySelector(s); };
-  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), fees = window.eximoFee($('.fr'));
+  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), fees = window.eximoFee($('.fr')), dates = window.eximoDates($('.dr'), function () { run(); });
   var wa = box.getAttribute('data-wa'), PAGE = 20, shown = PAGE, D = null, hits = [];
   var BN = document.documentElement.lang === 'bn';
   var X = BN ? {
     yes: 'স্কলারশিপ আছে', some: 'ছোট স্কলারশিপ', ask: 'স্কলারশিপ জিজ্ঞেস করুন', no: 'স্কলারশিপ পাওয়া যায়নি', year: 'বছরে', funded: 'Funded আসন', askfee: 'ফি জিজ্ঞেস করুন',
     by: 'শেষ তারিখ: ', test: 'গণিত পরীক্ষা ', app: 'আবেদন ফি', len: 'মেয়াদ', years: ' বছর', sch: 'স্কলারশিপ', dl: 'শেষ তারিখ: ', mt: 'গণিত পরীক্ষা', min: ' (ন্যূনতম)', maybe: 'OMPT লাগতে পারে, যাচাই করুন', rule: 'যে নিয়ম জানা দরকার', note: 'নোট', wa: 'আমি যোগ্য কি না দেখুন', page: 'প্রোগ্রামের পেজ',
-    none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা ফি-র সীমা বাড়ান।', more: function (n) { return 'আরও দেখুন (বাকি ' + n + 'টি)'; }, count: function (n) { return num(n) + 'টি প্রোগ্রাম'; }, fail: 'সার্চ লোড হয়নি। নিচে বিশ্ববিদ্যালয় ধরে তালিকা দেখুন।',
+    none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা ফি বা তারিখের সীমা বাড়ান।', more: function (n) { return 'আরও দেখুন (বাকি ' + n + 'টি)'; }, count: function (n) { return num(n) + 'টি প্রোগ্রাম'; }, fail: 'সার্চ লোড হয়নি। নিচে বিশ্ববিদ্যালয় ধরে তালিকা দেখুন।',
     msg: function (t, l, u) { return 'আসসালামু আলাইকুম Eximo, লিথুয়ানিয়ার ' + u + '-এ ' + t + ' (' + l + ') প্রোগ্রামে আগ্রহী। আমি যোগ্য কি না দেখবেন?'; }
   } : {
     yes: 'Scholarship open', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', funded: 'Funded places', askfee: 'Ask for fee',
     by: 'Apply by: ', test: 'Maths test ', app: 'Application fee', len: 'Length', years: ' years', sch: 'Scholarship', dl: 'Deadline: ', mt: 'Maths test', min: ' minimum', maybe: '', rule: 'Rule to know', note: 'Note', wa: 'Check if I qualify', page: 'Programme page',
-    none: 'No programme matches. Try fewer words or a wider fee range.', more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n) { return n + (n === 1 ? ' programme' : ' programmes'); }, fail: 'The search could not load. Use the list by university below.',
+    none: 'No programme matches. Try fewer words or a wider fee or date range.', more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n) { return n + (n === 1 ? ' programme' : ' programmes'); }, fail: 'The search could not load. Use the list by university below.',
     msg: function (t, l, u) { return 'Hi Eximo, I am interested in ' + t + ' (' + l + ') at ' + u + ', Lithuania. Can you check if I qualify?'; }
   };
   var num = function (s) { return BN ? String(s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(s); };
@@ -42,16 +42,18 @@
     more.textContent = X.more(num(hits.length - shown));
   }
   function run() {
-    var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, sc = f.s.checked, nt = f.t.checked, unk = 0;
+    var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, sc = f.s.checked, nt = f.t.checked, unk = 0, und = 0;
     var base = D.rows.filter(function (p) {
       if (a !== '' && p.a !== +a) return false;
       if (sc && p.z !== 'yes') return false;
       if (nt && p.o) return false;
       if (!q.every(function (w) { return p.h.indexOf(w) > -1; })) return false;
-      if (!p.f && p.l === state.l) unk++;
-      return fees.ok(p.f || null);
+      var f1 = fees.ok(p.f || null), d1 = dates.ok(p.td);
+      if (!p.f && d1 && p.l === state.l) unk++;
+      if (!p.td && f1 && p.l === state.l) und++;
+      return f1 && d1;
     });
-    fees.unknown(unk);
+    fees.unknown(unk); dates.unknown(und);
     ['B', 'M', 'P'].forEach(function (l) { $('[data-l=' + l + '] small').textContent = num(base.filter(function (p) { return p.l === l; }).length); });
     hits = base.filter(function (p) { return p.l === state.l; });
     if (f.o.value === 'fee') hits.sort(function (x, y) { return (x.f || 1e9) - (y.f || 1e9); });
@@ -68,7 +70,7 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   fetch(box.getAttribute('data-pf')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     D = d;
-    D.rows.forEach(function (p) { p.h = norm(p.t + ' ' + D.unis[p.u].n + ' ' + D.unis[p.u].c + ' ' + D.areas[p.a]); });
+    D.rows.forEach(function (p) { p.td = window.eximoDay(p.de || p.dl); p.h = norm(p.t + ' ' + D.unis[p.u].n + ' ' + D.unis[p.u].c + ' ' + D.areas[p.a]); });
     var qs = new URLSearchParams(location.search);
     if (LV[qs.get('level')]) level(qs.get('level'));
     if (qs.get('scholarship')) form.elements.s.checked = true;

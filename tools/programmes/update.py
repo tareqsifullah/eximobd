@@ -57,7 +57,7 @@ def dk():
     pages({'dk_au': 'https://masters.au.dk/tuitionfees/current-tuition-fee-rates', 'dk_ruc': 'https://ruc.dk/en/tuition-fee-rates', 'dk_aau': 'https://www.en.aau.dk/education/apply/master/non-eu-applicants', 'dk_dtu': 'https://www.dtu.dk/english/education/graduate/msc-programmes'})
 def ie():
     F = 'https://www.ucc.ie/en/financeoffice/fees/schedules/'; U = 'https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?p_tag=FEESLEVEL&RESD=NONEU&ACYR=2027&DGLEV='
-    pages({'ie_ucc_ug': F + 'internationalundergraduatefees202728/', 'ie_ucc_pg': F + 'postgraduateeuandinternationalfees202728/', 'ie_t2': 'https://www.tcd.ie/courses/undergraduate/fees/', 'ie_tcdpg': 'https://www.tcd.ie/courses/postgraduate/fees/', 'ie_dcuug': 'https://www.dcu.ie/fees/undergraduate-fees-2025-2026', 'ie_dcupg': 'https://www.dcu.ie/fees/postgraduate-fees-2025-26', 'ie_gal': 'https://www.universityofgalway.ie/courses/fees-and-funding/fees.html', 'ie_ucdGT': U + 'GT', 'ie_ucdUG': U + 'UG', 'ie_tus': 'https://tus.ie/international-students/international-admissions/fees-and-scholarships/'})
+    pages({'ie_ucc_ug': F + 'internationalundergraduatefees202728/', 'ie_ucc_pg': F + 'postgraduateeuandinternationalfees202728/', 'ie_t2': 'https://www.tcd.ie/courses/undergraduate/fees/', 'ie_tcdpg': 'https://www.tcd.ie/courses/postgraduate/fees/', 'ie_dcuug': 'https://www.dcu.ie/fees/undergraduate-fees-2025-2026', 'ie_dcupg': 'https://www.dcu.ie/fees/postgraduate-fees-2025-26', 'ie_gal': 'https://www.universityofgalway.ie/courses/fees-and-funding/fees.html', 'ie_ucdGT': U + 'GT', 'ie_ucdUG': U + 'UG', 'ie_tus': 'https://tus.ie/international-students/international-admissions/fees-and-scholarships/', 'ie_atu': 'https://www.atu.ie/study/global/september-2027-masters-non-eu-students'})
     f = os.path.join(HERE, 'ul.json'); O = json.load(open(f)); D = many([o['s'] for o in O], 10); bad = 0
     for o in O:
         m = re.search(r'(?i)non.?eu[^€]{0,160}€ ?([\d,]+)', text(D[o['s']]))
@@ -154,7 +154,8 @@ globals()['is'] = lambda: pages({'is_hi': 'https://english.hi.is/study/apply/uni
 def ca():
     pages({'ca_ubc': 'https://you.ubc.ca/programs/', 'ca_york': 'https://futurestudents.yorku.ca/programs', 'ca_uoft': 'https://www.sgs.utoronto.ca/programs/', 'ca_conc_ug': 'https://www.concordia.ca/academics/undergraduate.html', 'ca_conc_pg': 'https://www.concordia.ca/academics/graduate.html', 'ca_regina': 'https://www.uregina.ca/academics/programs/index.html', 'ca_waterloo': 'https://uwaterloo.ca/future-students/programs', 'ca_unbc': 'https://www.unbc.ca/programs', 'ca_mun': 'https://www.mun.ca/undergrad/programs/', 'ca_lakehead': 'https://www.lakeheadu.ca/programs/undergraduate-programs', 'ca_sfu_pg': 'https://www.sfu.ca/gradstudies/apply/programs.html'})
 def fixed(): pass
-for k in ('li', 'lu', 'mt', 'bg', 'gr'): globals()[k] = fixed  # short lists kept by hand in schengen.py: check them against the official page
+for k in ('li', 'lu', 'mt', 'bg', 'gr', 'cy'): globals()[k] = fixed  # short lists kept by hand in schengen.py and medit.py: check them against the official page
+def tr(): pages({'tr_metu_grad': 'http://www.metu.edu.tr/graduate-programs-and-degrees-offered-odtu', 'tr_bogazici_grad': 'https://adaylar.bogazici.edu.tr/en-EN/Page/Admissions/Graduate/History', 'tr_sabanci': 'https://www.sabanciuniv.edu/en/academic/faculties-and-programs/all-programs'})
 
 def courses(k, workers=4, wait=0):
     """Every course page of one university (Australia, New Zealand). The addresses are the ones in the last good copy. Read again when it is over four weeks old."""
@@ -184,7 +185,7 @@ def nz():
 
 if __name__ == '__main__':
     if 'unsw' in sys.argv: courses('au_unsw', 1, 10); print(NO or 'UNSW read'); sys.exit()  # about 45 minutes: its robots.txt asks for 10 seconds between pages
-    t = time.time(); R = []; ccs = [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si']
+    t = time.time(); R = []; ccs = [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cy', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si', 'tr']
     def run(cc):
         try: globals()[cc]()
         except Exception as e: NO.append(f'{cc}: {type(e).__name__} {str(e)[:120]}. The last good copy is still used.')

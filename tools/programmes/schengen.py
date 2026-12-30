@@ -231,6 +231,17 @@ def pt(C):
 def gr(C):
     c = C('gr'); c.uni('ihu', 'International Hellenic University', 'Thessaloniki', '', '', CHECK, ASK('Ask the university about fee reductions for good grades.')); U = 'https://www.ihu.gr/ucips/postgraduate-programmes'
     for t in split('Art Law and Arts Management|Black Sea and Eastern Mediterranean Studies|Classical Archaeology and the Ancient History of Macedonia|Banking, Financial Technology and Risk Management|Energy Law, Business, Regulation and Policy|International Accounting, Auditing and Taxation|Management|Cybersecurity|Data Science|e-Business and Digital Marketing'): c.add('ihu', 'M', t, None, U, ft='Ask the university for the fee.', n='Distance learning with some weekends. Ask whether it supports a student visa.' if re.match('Art Law|Energy Law', t) else '')
+    INT = 'One degree that ends at Master’s level.'
+    c.uni('nkua', 'National and Kapodistrian University of Athens', 'Athens', '', 'Applications come in two windows: to 20 January 2027, then 1 March to 15 May 2027. After that you pay a €5,000 deposit.', {'B': '15 May 2027'}, {'B': ['ask', 'Ask the programme about awards.', '']})
+    c.add('nkua', 'B', 'Medicine', 17000, 'https://medicen.uoa.gr/faqs/', ft='€17,000 a year from 2027–28', y=6, st='September 2027', n=INT)
+    c.uni('patras', 'University of Patras', 'Patras', '€200', 'Applications open on 1 February 2027 for one month. A €6,000 deposit follows, refunded only if the visa is refused.', {'B': '1 March 2027'}, {'B': ['ask', 'Ask the programme about awards.', '']})
+    c.add('patras', 'B', 'Medicine', 12000, 'https://meden.upatras.gr/en/fees-n-funding/', ft='€12,000 a year from 2027–28', y=6, st='September 2027', n=INT)
+    c.uni('thessaly', 'University of Thessaly', 'Larissa', '€200', 'Round one for 2027–28 closed on 15 December 2026. Ask when the next round opens.', {'B': 'Check with the university'}, {'B': ['ask', 'Ask the programme about awards.', '']})
+    c.add('thessaly', 'B', 'Medicine', 13500, 'https://medical.edu.gr/admission-fees/', ft='€13,500 a year', y=6, n=INT)
+    c.uni('auth', 'Aristotle University of Thessaloniki', 'Thessaloniki', '€150', 'Files are read as they arrive and the visa takes time, so apply in spring. A €1,000 deposit holds the place.', {'B': '30 September 2027'}, {'B': ['ask', 'Ask the programme about awards.', '']})
+    c.add('auth', 'B', 'Environmental Sciences and Engineering', 6000, 'https://envsen.auth.gr/admissions/fees-and-costs', ft='€6,000 a year', y=5, n=INT)
+    A = 'https://www.unic.ac.cy/wp-content/uploads/2026/08/UNIC-Athens-Tuition-Fees-2026-2027-ENG.pdf'; c.uni('unica', 'University of Nicosia, Athens campus', 'Athens', '', '', CHECK, {'B': ['ask', 'Ask the university about awards for non-EU students.', '']})
+    for t, v, y in (('Accounting', 18420, 4), ('Business Administration', 18420, 4), ('Marketing Management', 18420, 4), ('Computer Science', 18420, 4), ('Data Science', 18420, 4), ('Medicine', 30420, 6)): c.add('unica', 'B', t, v, A, ft=f'€{v:,} a year (non-EU, 2026/27)', y=y)
     return c.done()
 
 def bg(C):

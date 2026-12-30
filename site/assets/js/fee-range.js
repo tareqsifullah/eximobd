@@ -36,3 +36,36 @@ window.eximoFee = function (box) {
   paint();
   return api;
 };
+/* A deadline as a time, or 0 when the text holds no full date. Reads "15 May 2027", "7 to 21 January 2027" (the last day) and "UCAS: 13 January 2027". */
+window.eximoDay = function (s) {
+  var m = /^(?:UCAS: )?(?:\d{1,2} to )?(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/.exec(s || ''), i = m ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2]) : -1;
+  return i < 0 ? 0 : new Date(+m[3], i / 3, +m[1], 23, 59).getTime();
+};
+/* Optional from-to deadline calendar. The markup is dateRange() in build/build.mjs. */
+window.eximoDates = function (box, change) {
+  var BN = document.documentElement.lang === 'bn', a = box.querySelector('[name=da]'), b = box.querySelector('[name=db]'), un = box.querySelector('.fr-u'), clear = box.querySelector('button'), left = 0, now = new Date();
+  var num = function (s) { return BN ? String(s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(s); };
+  var good = function (v) { return /^20\d\d-\d\d-\d\d$/.test(v || '') ? v : ''; }; // a half-typed year is not a date yet
+  var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var time = function (v, end) { var p = v.split('-'); return new Date(+p[0], p[1] - 1, +p[2], end ? 23 : 0, end ? 59 : 0, end ? 59 : 0).getTime(); };
+  function paint() { a.max = good(b.value); b.min = good(a.value) || iso(now); clear.hidden = !api.on(); un.hidden = !api.on() || !left; }
+  var api = {
+    on: function () { return !!(good(a.value) || good(b.value)); },
+    // t: the deadline from eximoDay, 0 when not known. With only an end date, passed deadlines stay out.
+    ok: function (t) {
+      if (!api.on()) return true;
+      if (!t) return un.querySelector('input').checked;
+      var x = good(a.value), y = good(b.value);
+      return t >= (x ? time(x) : now.getTime()) && (!y || t <= time(y, true));
+    },
+    from: function () { return good(a.value); },
+    to: function () { return good(b.value); },
+    set: function (x, y) { a.value = good(x); b.value = good(y); paint(); },
+    unknown: function (n) { left = n; paint(); un.querySelector('b').textContent = num(n.toLocaleString('en-US')); }
+  };
+  a.min = iso(now);
+  box.addEventListener('input', paint);
+  clear.addEventListener('click', function () { api.set('', ''); a.focus(); change(); });
+  paint();
+  return api;
+};

@@ -1,9 +1,10 @@
 # Programme search: data for programmes.html and bn/programmes.html
 
-38 countries here; Lithuania has its own tool (`tools/lithuania`) and is added by the build. The functions are in:
+40 countries here; Lithuania has its own tool (`tools/lithuania`) and is added by the build. The functions are in:
 - `make.py`: Denmark, Estonia, Germany, Ireland, Italy, Romania, Sweden
 - `schengen.py`: the other Schengen countries (`is` is registered as `is_`, a Python keyword)
 - `anglo.py`: Canada, Australia, New Zealand
+- `medit.py`: Cyprus (Republic only), Türkiye. Cyprus and the Turkish Bachelor’s lists are kept by hand; the graduate lists of METU, Boğaziçi and Sabancı are read from their pages
 - `world.py`: Slovakia, UK, USA, Japan. `asia.py`: China, South Korea, Malaysia. **These seven have no fetcher in `update.py`**: `make.py cn` and so on rebuild them from the cached pages only
 
     python3 tools/programmes/update.py          # about 15 minutes: read all sources, rebuild, write last-report.md
@@ -22,7 +23,7 @@
 | `last-report.md` | What changed in the last run |
 | `../../build/programmes/<cc>.json` | The finished rows |
 | `../../build/programme-hub.mjs` | Country facts, scholarship cards, questions and answers (English and Bangla) |
-| `../../site/assets/js/fee-range.js` | The from-to tuition slider (markup and steps: `feeRange` in `build/build.mjs`) |
+| `../../site/assets/js/fee-range.js` | The from-to tuition slider and the optional deadline calendar (markup: `feeRange` and `dateRange` in `build/build.mjs`). Only full dates count: "15 May 2027", "7 to 21 January 2027", "UCAS: 13 January 2027". Change the `?v=` in `build.mjs` when a script changes |
 | `../../build/programme-hub-bn.mjs` | Bangla for text inside the rows. The build prints any that is missing |
 
 `make.py` keeps the old list and prints STOPPED when a country would lose more than 10% of its programmes, or when more than 15% (at least 40) come or go. Check why, then use `--force`.

@@ -21,7 +21,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Duolingo English Test Course: Price & Who Accepts It](https://www.eximobd.com/languages/duolingo.html): Duolingo English Test classes for Bangladeshis. About US$70, one hour at home, results in 2 days. Who accepts it, and the visas where it does not work.
 - [EF SET: Free English Test & Certificate for Bangladesh](https://www.eximobd.com/languages/ef-set.html): EF SET is a free online English test with a certificate. How to use it to find your level before IELTS, TOEFL or PTE, and why it is not for visas.
 - [Scholarships](https://www.eximobd.com/scholarships.html): funded study abroad for Bangladeshi students
-- [Programme and scholarship search](https://www.eximobd.com/programmes.html): 25711 programmes in Denmark, Estonia, Germany, Ireland, Italy, Lithuania, Romania, Sweden, China, Japan, Malaysia, Slovakia, South Korea, United Kingdom, United States, Austria, Australia, Belgium, Bulgaria, Canada, Croatia, Czechia, Finland, France, Greece, Hungary, Iceland, Latvia, Liechtenstein, Luxembourg, Malta, Netherlands, New Zealand, Norway, Poland, Portugal, Slovenia, Spain, Switzerland with tuition, deadlines and scholarships for Bangladeshi students
+- [Programme and scholarship search](https://www.eximobd.com/programmes.html): 26390 programmes in Denmark, Estonia, Germany, Ireland, Italy, Lithuania, Romania, Sweden, China, Japan, Malaysia, Slovakia, South Korea, United Kingdom, United States, Austria, Australia, Belgium, Bulgaria, Canada, Croatia, Czechia, Finland, France, Cyprus, Türkiye, Greece, Hungary, Iceland, Latvia, Liechtenstein, Luxembourg, Malta, Netherlands, New Zealand, Norway, Poland, Portugal, Slovenia, Spain, Switzerland with tuition, deadlines and scholarships for Bangladeshi students
 - [Programme search in Bangla](https://www.eximobd.com/bn/programmes.html)
 - [Lithuania programme finder](https://www.eximobd.com/lithuania-programmes.html): 546 programmes with tuition, 2027 deadlines, application fees and scholarships for Bangladeshi students
 - [Lithuania programme finder in Bangla](https://www.eximobd.com/bn/lithuania-programmes.html)
@@ -31,7 +31,7 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Study in Denmark from Bangladesh](https://www.eximobd.com/study/denmark.html): 330 programmes
 - [Study in Estonia from Bangladesh](https://www.eximobd.com/study/estonia.html): 100 programmes
 - [Study in Germany from Bangladesh](https://www.eximobd.com/study/germany.html): 286 programmes
-- [Study in Ireland from Bangladesh](https://www.eximobd.com/study/ireland.html): 1514 programmes
+- [Study in Ireland from Bangladesh](https://www.eximobd.com/study/ireland.html): 1542 programmes
 - [Study in Italy from Bangladesh](https://www.eximobd.com/study/italy.html): 1274 programmes
 - [Study in Lithuania from Bangladesh](https://www.eximobd.com/lithuania-programmes.html): 546 programmes
 - [Study in Romania from Bangladesh](https://www.eximobd.com/study/romania.html): 548 programmes
@@ -52,7 +52,9 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [Study in Czechia from Bangladesh](https://www.eximobd.com/study/czechia.html): 1233 programmes
 - [Study in Finland from Bangladesh](https://www.eximobd.com/study/finland.html): 801 programmes
 - [Study in France from Bangladesh](https://www.eximobd.com/study/france.html): 902 programmes
-- [Study in Greece from Bangladesh](https://www.eximobd.com/study/greece.html): 10 programmes
+- [Study in Cyprus from Bangladesh](https://www.eximobd.com/study/cyprus.html): 124 programmes
+- [Study in Türkiye from Bangladesh](https://www.eximobd.com/study/turkiye.html): 517 programmes
+- [Study in Greece from Bangladesh](https://www.eximobd.com/study/greece.html): 20 programmes
 - [Study in Hungary from Bangladesh](https://www.eximobd.com/study/hungary.html): 714 programmes
 - [Study in Iceland from Bangladesh](https://www.eximobd.com/study/iceland.html): 75 programmes
 - [Study in Latvia from Bangladesh](https://www.eximobd.com/study/latvia.html): 232 programmes
@@ -197,6 +199,8 @@ Eximo advises Bangladeshi nationals on study, work, tourist, family and medical 
 - [bn/study/czechia.html](https://www.eximobd.com/bn/study/czechia.html)
 - [bn/study/finland.html](https://www.eximobd.com/bn/study/finland.html)
 - [bn/study/france.html](https://www.eximobd.com/bn/study/france.html)
+- [bn/study/cyprus.html](https://www.eximobd.com/bn/study/cyprus.html)
+- [bn/study/turkiye.html](https://www.eximobd.com/bn/study/turkiye.html)
 - [bn/study/greece.html](https://www.eximobd.com/bn/study/greece.html)
 - [bn/study/hungary.html](https://www.eximobd.com/bn/study/hungary.html)
 - [bn/study/iceland.html](https://www.eximobd.com/bn/study/iceland.html)

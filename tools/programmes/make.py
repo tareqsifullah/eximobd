@@ -113,10 +113,10 @@ def ie():
     def lv(t): return 'P' if re.search(r'PhD|Doctor', t) else 'B' if re.match(r'Bachelor', t) else 'M' if re.search(MX, t) else 'B' if re.search(r'\bB[A-Z]\w*\b|Bachelor|\(Hons\)|LLB', t) else ''
     auto = lambda t: {k: ['yes', t, 'With your application'] for k in 'BM'}
     c.uni('ucd', 'University College Dublin', 'Dublin', '', '', {}, dict(B=['yes', 'Global Excellence Scholarship: 50% or 100% of tuition.', '31 March 2027'], M=['yes', 'Global Excellence Scholarship: 50% or 100% of tuition. South Asian graduates have an early date.', '28 February 2027']))
-    c.uni('tcd', 'Trinity College Dublin', 'Dublin', '', '', {}, {k: ['yes', 'Global Excellence Scholarship: €2,000 to €5,000 off the first year.', '15 June 2027'] for k in 'BM'})
+    c.uni('tcd', 'Trinity College Dublin', 'Dublin', '', '', {'B': '30 June 2027'}, {k: ['yes', 'Global Excellence Scholarship: €2,000 to €5,000 off the first year.', '15 June 2027'] for k in 'BM'})
     c.uni('ucc', 'University College Cork', 'Cork', '', '', {}, dict(B=['yes', 'International merit awards are given with the offer. The science one takes €2,000 off each year.', 'With your application'], M=['yes', '20% off tuition for a first-class result (1H1 or equal).', 'With your application']))
     c.uni('gal', 'University of Galway', 'Galway', '', '', {}, {k: ['ask', 'Global Scholarships for 2027 are not open yet.', ''] for k in 'BM'})
-    c.uni('dcu', 'Dublin City University', 'Dublin', '', '', {k: '1 July 2027' for k in 'BM'}, auto('Merit scholarships: you are considered when you apply.')); c.uni('ul', 'University of Limerick', 'Limerick'); c.uni('tus', 'Technological University of the Shannon', 'Limerick / Athlone')
+    c.uni('dcu', 'Dublin City University', 'Dublin', '', '', {k: '1 July 2027' for k in 'BM'}, auto('Merit scholarships: you are considered when you apply.')); c.uni('ul', 'University of Limerick', 'Limerick', dl={k: 'Not announced for 2027 (2026: 1 July)' for k in 'BM'}); c.uni('tus', 'Technological University of the Shannon', 'Limerick / Athlone')
     for k, L in (('ie_ucdUG', 'B'), ('ie_ucdGT', 'M')):
         for r in rows(cache(k)):
             if len(r) < 5 or 'Full' not in r[2] or not re.search(r'Year$|1$|^$', r[3]): continue
@@ -127,7 +127,7 @@ def ie():
     for r in rows(cache('ie_ucc_pg')):
         if len(r) > 3 and 'Non-EU' in r and 'Full' in r[3] and euro(r[1]): c.add('ucc', {'M': 'M', 'P': 'P'}.get(lv(r[0]), ''), r[0], euro(r[1]), URL + 'postgraduateeuandinternationalfees202728/')
     for r in rows(cache('ie_t2')):
-        if len(r) == 7 and euro(r[6]) and 'One Year' not in r[2]: c.add('tcd', 'B', r[2], euro(r[6]), 'https://www.tcd.ie/courses/undergraduate/fees/')
+        if len(r) == 7 and euro(r[6]) and 'One Year' not in r[2]: c.add('tcd', 'B', r[2], euro(r[6]), 'https://www.tcd.ie/courses/undergraduate/fees/', dl='1 February 2027' if re.search(r'^(Music|Drama|Dental Science|Medicine)', r[2]) else '')
     for r in rows(cache('ie_tcdpg')):
         if len(r) == 6 and r[3].startswith('Full') and euro(r[5]):
             n = re.sub(r' in School of [A-Z][\w ,&]*?, (?=[A-Z])', ' in ', r[2]); c.add('tcd', lv(r[2]).replace('B', ''), re.sub(r'^(Doctor (in|of) Philosophy|Masters?) (in|of) (Literatures and Cultures, )?', '', n) if lv(r[2]) == 'P' else n, euro(r[5]), 'https://www.tcd.ie/courses/postgraduate/fees/')
@@ -144,6 +144,10 @@ def ie():
         if o['fee'] and int(o['fee'].replace(',', '')) > 11000 and not (o['l'] == 'M' and re.search(r'- BA$|- BSc$', o['t'])) and not re.search(r'Cert|Diploma|Online', o['t']): c.add('ul', 'P' if 'PhD' in o['t'] else o['l'], o['t'], int(o['fee'].replace(',', '')), o['s'])
     for r in rows(cache('ie_tus')):
         if len(r) == 2 and euro(r[1]) and lv(r[0]) == 'M': c.add('tus', 'M', re.sub(r' \(Level 9\)', '', r[0]), euro(r[1]), 'https://tus.ie/international-students/international-admissions/fees-and-scholarships/')
+    # Atlantic TU: on-campus Master's open to non-EU students, from its own list page
+    c.uni('atu', 'Atlantic Technological University', 'Galway / Sligo / Letterkenny', '€30', 'Applicants who need a visa pay the full fee by 31 May.', {'M': '1 May 2027'}, {'M': ['ask', 'Ask the international office about awards for 2027.', '']})
+    x = text(cache('ie_atu')); x = x[x.index('Business Courses|'):x.index('Frequently Asked Questions')]
+    for q in re.finditer(r'(?:^|\|)([A-Z][^|]+)\|(Master of [A-Z][a-z]+) ?\|(Blended \|)?([\d.]+) Years? \|([^|]+)\|Apply Now', x): c.add('atu', 'M', q[1], 15000, 'https://www.atu.ie/study/global/september-2027-masters-non-eu-students', ft='€15,000 a year from 2027–28', y=float(q[4]) if '.' in q[4] else int(q[4]), st='September 2027', n='Part of the course is online. Ask whether it supports a student visa.' if q[3] else '')
     return c.done()
 
 def de():
@@ -239,9 +243,9 @@ def ee():
     return c.done()
 
 def other(cc):
-    """Countries kept in their own files: world.py (sk uk us jp), asia.py (cn kr my), schengen.py, anglo.py (ca au nz)."""
+    """Countries kept in their own files: world.py (sk uk us jp), asia.py (cn kr my), schengen.py, anglo.py (ca au nz), medit.py (cy tr)."""
     import importlib
-    for m in ('world', 'asia', 'schengen', 'anglo'):
+    for m in ('world', 'asia', 'schengen', 'anglo', 'medit'):
         try: f = getattr(importlib.import_module(m), cc, None)
         except ImportError: f = None
         if f: return f(C)
@@ -255,4 +259,4 @@ def write(cc):
     t = datetime.date.today(); json.dump(dict(cc=cc, checked=f'{t.day} {MON[t.month-1]} {t.year}', start=usual(cc), unis=c.unis, rows=c.rows), open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
     k = collections.Counter(r['l'] for r in c.rows); print(cc, len(c.rows), dict(k), 'unis', len(c.unis), 'no fee', sum(r['f'] is None for r in c.rows), 'no link', sum(not r['s'].startswith('http') for r in c.rows)); return out
 if __name__ == '__main__':
-    for cc in [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si']: write(cc)
+    for cc in [a for a in sys.argv[1:] if len(a) == 2] or ['at', 'au', 'be', 'bg', 'ca', 'ch', 'cy', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'ie', 'is', 'it', 'li', 'lu', 'lv', 'mt', 'nl', 'no', 'nz', 'pl', 'pt', 'ro', 'se', 'si', 'tr']: write(cc)

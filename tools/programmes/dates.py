@@ -16,8 +16,8 @@ def day(iso): return f'{int(iso[8:10])} {month(iso)}' if iso and len(iso) >= 10 
 U = 'Usually '
 AGREE = 'Often flexible: agree it with the supervisor'
 S, O, SO, AS, FJ = 'September', 'October', 'September or October', 'August or September', 'February or July'
-MAIN = dict(at='October, some in March', be=S, bg=SO, ca='September, some in January or May', ch='September, some in February', cn=S, cz=SO, de='October, some in April', dk=S, ee=S, es=SO, fi=AS, fr=S, gr=SO, hr=O, hu=S, ie=S, it=SO,
-            jp='April, some in September or October', kr='March or September', li=S, lt=S, lu=S, lv='September, some in February', mt=O, my='', nl=S, no='August', nz=FJ, au=FJ, pl=O, pt=S, ro=O, se=AS, si=O, sk=S, uk='September, some in January', us='August or September, some in January')
+MAIN = dict(at='October, some in March', be=S, bg=SO, ca='September, some in January or May', ch='September, some in February', cn=S, cy=SO, cz=SO, de='October, some in April', dk=S, ee=S, es=SO, fi=AS, fr=S, gr=SO, hr=O, hu=S, ie=S, it=SO,
+            jp='April, some in September or October', kr='March or September', li=S, lt=S, lu=S, lv='September, some in February', mt=O, my='', nl=S, no='August', nz=FJ, au=FJ, pl=O, pt=S, ro=O, se=AS, si=O, sk=S, tr=SO, uk='September, some in January', us='August or September, some in January')
 MAIN['is'] = 'August'
 FLEX = 'at au be ch de dk ee es fi fr hr ie is lu nl no nz se uk'.split()  # PhD places that often start when the project does
 def usual(cc): return {l: AGREE if l == 'P' and cc in FLEX else 'Several intakes a year' if cc == 'my' else U + MAIN[cc] for l in 'BMP'} if cc in MAIN else {}

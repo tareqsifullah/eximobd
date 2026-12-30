@@ -6,29 +6,27 @@
   var BN = document.documentElement.lang === 'bn', BASE = box.getAttribute('data-hub'), WA = 'https://wa.me/' + box.getAttribute('data-wa') + '?text=';
   var C = JSON.parse(document.getElementById('hub-countries').textContent); // code -> [name, checked, fee label]
   var CODES = Object.keys(C), PAGE = 20, shown = PAGE, DATA = {}, TXT = {}, hits = [], view = 'p', level = 'M', on = [], region = '', ticket = 0;
-  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), fees = window.eximoFee($('.fr')), bar = document.querySelector('[data-hub-bar]');
+  var list = $('[data-pf-list]'), count = $('[data-pf-count]'), more = $('[data-pf-more]'), form = $('form'), fees = window.eximoFee($('.fr')), dates = window.eximoDates($('.dr'), function () { run(); }), bar = document.querySelector('[data-hub-bar]');
   var num = function (s) { return BN ? String(s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(s); };
   var X = BN ? {
     yes: 'স্কলারশিপ আছে', some: 'ছোট স্কলারশিপ', ask: 'স্কলারশিপ জিজ্ঞেস করুন', no: 'স্কলারশিপ পাওয়া যায়নি', year: 'বছরে', free: 'টিউশন নেই', funded: 'Funded আসন', askfee: 'ফি জিজ্ঞেস করুন',
     by: 'শেষ তারিখ: ', closed: 'এই intake বন্ধ', check: 'শেষ তারিখ দেখে নিন', fee: 'টিউশন', app: 'আবেদন ফি', len: 'মেয়াদ', years: ' বছর', sch: 'স্কলারশিপ', dl: 'শেষ তারিখ: ', rule: 'যে নিয়ম জানা দরকার', note: 'নোট', wa: 'আমি যোগ্য কি না দেখুন', page: 'অফিসিয়াল পেজ', save: 'তালিকায় রাখুন', saved: 'রাখা হয়েছে', checked: 'যাচাই',
-    start: 'শুরু', starts: 'শুরু: ', ld: 'শেষ তারিখ', allc: 'সব দেশ দেখুন', less: 'কম দেখুন', none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
+    start: 'শুরু', starts: 'শুরু: ', ld: 'শেষ তারিখ', allc: 'সব দেশ দেখুন', less: 'কম দেখুন', none: 'কোনো প্রোগ্রাম মেলেনি। কম শব্দ লিখুন, ইংরেজিতে লিখুন, তারিখ বাড়ান, অথবা আরও দেশ বাছুন।', load: 'প্রোগ্রাম লোড হচ্ছে…', fail: 'তালিকা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
     more: function (n) { return 'আরও দেখুন (বাকি ' + n + 'টি)'; }, count: function (n) { return n + 'টি প্রোগ্রাম'; }, aw: function (n) { return n + 'টি স্কলারশিপ'; }, bar: function (n) { return n + 'টি প্রোগ্রাম রাখা হয়েছে'; },
     msg: function (t) { return 'আসসালামু আলাইকুম Eximo, আমি এই প্রোগ্রামে আগ্রহী: ' + t + '। আমি যোগ্য কি না দেখবেন?'; }, msgs: 'আসসালামু আলাইকুম Eximo, এই প্রোগ্রামগুলোর কোনটিতে আমি যোগ্য?\n'
   } : {
     yes: 'Scholarship available', some: 'Small award', ask: 'Ask about aid', no: 'No scholarship found', year: 'a year', free: 'No tuition', funded: 'Funded places', askfee: 'Ask for fee',
     by: 'Apply by: ', closed: 'Closed for this intake', check: 'Check the deadline', fee: 'Tuition', app: 'Application fee', len: 'Length', years: ' years', sch: 'Scholarship', dl: 'Deadline: ', rule: 'Rule to know', note: 'Note', wa: 'Check if I qualify', page: 'Official page', save: 'Save', saved: 'Saved', checked: 'Checked',
-    start: 'Starts', starts: 'Starts: ', ld: 'Deadline', allc: 'Show all countries', less: 'Show fewer', none: 'No programme matches. Try fewer words, a wider fee range or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
+    start: 'Starts', starts: 'Starts: ', ld: 'Deadline', allc: 'Show all countries', less: 'Show fewer', none: 'No programme matches. Try fewer words, a wider fee or date range, or more countries.', load: 'Loading programmes…', fail: 'The list could not load. Check your connection and try again.',
     more: function (n) { return 'Show more (' + n + ' left)'; }, count: function (n, one) { return n + (one ? ' programme' : ' programmes'); }, aw: function (n, one) { return n + (one ? ' scholarship' : ' scholarships'); }, bar: function (n, one) { return n + (one ? ' programme saved' : ' programmes saved'); },
     msg: function (t) { return 'Hi Eximo, I am interested in ' + t + '. Can you check if I qualify?'; }, msgs: 'Hi Eximo, which of these programmes do I qualify for?\n'
   };
   var LEVELS = ['B', 'M', 'P', 'L'], LV = { B: 'Bachelor’s', M: 'Master’s', P: 'PhD', L: 'Japanese language' }, BADGE = { yes: 'ok', some: 'mid', ask: 'mid', no: '' };
-  var MON = 'January February March April May June July August September October November December'.split(' ');
   var TODAY = new Date();
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var tx = function (s) { return s ? esc(BN ? TXT[s] || num(s) : s) : ''; };
   var row = function (k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>' : ''; };
-  function day(s) { var m = /^(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(s || ''), i = m ? MON.findIndex(function (x) { return x.slice(0, 3) === m[2].slice(0, 3); }) : -1; return i < 0 ? 0 : new Date(+m[3], i, +m[1], 23, 59).getTime(); }
 
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem('eximo-programmes') || '{}'); } catch (e) { saved = {}; }
@@ -43,7 +41,8 @@
   function prep(cc, d) {
     d.rows.forEach(function (p, i) {
       var u = d.unis[p.u], z = p.z ? [p.z, p.zt, p.zd] : (u.z && u.z[p.l]) || ['ask', '', ''];
-      p.id = [cc, p.l, u.n, p.t].join('|'); p.cc = cc; p.uni = u; p.sz = z; p.dd = p.dl || (u.dl && u.dl[p.l]) || ''; p.t0 = day(p.dd); p.st = p.st || (d.start && d.start[p.l]) || '';
+      p.id = [cc, p.l, u.n, p.t].join('|'); p.cc = cc; p.uni = u; p.sz = z; p.dd = p.dl || (u.dl && u.dl[p.l]) || ''; p.td = window.eximoDay(p.dd); p.t0 = /^\d+ [A-Z]/.test(p.dd) ? p.td : 0; // t0: after this day it is closed. UCAS and date ranges only sort and filter
+       p.st = p.st || (d.start && d.start[p.l]) || '';
       p.h = norm([p.t, u.n, u.c, C[cc][3], d.areas[p.a]].join(' '));
     });
     DATA[cc] = d;
@@ -84,23 +83,26 @@
     if (codes.some(function (c) { return !DATA[c]; }) || (BN && !TXT._)) count.textContent = X.load;
     need(codes).then(function () {
       if (t !== ticket || view === 's') return;
-      var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, sc = f.s.checked, op = f.d.checked, base = [], unk = 0;
+      var f = form.elements, q = norm(f.q.value).split(/\s+/).filter(Boolean), a = f.a.value, sc = f.s.checked, op = f.d.checked, base = [], unk = 0, und = 0;
       codes.forEach(function (c) {
         DATA[c].rows.forEach(function (p) {
           if (a !== '' && p.a !== +a) return;
           if (sc && p.sz[0] !== 'yes') return;
-          if (op && !(p.t0 > TODAY)) return;
+          if (op && !(p.td > TODAY)) return;
           for (var i = 0; i < q.length; i++) if (p.h.indexOf(q[i]) < 0) return;
           var fee = p.f || (p.f === 0 && p.ft ? 0 : null);
-          if (fee === null && p.l === level) unk++;
-          if (fees.ok(fee)) base.push(p);
+          var f1 = fees.ok(fee), d1 = dates.ok(p.td), shut = !p.td && /closed/i.test(p.dd);
+          if (dates.on() && shut) return;
+          if (fee === null && d1 && p.l === level) unk++;
+          if (!p.td && f1 && p.l === level) und++;
+          if (f1 && d1) base.push(p);
         });
       });
-      fees.unknown(unk);
+      fees.unknown(unk); dates.unknown(und);
       LEVELS.forEach(function (l) { $('[data-l=' + l + '] small').textContent = num(base.filter(function (p) { return p.l === l; }).length); });
       hits = base.filter(function (p) { return p.l === level; });
       var az = function (x, y) { return x.t.localeCompare(y.t); }, fee = function (p) { return p.f === 0 && p.ft ? 0 : p.f || 1e9; }, o = f.o.value;
-      hits.sort(o === 'fee' ? function (x, y) { return fee(x) - fee(y) || az(x, y); } : o === 'dl' ? function (x, y) { var k = function (p) { return p.t0 > TODAY ? p.t0 : 9e15; }; return k(x) - k(y) || az(x, y); } : az);
+      hits.sort(o === 'fee' ? function (x, y) { return fee(x) - fee(y) || az(x, y); } : o === 'dl' ? function (x, y) { var k = function (p) { return p.td > TODAY ? p.td : 9e15; }; return k(x) - k(y) || az(x, y); } : az);
       count.textContent = X.count(num(hits.length.toLocaleString('en-US')), hits.length === 1);
       shown = PAGE; draw(); link();
     }).catch(function () { if (t === ticket) { count.textContent = X.fail; list.innerHTML = ''; more.hidden = true; } });
@@ -113,6 +115,8 @@
     if (f.q.value) s.set('q', f.q.value);
     if (fees.from() !== '') s.set('from', fees.from());
     if (fees.to() !== '') s.set('to', fees.to());
+    if (dates.from()) s.set('after', dates.from());
+    if (dates.to()) s.set('before', dates.to());
     if (f.s.checked) s.set('scholarship', '1');
     if (view === 's') s.set('show', 'scholarships');
     s = s.toString();
@@ -171,7 +175,7 @@
   if (!on.length && /^(eu|as|uk)$/.test(qs.get('region') || '')) region = qs.get('region');
   if (LV[qs.get('level')]) level = qs.get('level');
   if (qs.get('scholarship')) form.elements.s.checked = true;
-  fees.set(qs.get('from'), qs.get('to'));
+  fees.set(qs.get('from'), qs.get('to')); dates.set(qs.get('after'), qs.get('before'));
   if (qs.get('q')) form.elements.q.value = qs.get('q');
   if (qs.get('show') === 'scholarships' || location.hash === '#scholarships') view = 's';
   drawBar(); if (level === 'L' && scope().indexOf('jp') < 0) level = 'M'; paint(); run();
